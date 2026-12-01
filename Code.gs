@@ -680,7 +680,7 @@ function adminApi_() {
     fldVisits: adminFldVisits_, fldVisit: adminFldVisit_, fldPhoto: adminFldPhoto_, fldTrips: adminFldTrips_,
     fldReqGet: adminFldReqGet_, fldReqSave: adminFldReqSave_,
     lateList: adminLateList_, lateDecide: adminLateDecide_,
-    extraList: adminExtraList_, extraSave: adminExtraSave_, extraVoid: adminExtraVoid_,
+    extraList: adminExtraList_, extraSave: adminExtraSave_, extraVoid: adminExtraVoid_, extraRate: adminExtraRate_,
     empDocList: adminEmpDocList_, empDocUpload: adminEmpDocUpload_, empDocGet: adminEmpDocGet_, empDocDelete: adminEmpDocDelete_
   };
 }
