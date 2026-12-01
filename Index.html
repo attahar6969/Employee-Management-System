@@ -4,7 +4,7 @@
 <base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= company ?> - Employee Management</title>
+<title>Kisan Enterprises - Employee Management</title>
 <style>
 :root{--navy:#0f3d5e;--navy2:#165a8a;--bg:#f2f5f9;--line:#dbe3ec;--txt:#1f2d3a;--mut:#667788;--ok:#1b8a4b;--okb:#e4f5ea;--warn:#a86a00;--warnb:#fff3d6;--bad:#c0392b;--badb:#fdeaea;--gry:#6b7785;--gryb:#eceff3}
 *{box-sizing:border-box}
@@ -149,10 +149,12 @@ main > p{display:flex;flex-wrap:wrap;gap:10px}
   .lbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 }
 
-/* ===== COMPANY NAME FONT (normal) ===== */
+/* ===== COMPANY NAME FONT (white, Copperplate style) ===== */
 .lbrand h1,.top .brand{
-  font-family:"Segoe UI",Roboto,Arial,sans-serif;
-  font-weight:700; color:#fff; letter-spacing:.3px;
+  font-family:"Copperplate Gothic Bold","Copperplate Gothic","Copperplate","Cinzel",Georgia,serif;
+  font-weight:400;
+  color:#fff;
+  letter-spacing:.8px;
 }
 .top .brand small{font-family:"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase;font-size:10px;color:#f0cf7a;opacity:1;margin-top:1px}
 
@@ -290,7 +292,7 @@ td.num,th.num{white-space:nowrap;padding-right:14px}
   .card{border:0;padding:0}
   .mw-r{break-inside:avoid}
   .pr-only{display:block;color:#667788;font-size:12px;margin-bottom:10px}
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *{-webkit-print-color-adjust:economy;print-color-adjust:economy}
 }
 
 .lvg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
@@ -361,7 +363,7 @@ tr.flr td:first-child{box-shadow:inset 4px 0 0 #c0392b}
 .pn-cam .ld{color:#cfe0ef}
 .pn-fb{text-align:center;color:#fff;padding:16px}.pn-fb .hint{color:#cfe0ef}.pn-fi{font-size:40px}
 .pn-con{font-size:12px;color:var(--mut);background:var(--bg);border-radius:8px;padding:9px 12px;margin-top:4px}
-.pn-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.pn-file{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
 .pn-lb{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-align:center}
 .md.pn .mf{flex-wrap:wrap}.md.pn .mf .btn{min-height:48px}.md.pn .pn-main{flex:1 1 100%;order:-1}
 @media(max-width:760px){.md.pn{display:flex;flex-direction:column;height:100vh;height:100dvh}.md.pn .mb{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}.md.pn .mf{padding-bottom:calc(12px + env(safe-area-inset-bottom))}.md.pn .mf .btn{flex:1}}
@@ -446,6 +448,9 @@ nav#nav a.sub.show{display:flex;align-items:center}
 .rg .rg-t{min-width:50px;font-weight:600;padding:0 6px;border-left:1px solid var(--line);color:var(--navy)}
 .rg td.rg-n b{display:block;font-size:13px;color:var(--navy)}
 .rg td.rg-n small{color:var(--mut);font-size:11px}
+.rg tr.rg-off td{filter:grayscale(1)}
+.rg tr.rg-off .rg-n{background:#f1f3f6;color:#8a97a5}
+.rg tr.rg-off .rg-n b{color:#8a97a5}
 /* ===== NEW DASHBOARD ===== */
 .dh-hero{background:linear-gradient(135deg,#0f3d5e,#165a8a);color:#fff;border-radius:12px;padding:16px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .dh-hero h2{color:#fff;margin:0;font-size:20px}.dh-hero small{opacity:.85;font-size:12.5px}
@@ -928,6 +933,7 @@ nav#nav a.sub.show{display:flex;align-items:center}
 .rt-p.t-CL em{background:#7fb8e6;color:#06304f}
 .rt-p.t-SL em{background:#ffd27a;color:#4a3000}
 .rt-p.t-OTHER em{background:#c9b3e6;color:#2f1a52}
+.rt-p.t-UL em{background:#f7a8cf;color:#5a0a33}
 .rt-sp{color:#5d8bb0;font-size:9px}
 .rt-ok{display:inline-flex;align-items:center;gap:9px;color:#d9ffe9;font-size:14.5px;font-weight:600}
 .rt-ok i{width:24px;height:24px;border-radius:50%;background:#3ddc84;color:#06361a;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:700}
@@ -1605,7 +1611,8 @@ body .login .lbox .btn{min-height:54px;font-size:16px}
   /* ---------- page background: dark top fading to light (Spotify) ---------- */
   html{background:#e3edf8}
   body{
-    background:linear-gradient(180deg,#0b2a43 0,#0f3d5e 90px,#1a6a9e 190px,#e3edf8 400px) no-repeat #e3edf8!important;
+    background:linear-gradient(180deg,#0b2a43 0,#0f3d5e 90px,#1a6a9e 190px,#e3edf8 400px,#e3edf8 100%) no-repeat #0b2a43!important;
+    background-size:100% 100%!important;
   }
   body main h2{color:#fff;font-size:26px;font-weight:800;letter-spacing:-.4px;margin:8px 2px 14px;text-shadow:0 2px 10px rgba(0,0,0,.25)}
   body .pc-top h2{color:#fff}
@@ -2332,144 +2339,162 @@ nav#nav .so{display:none}
 .pk-work small{display:block;font-size:11px;opacity:.8;letter-spacing:.8px;text-transform:uppercase;margin-bottom:2px}
 .pk-work b{display:block;font-size:34px;font-weight:800;line-height:1.1;color:#f0cf7a;font-variant-numeric:tabular-nums;letter-spacing:.5px;margin-bottom:10px}
 @media(max-width:760px){body .pk-work b{font-size:28px}}
-/* ===== BLACK + WHITE THEME (desktop + phone) ===== */
-:root{
-  --navy:#111;--navy2:#333;
-  --bg:#f2f2f2;--line:#e2e2e2;--txt:#1a1a1a;--mut:#6f6f6f;
-}
+.pn-sw{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.pn-sw b{display:block;color:var(--navy);font-size:14px}
+.pn-sw small{color:var(--mut);font-size:12px}
+.sw{position:relative;width:50px;height:28px;flex-shrink:0;cursor:pointer}
+.sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:2}
+.sw i{position:absolute;inset:0;border-radius:999px;background:#b9c6d4;transition:background .2s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.sw input:checked + i{background:#1b8a4b}
+.sw input:checked + i::after{transform:translateX(22px)}
 
-/* ---------- shared (desktop + phone) ---------- */
-body{background:#f2f2f2}
-body .top{
-  background:linear-gradient(120deg,#000 0%,#111 55%,#2a2a2a 100%)!important;
-  box-shadow:0 4px 16px rgba(0,0,0,.45),inset 0 -3px 0 #e0a100!important;
-}
-
-/* dark boxes that used to be blue */
-body .pk-hero,body .pk-h,body .dh-hero,body .dh-ch.ath{
-  background:linear-gradient(135deg,#000 0%,#141414 55%,#2d2d2d 100%)!important;
-}
-body .rt,body .tick{background:linear-gradient(135deg,#000,#1a1a1a)!important}
-body .rt-l,body .tick .tl,body .rt-c,body .tick .ct{background:#000!important}
-body .rt-vp::before{background:linear-gradient(90deg,#0a0a0a,transparent)!important}
-body .rt-vp::after{background:linear-gradient(270deg,#0a0a0a,transparent)!important}
-body .rt.ok{background:linear-gradient(135deg,#0a4a2e,#0f6b42)!important}
-body .rt.ok .rt-l,body .rt.ok .rt-c{background:#073823!important}
-body .rt.ok .rt-vp::before{background:linear-gradient(90deg,#0c5535,transparent)!important}
-body .rt.ok .rt-vp::after{background:linear-gradient(270deg,#0c5535,transparent)!important}
-
-/* selected tabs and buttons */
-body .dh-tab.on{background:linear-gradient(135deg,#111,#3a3a3a)!important;border-color:#111!important}
-body .btn{background-color:#111}
-body .btn:hover{background-color:#333}
-body .btn.gr{background:#6b6b6b}
-body .btn.ok{background:var(--ok)}
-body .btn.bad{background:var(--bad)}
-body .btn.ghost{background:transparent;color:#111}
-
-/* table headings, light blue tints -> light grey */
-th{background:#ececec!important;color:#111!important}
-.ep-h{background:#f4f4f4!important}
-.mw-sum div,.bl-top div,.pk-mon,.pk-mon-h{background:#f2f2f2}
-.mw-r.cur{background:#ededed!important;border-color:#222!important}
-.stat,.dk{border-left-color:#111}
-
-/* side menu (desktop) */
-nav#nav a.on{background:#111!important;color:#ffd166!important;border-left-color:#ffd166!important}
-nav#nav a:hover{background:#f0f0f0}
-nav#nav a.grp.has{color:#111}
-
-/* avatars */
-.av,.lk-av,.bc-av,.ep-mo,.lw-av,.dr .av{background:#e9e9e9;color:#111}
-
-/* ---------- PHONE ---------- */
+/* ===== PAYMENTS: dues on the payslip cards ===== */
+.pc-pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 8px}
+.pc-pay.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pc-pay>div{background:#f2f5f9;border-radius:9px;padding:6px 8px;min-width:0}
+.pc-pay span{display:block;font-size:10px;color:var(--mut);line-height:1.2}
+.pc-pay b{display:block;font-size:14.5px;color:var(--txt);line-height:1.3;overflow-wrap:anywhere}
+.pc-pay .due{background:var(--badb)}.pc-pay .due b{color:var(--bad)}
+.pc-pay .tot{background:var(--okb)}.pc-pay .tot b{color:var(--ok)}
+.pc-pay .nil b{color:var(--gry)}
+.ss-act{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.ss-act .btn{flex:1 1 140px}
+.ss-total td{background:#eaf0f6;font-weight:700}
+.cal-st.s-ov{background:#fde2f0;color:#b0125f}
 @media(max-width:760px){
-  html{background:#f0f0f0!important}
-
-  /* dark at the top, fading to light grey, same idea as the blue one */
-  body{
-    background:linear-gradient(180deg,#000 0,#0d0d0d 90px,#2b2b2b 190px,#f0f0f0 400px) no-repeat #f0f0f0!important;
-  }
-  body main h2,body .pc-top h2{color:#fff!important}
-
-  body .top{
-    background:linear-gradient(135deg,#000,#141414)!important;
-    border-bottom:1px solid rgba(255,255,255,.1)!important;
-    box-shadow:0 4px 18px rgba(0,0,0,.5)!important;
-  }
-
-  /* cards: light grey tint on top, dark accent line */
-  body .card{
-    background:linear-gradient(180deg,#f1f1f1 0,#fff 110px)!important;
-    border-top:4px solid #111!important;
-    box-shadow:0 2px 4px rgba(0,0,0,.08),0 10px 22px rgba(0,0,0,.10)!important;
-  }
-  body .card.cs,body .card.dh-col,body .card.pk{background:#fff!important}
-  body .dh-col .dh-cb{background:linear-gradient(180deg,#f3f3f3 0,#fff 120px)!important}
-  body .card h3{color:#111!important}
-  body .lk-c,body .bc,body .bz,body .pc,body .lw-card,body .ec{
-    background:linear-gradient(180deg,#f1f1f1 0,#fff 80px)!important;
-    border-top:4px solid #111!important;
-  }
-  body .bz.el{background:linear-gradient(180deg,#dcf5e6 0,#fff 90px)!important;border-top-color:#1b8a4b!important}
-  body .pc.wn{background:linear-gradient(180deg,#fff3d6 0,#fff 80px)!important;border-top-color:#e0a100!important}
-
-  /* number tiles: blue -> charcoal (green / amber / red stay) */
-  body .stat,body .dk{background:linear-gradient(135deg,#3a3a3a,#000)!important}
-  body .stat.g,body .dk.g{background:linear-gradient(135deg,#16a34a,#14532d)!important}
-  body .stat.a,body .dk.a{background:linear-gradient(135deg,#d97706,#92400e)!important}
-  body .stat.r,body .dk.r{background:linear-gradient(135deg,#e5484d,#991b1b)!important}
-  body .dk.t{background:linear-gradient(135deg,#0d9488,#115e59)!important}
-
-  /* leave tiles and balance tiles */
-  body #leaveCard .lvg>.lv:nth-child(1){background:linear-gradient(135deg,#3a3a3a,#000)!important}
-  body .bt{background:linear-gradient(145deg,#3a3a3a,#000)!important}
-  body .bt.SL{background:linear-gradient(145deg,#d97706,#92400e)!important}
-  body .bt.OL{background:linear-gradient(145deg,#7c5cbf,#4c2f82)!important}
-  body .bt.na{background:#f1f1f1!important}
-
-  /* avatars: black with white letters */
-  body .av,body .lk-av,body .bc-av,body .ep-mo,body .lw-av{
-    background:linear-gradient(135deg,#333,#000) padding-box,
-      conic-gradient(from 180deg,#f9ce34,#ee2a7b,#6228d7,#f9ce34) border-box!important;
-    color:#fff!important;
-  }
-
-  /* rows and lists */
-  body .ep-g.ep-r{background:linear-gradient(180deg,#f1f1f1 0,#fff 80px)!important;border-top:4px solid #111!important}
-  body .ep-g.ep-r.off{border-top-color:#c0392b!important}
-  body .mw-r,body .stk tr,body .lg-r,body .at-p{background:linear-gradient(90deg,#f1f1f1,#fff 65%)!important}
-  body .mw-r{border-left:4px solid #111!important}
-  body .mw-r.cur{background:linear-gradient(90deg,#e2e2e2,#fff 75%)!important}
-  body .dr{background:#f5f5f5!important}
-  body .ep-r .ep-ct{background:#e6e6e6!important}
-  body .ep-r .ep-dp{background:#ececec!important}
-  body .ep-r .ep-dp + .ep-n{background:#e6e6e6!important;color:#111!important}
-  body .ep-r .ep-dp + .ep-n i{color:#333!important}
-  body .qa,body .ep-st{background:linear-gradient(180deg,#f1f1f1,#fff)!important}
-
-  /* tabs, chips, subtabs */
-  body .dh-tab.lvt.on{background:linear-gradient(135deg,#0b6b6a,#14a3a1)!important}
-  body .chp.on{background:linear-gradient(135deg,#f6c445,#e0a100)!important}
-
-  /* More drawer and bottom bar */
-  body nav#nav{background:linear-gradient(180deg,#000,#0d0d0d)!important}
-  body nav#nav a{color:#ddd!important}
-  body nav#nav a.on{background:rgba(255,209,102,.16)!important;color:#ffd166!important}
-  body #bnav{background:rgba(0,0,0,.95)!important}
-
-  /* login page */
-  body .login{background:linear-gradient(160deg,#000 0%,#0d0d0d 45%,#262626 100%)!important}
-  body .login::after{background:#444!important}
+  .pc-pay{gap:5px}
+  .pc-pay b{font-size:13px}
+  .pc-pay>div{padding:6px}
+  body .ss-act .btn{flex:1 1 45%}
+  body .stk tr.ss-total{border-left-color:#0f3d5e}
 }
-/* ===== DEMO LOGIN BOX ===== */
-.demo{margin-top:16px;padding:12px 14px;border:1px dashed #b9c6d4;border-radius:10px;background:#f6f8fb;color:#1a1a1a;font-size:13px;line-height:1.7}
-.demo b{display:block;margin-bottom:4px;color:#111}
-.demo code{background:#e6eaf0;color:#111;padding:1px 6px;border-radius:4px;user-select:text;-webkit-user-select:text}
-.demo .lnk{margin-top:6px;color:#165a8a}
+.pc.off,body .pc.off{background:#f1f3f6!important;border-top-color:#9aa5b1!important;filter:grayscale(1);opacity:.75}
+/* ===== PRINT: plain white for black and white printers (keep LAST) ===== */
+@media print{
+  html,body,body.pslip{
+    background:#fff !important;
+    background-image:none !important;
+    color:#000 !important;
+  }
+  body.pslip #slipPrint{
+    background:#fff !important;
+    padding:0 !important;
+    margin:0 !important;
+  }
+  body.pslip main,body.pslip .lay,body.pslip .card{
+    background:#fff !important;
+    box-shadow:none !important;
+    border:0 !important;
+  }
+}
+.lite *,.lite *::before,.lite *::after{animation:none!important;transition:none!important}
+body .rt-tr{animation:rtmove var(--rtd,20s) linear infinite!important}
+body .rt-tr:hover{animation-play-state:paused!important}
+.lite .login::before,.lite .login::after{display:none!important}
+.lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.lite .card,.lite .dk,.lite .stat,.lite .pc,.lite .bc,.lite .bz,.lite .lk-c,.lite .ep-g,.lite .mw-r,.lite .qa,.lite .stk tr{box-shadow:none!important}
+.lite .spin{animation:spn .7s linear infinite!important}
+.lite #prog{animation:pg 1s linear infinite!important}
+.lite #ptr.go i{animation:spin2 .7s linear infinite!important}
+html.wv{--sat:0px!important}
+/* ===== FIELD STAFF floating button ===== */
+#fldFab{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:24;display:flex;align-items:center;gap:8px;height:50px;padding:0 20px;border:0;border-radius:25px;background:linear-gradient(145deg,#ffd166,#e0a100);color:#2d1f00;font-size:14px;font-weight:800;letter-spacing:.3px;box-shadow:0 8px 22px rgba(224,161,0,.5);cursor:pointer}
+#fldFab.hide{display:none}
+#fldFab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fldFab:active{transform:scale(.95)}
+body:has(.ov) #fldFab{display:none}
+@media(min-width:761px){#fldFab{bottom:24px}}
+/* ===== FIELD TRIP STEPS ===== */
+.fs-steps{display:flex;flex-direction:column;gap:8px;padding:14px}
+.fs-s{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.fs-n{width:30px;height:30px;border-radius:50%;background:#e3eef8;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.fs-t{flex:1;min-width:0}
+.fs-t b{display:block;font-size:14px;color:var(--navy)}
+.fs-t small{display:block;font-size:12px;color:var(--mut);line-height:1.35;margin-top:2px}
+.fs-s.done{border-color:#bfe6cd;background:linear-gradient(180deg,#f2fbf6,#fff)}
+.fs-s.done .fs-n{background:var(--ok);color:#fff}
+.fs-s.now{border-color:var(--navy2);box-shadow:0 0 0 2px rgba(22,90,138,.15)}
+.fs-s.lock{opacity:.55;background:#f4f6f9}
+.fs-s .btn,.fs-s .ep-b{flex-shrink:0}
+.at-th.fs-big{width:100%;height:260px}
+.at-th.fs-big img{object-fit:contain;background:#000}
+/* ===== LATE PUNCH FLOATING POP-UP ===== */
+.vp{position:fixed;left:12px;right:12px;top:calc(62px + env(safe-area-inset-top));max-width:460px;margin:0 auto;z-index:120;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px solid;box-shadow:0 10px 28px rgba(0,0,0,.25);animation:vpin .35s cubic-bezier(.2,.9,.3,1.2) both;cursor:pointer}
+.vp.out{opacity:0;transform:translateY(-14px);transition:all .3s}
+.vp-i{font-size:28px;line-height:1}
+.vp-t{flex:1;min-width:0}
+.vp-t b{display:block;font-size:13px}
+.vp-t span{display:block;font-size:13px;line-height:1.45;margin-top:2px;color:#1f2d3a}
+.vp-x{background:none;border:0;font-size:20px;line-height:1;color:#667788;padding:0}
+.vp-late{background:#fff3d6;border-color:#e0a100}.vp-late b{color:#a86a00}
+.vp-short{background:#fdeaea;border-color:#e08a82}.vp-short b{color:#c0392b}
+.vp-great{background:#e4f5ea;border-color:#7fcf9f}.vp-great b{color:#1b8a4b}
+@keyframes vpin{from{opacity:0;transform:translateY(-24px) scale(.95)}to{opacity:1;transform:none}}
+/* ===== LATE PUNCH POP-UP: animated + GenZ line ===== */
+.vp{overflow:hidden;border-width:2px}
+.vp-t .vp-g{font-size:18px;font-weight:800;line-height:1.3;color:#1f2d3a;margin:3px 0 0}
+.vp-t .vp-g + span{font-size:12px;color:#667788}
+.vp-i{display:inline-block;transform-origin:center}
+.vp-bar{display:none}
+.vp-late{color:#e0a100}.vp-short{color:#c0392b}.vp-great{color:#1b8a4b}
+.vp-late .vp-t span,.vp-short .vp-t span,.vp-great .vp-t span{color:#1f2d3a}
+.vp-t .vp-g + span{color:#667788!important}
+.vp-cf{position:absolute;top:-6px;font-size:15px;pointer-events:none}
+.lite .vp{animation:vpin2 .7s cubic-bezier(.2,1.3,.3,1) both!important}
+.lite .vp.out{animation:vpout .3s ease-in both!important}
+.lite .vp-i{animation:vpwig 1s ease-in-out .5s 3!important}
+.lite .vp-late .vp-i{animation-name:vpshake!important}
+.lite .vp-bar{animation:vpbar 7s linear both!important}
+.lite .vp-cf{animation:vpcf 1.8s ease-in both!important}
+@keyframes vpin2{0%{opacity:0;transform:translateY(-90px) scale(.8) rotate(-3deg)}60%{opacity:1;transform:translateY(8px) scale(1.04) rotate(1deg)}80%{transform:translateY(-3px) scale(.99)}100%{opacity:1;transform:none}}
+@keyframes vpout{to{opacity:0;transform:translateY(-40px) scale(.9)}}
+@keyframes vpwig{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-14deg) scale(1.25)}75%{transform:rotate(14deg) scale(1.25)}}
+@keyframes vpshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px) rotate(-8deg)}40%{transform:translateX(5px) rotate(8deg)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes vpbar{to{transform:scaleX(0)}}
+/* ===== EARLY / ON-TIME PUNCH POP-UP ===== */
+.vp-early{background:#e3f0ff;border-color:#2b7bbd;color:#2b7bbd}
+.vp-early b{color:#165a8a}
+.lite .vp-early .vp-i{animation:vplaunch 1.1s ease-in-out .5s 3!important}
+@keyframes vplaunch{0%,100%{transform:translate(0,0) rotate(0) scale(1)}40%{transform:translate(8px,-14px) rotate(-12deg) scale(1.3)}70%{transform:translate(-2px,3px) rotate(4deg) scale(1.05)}}
+@keyframes vpcf{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(110px) rotate(360deg);opacity:0}}
+/* ===== FULL-SCREEN PUNCH EMOJI ===== */
+.vf{position:fixed;left:0;right:0;top:0;bottom:0;z-index:120;overflow:hidden;cursor:pointer;background:rgba(10,25,40,.28)}
+@media(max-width:760px){.vf{bottom:0}}
+.vf-early{color:#2b7bbd}
+.vf-late{color:#c98200}
+.vf-short{color:#c0392b}
+.vf-great{color:#1b8a4b}
+.vf-t{display:none}
+.vf-m{position:absolute;left:18px;right:18px;top:calc(92px + env(safe-area-inset-top));max-width:520px;background:#fff;border:2px solid currentColor;border-radius:12px;padding:12px 14px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.vf-m b{display:block;font-size:13px;color:currentColor}
+.vf-m span{display:block;font-size:20px;font-weight:800;line-height:1.3;color:#1f2d3a;margin-top:2px}
+.vf-e{position:absolute;left:0;right:0;top:50%;margin-top:-70px;text-align:center}
+.vf-e span{display:inline-block;font-size:130px;line-height:1}
+.vf-s{position:absolute;left:50%;top:calc(50% + 90px);width:110px;height:14px;margin-left:-55px;border-radius:50%;background:rgba(0,0,0,.3)}
+.vf-x{display:none}
+.vf-bar{display:none}
+.lite .vf{animation:vfin .45s ease-out both!important}
+.lite .vf.out{animation:vfout .3s ease-in both!important}
+.lite .vf-e span{animation:vfFloat 2.4s ease-in-out infinite!important}
+.lite .vf-early .vf-e span{animation:vfLaunch 1.6s ease-in-out infinite!important}
+.lite .vf-late .vf-e span{animation:vfShake 1.1s ease-in-out infinite!important}
+.lite .vf-short .vf-e span{animation:vfLook 1.8s ease-in-out infinite!important}
+.lite .vf-great .vf-e span{animation:vfBounce 1.2s ease-in-out infinite!important}
+.lite .vf-s{animation:vfSh 2.4s ease-in-out infinite!important}
+.lite .vf-bar{animation:vfbar 7s linear both!important}
+@keyframes vfin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes vfout{to{opacity:0}}
+@keyframes vfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes vfLaunch{0%,100%{transform:translate(0,0) rotate(0) scale(1)}40%{transform:translate(14px,-26px) rotate(-12deg) scale(1.15)}70%{transform:translate(-4px,6px) rotate(4deg) scale(1.03)}}
+@keyframes vfShake{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-12px) rotate(-10deg)}40%{transform:translateX(12px) rotate(10deg)}60%{transform:translateX(-8px) rotate(-5deg)}80%{transform:translateX(8px) rotate(5deg)}}
+@keyframes vfLook{0%,100%{transform:translateX(0)}25%{transform:translateX(-22px)}60%{transform:translateX(22px)}}
+@keyframes vfBounce{0%,100%{transform:translateY(0) rotate(0) scale(1)}35%{transform:translateY(-28px) rotate(-12deg) scale(1.15)}70%{transform:translateY(0) rotate(12deg) scale(.96)}}
+@keyframes vfSh{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.75);opacity:.5}}
+@keyframes vfbar{to{transform:scaleX(0)}}
 </style>
 </head>
-<body data-company="<?= company ?>">
+<body data-company="Kisan Enterprises">
 <div id="prog"></div>
 <div id="boot">Loading...</div>
 <div id="app"></div>
@@ -2478,7 +2503,33 @@ nav#nav a.grp.has{color:#111}
 <script>
 (function () {
 'use strict';
-var CO = document.body.getAttribute('data-company') || 'Company';
+var CO = document.body.getAttribute('data-company') || 'Kisan Enterprises';
+(function () {
+  if (typeof google !== 'undefined' && google.script && google.script.run) return;
+  var API_URL = 'https://script.google.com/macros/s/AKfycbw6l03eEOZ6QAVVHHdjry5RfTTpk47gnmqZnsXhJe1ik3pL1q8GQX9gUfl6oTF-4SByLw/exec';
+  function go(kind, action, token, payload, h) {
+    fetch(API_URL, { method: 'POST', body: JSON.stringify({ kind: kind, action: action, token: token, payload: payload }) })
+      .then(function (r) { return r.json(); })
+      .then(function (x) { if (h.ok) h.ok(x); })
+      .catch(function (e) { if (h.fail) h.fail(e); });
+  }
+  function mk(h) {
+    var o = {
+      withSuccessHandler: function (f) { h.ok = f; return o; },
+      withFailureHandler: function (f) { h.fail = f; return o; },
+      apiPublic: function (a, p) { go('pub', a, '', p, h); },
+      apiEmployee: function (a, t, p) { go('emp', a, t, p, h); },
+      apiAdmin: function (a, t, p) { go('adm', a, t, p, h); }
+    };
+    return o;
+  }
+  window.google = { script: { run: {
+    withSuccessHandler: function (f) { return mk({ ok: f }); },
+    withFailureHandler: function (f) { return mk({ fail: f }); }
+  } } };
+})();
+document.documentElement.classList.add('lite');
+if (/; wv\)|WebView/i.test(navigator.userAgent)) document.documentElement.classList.add('wv');
 var LT = { CL: 'Casual Leave', SL: 'Sick Leave', OTHER: 'Other Leave' };
 var S = { role: null, token: null, user: null, cfg: {}, tab: 'emp', view: 'login', emps: [], df: {}, otp: false };
 var H = {}, PG = {}, CHG = {};
@@ -2490,7 +2541,7 @@ function v(id) { var e = document.getElementById(id); return e ? (e.type === 'ch
 function fd(s) { return s ? String(s).split('-').reverse().join('/') : ''; }
 function main(h) {
   var m = $('#main'); if (!m) return;
-  m.innerHTML = h;
+  m.innerHTML = h; if (h.indexOf('class="sk') < 0) clearTimeout(S.lt);
   if (S.anim && h.indexOf('class="sk') < 0) {
     S.anim = false; m.classList.remove('pgin'); void m.offsetWidth; m.classList.add('pgin'); countUp(m);
   }
@@ -2499,7 +2550,7 @@ function loader() {
   main('<div class="sk sk-t"></div><div class="sk-r"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div class="sk sk-c"></div><div class="sk sk-c"></div><div class="sk sk-c"></div>');
 }
 function badge(s) { return '<span class="badge b-' + esc(s) + '">' + esc(s) + '</span>'; }
-function toast(m, bad) { var d = document.createElement('div'); d.className = 'tst' + (bad ? ' bad' : ''); d.textContent = m; $('#toast').appendChild(d); setTimeout(function () { d.remove(); }, bad ? 6500 : 3500); }
+function toast(m, bad) { var d = document.createElement('div'); d.className = 'tst' + (bad ? ' bad' : ''); d.textContent = m; d.style.cursor = 'pointer'; d.onclick = function () { d.remove(); }; $('#toast').appendChild(d); setTimeout(function () { d.remove(); }, bad ? 6500 : 3500); }
 function opts(list, sel, blank) { var h = blank ? '<option value="">' + esc(blank) + '</option>' : ''; list.forEach(function (o) { var val = o[0], lab = o[1]; h += '<option value="' + esc(val) + '"' + (String(val) === String(sel) ? ' selected' : '') + '>' + esc(lab) + '</option>'; }); return h; }
 function empOpts(sel, blank, onlyActive) { return opts(S.emps.filter(function (e) { return !onlyActive || e.status === 'Active'; }).map(function (e) { return [e.id, e.name + ' (' + e.id + ')']; }), sel, blank); }
 function typeOpts(sel, blank) { return opts([['CL', 'Casual Leave'], ['SL', 'Sick Leave'], ['OTHER', 'Other Leave']], sel, blank); }
@@ -2540,7 +2591,14 @@ document.addEventListener('click', function (e) {
   var t = e.target;
   if (t && t.matches && t.matches('.dw input[type=date]') && !t.disabled && t.showPicker) { try { t.showPicker(); } catch (x) { } }
 });
-new MutationObserver(function () { labelCells(document); foldBars(document); liveSearch(document); dateFmt(document); }).observe(document.body, { childList: true, subtree: true });
+var moT = 0;
+new MutationObserver(function () {
+  if (moT) return;
+  moT = requestAnimationFrame(function () {
+    moT = 0;
+    ['main', 'modal'].forEach(function (id) { var r = document.getElementById(id); if (r) { labelCells(r); foldBars(r); liveSearch(r); dateFmt(r); } });
+  });
+}).observe(document.body, { childList: true, subtree: true });
 function fld(label, html, hint) { return '<label class="l">' + label + '</label>' + html + (hint ? '<div class="hint">' + hint + '</div>' : ''); }
 /* ---------- phone: fold long filter bars ---------- */
 function foldBars(root) {
@@ -2585,9 +2643,42 @@ function bg(kind, action, payload) { try { call(kind, action, payload).catch(fun
 
 /* ---------- FAST LAYER: instant tabs, instant buttons ---------- */
 var RC = {}, GEN = 0;
+var PC_OK = { 'emp|home': 1, 'emp|applications': 1, 'emp|holidays': 1, 'emp|attMonth': 1, 'adm|dashboard': 1, 'adm|listEmployees': 1, 'adm|listApplications': 1, 'adm|balanceSummary': 1, 'adm|attList': 1, 'adm|payslipList': 1, 'adm|listUnauthorized': 1 };
+var pcT = 0;
+function pcSave() {
+  clearTimeout(pcT);
+  pcT = setTimeout(function () {
+    try {
+      var o = {};
+      Object.keys(RC).forEach(function (x) {
+        var q = x.split('|');
+        if (PC_OK[q[0] + '|' + q[1]] && RC[x] && RC[x].t) o[x] = RC[x].d;
+      });
+      var s = JSON.stringify({ u: S.role + ':' + (S.user && S.user.id), d: o });
+      if (s.length < 1500000) localStorage.setItem('klc', s); else localStorage.removeItem('klc');
+    } catch (e) { }
+  }, 1500);
+}
+function pcLoad() {
+  try {
+    var st = JSON.parse(localStorage.getItem('klc') || 'null');
+    if (!st || st.u !== S.role + ':' + (S.user && S.user.id)) return;
+    Object.keys(st.d).forEach(function (x) { RC[x] = { d: st.d[x], s: JSON.stringify(st.d[x]), t: 1 }; });
+  } catch (e) { }
+}
+function attRestore() {
+  if (S.role !== 'emp' || !S.user) return;
+  try {
+    var st = JSON.parse(localStorage.getItem('kla2') || 'null'), n = new Date();
+    var td = n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2);
+    if (!st || String(st.u) !== String(S.user.id) || !st.d || st.d.date !== td) return;
+    AT.data = st.d; AT.cal = st.d.cal || null; AT.uid = String(S.user.id); AT.off = 0;
+  } catch (e) { }
+}
 var FAST = {};
-var RD = { 'emp|home': 1, 'emp|applications': 1, 'emp|holidays': 1, 'emp|myLeaves': 1, 'adm|dashboard': 1, 'adm|listEmployees': 1, 'adm|listApplications': 1, 'adm|balanceSummary': 1, 'adm|listUnauthorized': 1, 'adm|bonusList': 1, 'adm|listHolidays': 1, 'adm|listAdmins': 1 };
-var RO = { 'adm|attList': 1, 'adm|attFlags': 1, 'adm|attDetail': 1, 'adm|attPending': 1, 'adm|attRegister': 1, 'adm|payslipList': 1, 'adm|payslip': 1, 'adm|payslipPdf': 1, 'adm|payslipAccess': 1, 'emp|payslip': 1, 'emp|wageTracker': 1, 'emp|payAccList': 1, 'adm|payAccGet': 1, 'emp|payslipPdf': 1, 'adm|attPhoto': 1, 'emp|attToday': 1, 'emp|attMonth': 1, 'emp|attPhoto': 1, 'emp|attCheck': 1, 'emp|preview': 1, 'emp|notifyAdmin': 1, 'emp|ackPolicy': 1, 'emp|logout': 1, 'adm|logout': 1, 'adm|me': 1, 'adm|getApplication': 1, 'adm|getDocument': 1, 'adm|ledger': 1, 'adm|keList': 1, 'adm|keProfile': 1, 'adm|binList': 1, 'adm|listLog': 1, 'adm|getSettings': 1, 'adm|bonusRules': 1, 'adm|keMigrationPreview': 1, 'adm|suggestPenalty': 1, 'adm|notifyEmployee': 1 };
+var RD = { 'emp|home': 1, 'emp|applications': 1, 'emp|holidays': 1, 'emp|myLeaves': 1, 'adm|dashboard': 1, 'adm|listEmployees': 1, 'adm|listApplications': 1, 'adm|balanceSummary': 1, 'adm|listUnauthorized': 1, 'adm|bonusList': 1, 'adm|listHolidays': 1, 'adm|listAdmins': 1, 'adm|attList': 1, 'adm|attPending': 1, 'adm|attRegister': 1, 'adm|payslipList': 1, 'adm|salaryStatement': 1, 'adm|salaryDues': 1, 'emp|payslip': 1, 'emp|wageTracker': 1, 'emp|payAccList': 1, 'emp|attMonth': 1,  'adm|attFlags': 1 };
+var SOFT = { 'emp|home': 1, 'emp|applications': 1, 'adm|dashboard': 1, 'adm|listEmployees': 1, 'adm|listApplications': 1, 'adm|balanceSummary': 1, 'adm|attList': 1, 'adm|attPending': 1, 'adm|attRegister': 1, 'adm|attFlags': 1, 'adm|payslipList': 1, 'adm|salaryStatement': 1, 'adm|salaryDues': 1, 'emp|payslip': 1, 'emp|wageTracker': 1, 'emp|payAccList': 1, 'emp|attMonth': 1 };
+var RO = { 'adm|attDetail': 1, 'adm|salaryStatementPdf': 1, 'adm|payslip': 1, 'adm|payslipPdf': 1, 'adm|payslipAccess': 1, 'adm|payAccGet': 1, 'emp|payslipPdf': 1, 'adm|attPhoto': 1, 'emp|attToday': 1, 'emp|attPhoto': 1, 'emp|attCheck': 1, 'emp|fldToday': 1, 'emp|fldPhoto': 1, 'emp|fldSelfie': 1, 'emp|fldFormInfo': 1, 'emp|fldVisitSave': 1, 'emp|fldOdo': 1, 'emp|preview': 1, 'emp|notifyAdmin': 1, 'emp|ackPolicy': 1, 'emp|logout': 1, 'adm|logout': 1, 'adm|me': 1, 'adm|getApplication': 1, 'adm|getDocument': 1, 'adm|ledger': 1, 'adm|keList': 1, 'adm|keProfile': 1, 'adm|binList': 1, 'adm|listLog': 1, 'adm|bonusRules': 1, 'adm|keMigrationPreview': 1, 'adm|suggestPenalty': 1, 'adm|notifyEmployee': 1, 'adm|advList': 1, 'emp|payAccAdvList': 1, 'adm|fldVisits': 1, 'adm|fldVisit': 1, 'adm|fldPhoto': 1, 'adm|fldTrips': 1, 'adm|fldReqGet': 1, 'adm|lateList': 1, 'adm|extraList': 1, 'adm|empDocList': 1, 'adm|empDocGet': 1, 'adm|empDocUpload': 1, 'adm|empDocDelete': 1 };
 
 function ckey(k, p) {
   var q = {}, cy = new Date().getFullYear();
@@ -2612,7 +2703,9 @@ function call(kind, action, payload) {
       raw(kind, action, payload).then(function (d) {
         e.busy = false;
         if (gen !== GEN) return;
-        RC[key] = { d: d, s: JSON.stringify(d), t: Date.now() };
+        var s2 = JSON.stringify(d), changed = s2 !== e.s;
+        RC[key] = { d: d, s: s2, t: Date.now() }; pcSave();
+        if (changed && SOFT[k] && S.page === pg && !(k === 'emp|attMonth' && pg === 'home')) softRender(pg);
       }).catch(function (er) { e.busy = false; if (er && er.code === 'AUTH') signOut(er.message); });
     }
     return Promise.resolve(e.d);
@@ -2620,7 +2713,7 @@ function call(kind, action, payload) {
   return raw(kind, action, payload).then(function (d) {
     if (gen === GEN) {
       var ent = { d: d, s: JSON.stringify(d), t: Date.now() };
-      RC[key] = ent;
+      RC[key] = ent; pcSave();
       if (k === 'adm|bonusList' && d && d.year) RC[ckey(k, { year: d.year })] = ent;
     }
     return d;
@@ -2686,7 +2779,7 @@ function fastApp(act, payload, id, status, was) {
 function warm() {
   var list = S.role === 'emp'
     ? [['emp', 'applications'], ['emp', 'holidays']]
-    : [['adm', 'listEmployees'], ['adm', 'bonusList', { year: '' }], ['adm', 'listApplications', {}], ['adm', 'balanceSummary', { year: '' }], ['adm', 'listUnauthorized'], ['adm', 'listHolidays', { year: undefined }], ['adm', 'listAdmins']];
+    : [['adm', 'listEmployees'], ['adm', 'listApplications', {}], ['adm', 'payslipList', {}], ['adm', 'salaryStatement', {}], ['adm', 'attList', { date: '' }]];
   var i = 0, role = S.role;
   (function next() {
     if (S.role !== role || i >= list.length) return;
@@ -2753,6 +2846,7 @@ document.addEventListener('submit', function (e) {
 window.addEventListener('error', function (e) { toast('Unexpected error: ' + e.message, true); });
 /* ======== MOBILE UI v3 ======== */
 function countUp(root) {
+  return; // disabled for speed: numbers appear instantly
   $$('.dk b,.stat b,.mw-sum b', root).forEach(function (el) {
     var t = el.textContent.trim();
     if (!/^\d+(\.\d+)?$/.test(t) || !el.firstChild) return;
@@ -2872,6 +2966,401 @@ function fabHtml() {
     return '<a class="fa" data-a="' + x[0] + '"' + (x[1] ? ' data-p="' + x[1] + '"' : '') + '><span>' + x[3] + '</span><i>' + x[2] + '</i></a>';
   }).join('') + '</div><button class="fm" data-a="fab" aria-label="Quick actions">+</button></div>';
 }
+function fieldFabHtml() {
+  if (S.role !== 'emp') return '';
+  return '<button id="fldFab" class="hide" data-a="go" data-p="field" aria-label="Field Staff"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Field</span></button>';
+}
+function fieldFabSync(p) {
+  var b = $('#fldFab'); if (!b) return;
+  b.classList.toggle('hide', !(S.role === 'emp' && S.fieldOn && p !== 'field'));
+}
+var FLD = { list: [], dateText: '', actor: '', staff: [], selfId: '', name: '' };
+function fa() { return FLD.actor ? { actAs: FLD.actor } : {}; }
+function fldRowsHtml() {
+  if (!FLD.list.length) return '<div class="ld">No visit selfie taken today.</div>';
+  return FLD.list.map(function (x) {
+    return '<div class="mw-r" data-a="fldOpen" data-id="' + esc(x.id) + '" style="cursor:pointer"><div class="mw-m" style="width:78px">' + esc(x.time) +
+      '</div><div class="mw-c"><span class="at-chip ' + (x.good ? 'ok' : 'warn') + '">' + esc(x.label) + '</span>' + (x.visitId ? '<span class="at-chip gry">Form saved</span>' : '<span class="at-chip bad">Form pending</span>') + '</div><span class="hint">Open &rsaquo;</span></div>';
+  }).join('');
+}
+function fldStepHtml(no, title, sub, state, btn) {
+  return '<div class="fs-s ' + state + '"><div class="fs-n">' + (state === 'done' ? '&#10003;' : no) + '</div>' +
+    '<div class="fs-t"><b>' + title + '</b><small>' + sub + '</small></div>' + (btn || '') + '</div>';
+}
+function fldDraw() {
+  var T0 = FLD.trip || { state: 'none' }, fresh = T0.state === 'closed' && !!FLD.newTrip;
+  var T = fresh ? { state: 'none' } : T0, open = T.state === 'open', closed = T.state === 'closed';
+  var unlocked = !!FLD.picked || open || closed, notStarted = T.state === 'none';
+  var saved = T.formsSaved || 0, pend = T.formsPending || 0, canEnd = open && saved > 0;
+  var state = closed ? 'Trip completed' : !unlocked ? 'Ready when you are' : !T.start ? 'Enter the odometer reading' : pend ? pend + ' visit form(s) pending' : saved ? 'On the road' : 'Take a selfie at the visit site';
+  var big;
+  if (closed) big = '<button class="pbtn done" disabled><b>&#10003;</b><small>COMPLETED</small></button>';
+  else if (open) big = '<button class="pbtn done" disabled><span class="pr"></span><span class="pr p2"></span><small style="font-size:14px;letter-spacing:.8px">TRIP ON</small></button>';
+  else if (unlocked) big = '<button class="pbtn done" disabled><small style="font-size:14px;letter-spacing:.8px">STARTED</small></button>';
+  else big = '<button class="pbtn in" data-a="fldWho" data-go="1"><span class="pr"></span><span class="pr p2"></span><small style="font-size:14px;letter-spacing:.8px">START VISIT</small></button>';
+
+  var s1 = fldStepHtml(1, 'Odometer (start)',
+    T.start ? 'Submitted ' + esc(T.start.time) + ' &middot; ' + esc(T.start.km) + ' km' : (unlocked ? 'Photo of the odometer before you leave the office.' : 'Tap START VISIT and choose the employee first.'),
+    T.start ? 'done' : (unlocked ? 'now' : 'lock'),
+    T.start ? '<button class="ep-b" data-a="odoView" data-id="' + esc(T.start.id) + '">View</button>' : (unlocked ? '<button class="btn sm ok" data-a="odoOpen" data-t="START">Enter reading</button>' : ''));
+  var s2 = fldStepHtml(2, 'Selfie &amp; visit form', saved + ' visit form(s) saved' + (pend ? ', ' + pend + ' pending' : '') + '.',
+    saved > 0 ? 'done' : 'now',
+    closed ? '' : '<button class="btn sm ok" data-a="fldSelfie">' + (saved || pend ? 'Add visit' : 'Take selfie') + '</button>');
+  var s3 = fldStepHtml(3, 'Odometer (end)',
+    closed ? 'Submitted ' + esc(T.end.time) + ' &middot; ' + esc(T.end.km) + ' km &middot; ' + esc(T.distance) + ' km travelled'
+      : canEnd ? 'Photo of the odometer when you are back.' : 'Opens after at least one visit form is saved.',
+    closed ? 'done' : (canEnd ? 'now' : 'lock'),
+    closed ? '<button class="ep-b" data-a="odoView" data-id="' + esc(T.end.id) + '">View</button>'
+      : canEnd ? '<button class="btn sm ok" data-a="odoOpen" data-t="END">Enter reading</button>' : '');
+
+  var tripBy = unlocked
+    ? '<div class="pn-sw" style="margin:12px 14px 0"><div><b>Trip by: ' + esc(FLD.name) + '</b><small>' + (closed ? 'Trip completed &#10003;' : 'Odometer, selfies and visit forms are saved for this employee.') + '</small></div>' +
+      (notStarted ? '<button class="btn sm ghost" data-a="fldWho">Change</button>' : closed ? '<button class="btn sm ok" data-a="fldNew">Start new trip</button>' : '') + '</div>'
+    : '';
+
+  T = FLD.trip || { state: 'none' }; open = T.state === 'open'; closed = T.state === 'closed';
+  saved = T.formsSaved || 0; pend = T.formsPending || 0; canEnd = open;
+  state = closed ? 'Day completed' : !T.start ? 'Odometer start not entered' : pend ? pend + ' visit form(s) pending' : 'Take a selfie at the visit site';
+  big = closed ? '<button class="pbtn done" disabled><b>&#10003;</b><small>COMPLETED</small></button>'
+    : open ? '<button class="pbtn done" disabled><span class="pr"></span><span class="pr p2"></span><small style="font-size:14px">DAY ON</small></button>'
+    : '<button class="pbtn done" disabled><small style="font-size:12px">' + (T.start ? 'FIELD VISIT' : 'ENTER START KM') + '</small></button>';
+  s1 = fldStepHtml(1, 'Odometer (start)', T.start ? 'Submitted ' + esc(T.start.time) + ' &middot; ' + esc(T.start.km) + ' km' : (closed ? 'Not entered today.' : 'Not entered at punch in. Enter it here.'),
+    T.start ? 'done' : (closed ? 'lock' : 'now'), T.start ? '<button class="ep-b" data-a="odoView" data-id="' + esc(T.start.id) + '">View</button>' : (closed ? '' : '<button class="btn sm ok" data-a="odoOpen" data-t="START">Enter reading</button>'));
+  s2 = fldStepHtml(2, 'Selfie &amp; visit form', saved + ' visit form(s) saved' + (pend ? ', ' + pend + ' pending' : '') + '.',
+    saved > 0 ? 'done' : 'now',
+    '<button class="btn sm ok" data-a="fldSelfie">' + (saved || pend ? 'Add visit' : 'Take selfie') + '</button>');
+  s3 = fldStepHtml(3, 'Odometer (end)', closed ? esc(T.end.km) + ' km &middot; ' + esc(T.distance) + ' km travelled' : (open ? 'Not entered at punch out. Enter it here.' : 'Enter the start reading first.'),
+    closed ? 'done' : (open ? 'now' : 'lock'), closed ? '<button class="ep-b" data-a="odoView" data-id="' + esc(T.end.id) + '">View</button>' : (open ? '<button class="btn sm ok" data-a="odoOpen" data-t="END">Enter reading</button>' : ''));
+  var PU = FLD.punch || {};
+  var canStart = !!PU.inn && !T.start && !closed;
+  var canEndN = !!T.start && !closed && !!(PU.out || PU.pio);
+  state = closed ? 'Day completed' : !T.start ? (PU.inn ? 'Enter the start odometer' : 'Punch in to start') : canEndN ? 'Enter the end odometer' : 'Trip on';
+  s1 = fldStepHtml(1, 'Odometer (start)',
+    T.start ? 'Submitted ' + esc(T.start.time) + ' &middot; ' + esc(T.start.km) + ' km' : (PU.inn ? 'You have punched in. Enter the start reading.' : 'Opens after you punch in.'),
+    T.start ? 'done' : (canStart ? 'now' : 'lock'),
+    T.start ? '<button class="ep-b" data-a="odoView" data-id="' + esc(T.start.id) + '">View</button>' : (canStart ? '<button class="btn sm ok" data-a="odoOpen" data-t="START">Enter reading</button>' : ''));
+  s3 = fldStepHtml(2, 'Odometer (end)',
+    closed ? esc(T.end.km) + ' km &middot; ' + esc(T.distance) + ' km travelled' : (!T.start ? 'Enter the start reading first.' : canEndN ? 'You have punched out. Enter the end reading.' : 'Opens after you punch out.'),
+    closed ? 'done' : (canEndN ? 'now' : 'lock'),
+    closed ? '<button class="ep-b" data-a="odoView" data-id="' + esc(T.end.id) + '">View</button>' : (canEndN ? '<button class="btn sm ok" data-a="odoOpen" data-t="END">Enter reading</button>' : ''));
+  tripBy = '';
+  main('<h2>Field Staff</h2>' +
+    '<div class="card at pk"><div class="pk-hero"><div class="pk-glow"></div>' +
+    '<div class="pk-top"><div><div class="pk-gr">Field visit</div><small>' + esc(FLD.dateText) + '</small></div></div>' +
+    '<div class="pk-mid"><div class="pk-c"><div class="pk-work"><small>Trip distance</small><b>' + (T.distance != null ? T.distance + ' km' : '--') + '</b></div>' +
+    '<span class="pk-state">' + state + '</span></div>' + big + '</div></div>' +
+    tripBy +
+    '<div class="fs-steps">' + s1 + s3 + '</div>' +
+    '<div class="pk-notes"><div class="hint">Photo, time and location are recorded and can be seen by Admin.</div></div></div>' +
+'<div class="card mw"><h3>Form filling (selfie required)</h3>' +
+'<div class="hint" style="margin:-6px 0 10px">Separate from the odometer. At each customer site, tap Start form, take a selfie, then fill the visit form.</div>' +
+    '<div class="msg ' + (pend ? 'w' : 'i') + '" style="margin:0 0 10px">' + saved + ' visit form(s) saved' + (pend ? ', ' + pend + ' pending. Open them below.' : '.') + '</div>' +
+    '<button class="btn ok" style="width:100%" data-a="fldSelfie">Start form</button></div>' +
+    '<div class="card mw"><h3>Today\'s field visits</h3><div id="fldList">' + fldRowsHtml() + '</div></div>' +
+    '<div class="card mw"><h3>My visits (last 14 days)</h3><div id="fldVis">' + fldVisRows() + '</div></div>');
+}
+function fldApply(d) {
+  AT.off = d.serverNow - Date.now();
+  FLD.list = d.list || []; FLD.dateText = d.dateText || ''; FLD.visits = d.visits || []; FLD.trip = d.trip || { state: 'none' };
+  FLD.staff = d.staff || []; FLD.selfId = d.selfId || ''; FLD.name = d.name || '';
+  if (FLD.trip.state === 'open') FLD.newTrip = false;
+}
+PG.field = function () {
+  return Promise.all([E('fldToday', fa()), E('attToday').catch(function () { return null; })]).then(function (r) {
+    var a = r[1], t = a && a.today ? a.today : {};
+    FLD.punch = { inn: !!t.inTime, out: !!t.outTime, pio: !!(a && a.pio) };
+    fldApply(r[0]); fldDraw();
+  });
+};
+function fldReload() {
+  if (S.page !== 'field') return;
+  E('fldToday', fa()).then(function (d) { if (S.page === 'field') { fldApply(d); fldDraw(); } })
+    .catch(function (e) { if (e && e.code === 'AUTH') signOut(e.message); });
+}
+
+/* ---------- odometer (start / end) ---------- */
+var OD = null;
+function odoLocate() {   // best effort only: never blocks the reading
+  return new Promise(function (res) {
+    if (!navigator.geolocation) { res(null); return; }
+    var done = false, t = setTimeout(function () { if (!done) { done = true; res(null); } }, 8000);
+    try {
+      navigator.geolocation.getCurrentPosition(function (p) {
+        if (done) return; done = true; clearTimeout(t);
+        res({ lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy) });
+      }, function () { if (done) return; done = true; clearTimeout(t); res(null); }, { enableHighAccuracy: true, maximumAge: 20000, timeout: 7000 });
+    } catch (e) { if (!done) { done = true; clearTimeout(t); res(null); } }
+  });
+}
+H.odoOpen = function (d) {
+  var type = d.t === 'END' ? 'END' : 'START', T = FLD.trip || {};
+  if (type === 'START' && T.state === 'open') { toast('Your trip has already started.', true); return; }
+  if (type === 'END' && T.state !== 'open') { toast('Enter the start reading first.', true); return; }
+  OD = { type: type, photo: '', busy: false, req: 'O' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10) };
+  modal(type === 'START' ? 'Odometer (start)' : 'Odometer (end)',
+    '<div class="msg i">' + (type === 'START' ? 'Take a clear photo of the odometer and type the reading. Selfie and visit form open after this is submitted.' : 'Take a clear photo of the odometer and type the reading.') + '</div>' +
+    fld('Odometer reading (km) <span style="color:#c0392b">*</span>', '<input type="number" id="odKm" min="0" step="any" inputmode="decimal">',
+      type === 'END' && T.start ? 'Start reading was ' + esc(T.start.km) + ' km.' : '') +
+    fld('Odometer photo <span style="color:#c0392b">*</span>', '<div class="cal-ps"><div class="at-th cal-th" id="odPh">&#128247;</div></div>' +
+      '<input type="file" id="odFile" class="pn-file" accept="image/*" capture="environment" data-ch="odoPhoto">' +
+      '<label class="btn sm ghost pn-lb" for="odFile">Take photo</label>'),
+    '<button class="btn gr" data-a="mclose">Cancel</button><button class="btn ok" data-a="odoSave">Submit</button>');
+};
+CHG.odoPhoto = function (el) {
+  var f = el.files && el.files[0];
+  if (!f || !OD) return;
+  if (!/^image\//.test(f.type)) { toast('Please take a photo.', true); el.value = ''; return; }
+  var r = new FileReader();
+  r.onload = function () {
+    var im = new Image();
+    im.onload = function () {
+      var u = fvShrink(im); el.value = '';
+      if (!u) { toast('The photo is too large. Please take it again.', true); return; }
+      if (!OD) return;
+      OD.photo = u;
+      var t = document.getElementById('odPh'); if (t) t.innerHTML = '<img alt="Odometer" src="' + u + '">';
+    };
+    im.onerror = function () { toast('That photo could not be read. Please try again.', true); };
+    im.src = r.result;
+  };
+  r.onerror = function () { toast('That photo could not be read. Please try again.', true); };
+  r.readAsDataURL(f);
+};
+H.odoSave = function (d, b) {
+  if (!OD || OD.busy) return;
+  var km = parseFloat(v('odKm'));
+  if (!isFinite(km) || km < 0) { toast('Please enter the odometer reading.', true); return; }
+  if (!OD.photo) { toast('Please take the odometer photo.', true); return; }
+  var p = { type: OD.type, km: km, photo: { data: OD.photo.split(',')[1] }, requestId: OD.req };
+  Object.assign(p, fa());
+  OD.busy = true;
+  run(b, function () {
+    return odoLocate().then(function (L) {
+      if (L) { p.lat = L.lat; p.lng = L.lng; p.accuracy = L.acc; }
+      return E('fldOdo', p);
+    }).then(function (r) { toast(r.message); OD = null; closeModal(); fldReload(); });
+  }, 'Saving...').then(function () { if (OD) OD.busy = false; });
+};
+H.odoView = function (d) {
+  var T = FLD.trip || {}, x = (T.start && T.start.id === d.id) ? T.start : (T.end && T.end.id === d.id ? T.end : null);
+  if (!x) return;
+  modal('Odometer (' + (x.kind === 'END' ? 'end' : 'start') + ')',
+    '<div class="cal-ps"><div class="at-th cal-th fs-big" id="fldph" data-id="' + esc(x.id) + '"><span class="spin"></span></div></div>' +
+    '<div class="kv cal-kv"><b>Reading</b><span>' + esc(x.km) + ' km</span><b>Time</b><span>' + esc(x.time) + '</span></div>',
+    '<button class="btn gr" data-a="mclose">Close</button>');
+  fldThumb(d.id);
+};
+function fldAdd(s) {
+  if (!FLD.list.some(function (x) { return x.id === s.id; })) FLD.list.unshift(s);
+  var el = $('#fldList'); if (el && S.page === 'field') el.innerHTML = fldRowsHtml();
+}
+function fldThumb(id) {
+  var key = 'F' + id;
+  function put(u) { var e = document.getElementById('fldph'); if (e && e.getAttribute('data-id') === id) e.innerHTML = u ? '<img alt="Selfie" src="' + u + '">' : '&ndash;'; }
+  if (AT.ph[key]) { put(AT.ph[key]); return; }
+  E('fldPhoto', Object.assign({ id: id }, fa())).then(function (r) { AT.ph[key] = 'data:' + r.mime + ';base64,' + r.data; put(AT.ph[key]); })
+    .catch(function (e) { if (e && e.code === 'AUTH') { signOut(e.message); return; } put(''); });
+}
+function fldDetail(id) {
+  var x = FLD.list.filter(function (y) { return y.id === id; })[0]; if (!x) return;
+  var body = '<div class="cal-ps"><div class="cal-p"><div class="at-th cal-th" id="fldph" data-id="' + esc(id) + '"><span class="spin"></span></div><small>Selfie</small></div></div>' +
+    '<div class="kv cal-kv"><b>Time</b><span>' + esc(x.time) + '</span><b>Date</b><span>' + esc(x.dateText) + '</span>' +
+    '<b>Location</b><span><span class="at-chip ' + (x.good ? 'ok' : 'warn') + '">' + esc(x.label) + '</span></span>' +
+    '<b>GPS accuracy</b><span>' + (x.acc != null ? '&plusmn;' + x.acc + ' m' : '-') + '</span></div>' +
+    mapLinks([['Selfie', x.lat, x.lng]]);
+  modal('Field visit', body, '<button class="btn gr" data-a="mclose">Close</button>' + (x.visitId ? '' : '<button class="btn ok" data-a="fldForm" data-id="' + esc(id) + '">Fill visit form</button>'));
+  fldThumb(id);
+}
+H.fldOpen = function (d) { fldDetail(d.id); };
+H.fldWho = function (d) {
+  var go = d && d.go === '1', cur = FLD.actor || FLD.selfId;
+  var rows = (FLD.staff || []).map(function (s) {
+    return '<button class="btn ' + (s.id === cur ? 'ok' : 'ghost') + '" style="width:100%;margin-bottom:8px" data-a="fldPick" data-id="' + esc(s.id) + '" data-go="' + (go ? '1' : '') + '">' +
+      esc(s.name) + (s.id === FLD.selfId ? ' (logged in)' : '') + '</button>';
+  }).join('');
+  modal(go ? 'Who is doing this trip?' : 'Change employee',
+    '<div class="msg i">Select the employee going on this trip. His odometer readings, selfies and visit forms are saved under his name.</div>' + (rows || '<div class="ld">No Field Staff found.</div>'),
+    '<button class="btn gr" data-a="mclose">Cancel</button>');
+};
+H.fldNew = function () { FLD.newTrip = true; FLD.picked = false; fldDraw(); H.fldWho({ go: '1' }); };
+H.fldPick = function (d) {
+  var go = d.go === '1';
+  FLD.actor = d.id === FLD.selfId ? '' : d.id;
+  if (go) FLD.picked = true;
+  closeModal();
+  E('fldToday', fa()).then(function (r) {
+    fldApply(r);
+    if (S.page === 'field') fldDraw();
+  }).catch(function (e) { if (e.code === 'AUTH') signOut(e.message); else toast(e.message, true); });
+};
+H.fldSelfie = function () {
+  PN = { type: 'FIELD', stream: null, watch: null, pos: null, locErr: '', photo: null, photoUrl: '', mode: 'live', why: '', step: 'cam', snap: null, chk: null, busy: false, locating: false, locTok: 0, best: null, locStart: 0, locTm: null, locDeadline: 0,
+    req: 'F' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10), clock: null };
+  modal('Visit selfie', pnBody(), '<span></span>');
+  var m = $('#modal .md'); if (m) m.classList.add('pn');
+  pnFoot('<button class="btn gr" data-a="mclose">Cancel</button><button class="btn pn-main" disabled>Starting camera...</button>');
+  var dt = $('#pnDate'); if (dt) dt.textContent = FLD.dateText || '';
+  pnTick(); PN.clock = setInterval(pnTick, 1000);
+  pnLocShow(); pnWatchStart(); pnStartCam();   // GPS warms up while the camera starts
+};
+function pnStepField(cancel) {
+  var warnEl = $('#pnWarn'), w = '', ok = false;
+  if (PN.locating) w = '<div class="msg i"><span class="spin"></span> Fetching your location... please wait.</div>';
+  else if (!PN.pos) w = '<div class="msg e"><b>Location not available, try again.</b> The selfie is not saved without your location. Turn on GPS, allow location and tap "Try location again".</div>';
+  else {
+    ok = true;
+    w = '<div class="msg o"><b>Location captured</b> (&plusmn;' + PN.pos.acc + ' m)</div>';
+  }
+  if (warnEl) warnEl.innerHTML = w;
+  pnFoot(cancel + (PN.locating ? '' : '<button class="btn gr" data-a="pnRetake">Retake</button>') +
+    (!PN.locating && !PN.pos ? '<button class="btn pn-main" data-a="pnRetryLoc">Try location again</button>' : '') +
+    (ok ? '<button class="btn pn-main ok" id="pnBtn" data-a="fldSend">Save selfie</button>' : ''));
+}
+H.fldSend = function (d, b) {
+  if (!PN || PN.type !== 'FIELD' || !PN.photo || PN.busy) return;
+  var L = PN.pos && PN.best && PN.best.acc < PN.pos.acc ? PN.best : PN.pos;
+  if (!L) { toast('Location not available, try again.', true); return; }
+  var p = { photo: { data: PN.photo }, requestId: PN.req, lat: L.lat, lng: L.lng, accuracy: L.acc };
+  Object.assign(p, fa());
+  PN.busy = true;
+  run(b, function () {
+    return E('fldSelfie', p).then(function (r) {
+      toast(r.message);
+      pnCleanup();                 // stops camera, GPS and clock; the same pop-up window is reused for the details
+      fldAdd(r.selfie); fldReload();
+      fldDetail(r.selfie.id);
+    });
+  }, 'Saving...').then(function () { if (PN) PN.busy = false; });
+};
+/* ---------- STEP 3: visit form ---------- */
+var FV = null, FV_MAX = 260000;   // card / requirement photo: about 200 KB (separate from the selfie limit)
+var FV_UP = ' style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()" autocomplete="off"';
+function fvLab(k, t) { return t + (FV.info.required[k] ? ' <span style="color:#c0392b">*</span>' : ''); }
+function fvText(k, label, attrs) { return fld(fvLab(k, label), '<input type="text" id="fv_' + k + '"' + (attrs || FV_UP) + '>'); }
+function fvSel(k, label, list) {
+  return fld(fvLab(k, label), '<div class="sec" style="margin-top:0;display:flex;flex-wrap:wrap;gap:4px 18px">' +
+    list.map(function (x) {
+      return '<label class="hb"><input type="checkbox" class="fvo fvo_' + k + '" data-ch="fvPick" data-k="' + k + '" value="' + esc(x) + '"> <span>' + esc(x) + '</span></label>';
+    }).join('') + '</div>', 'Tick one. Tick it again to clear.');
+}
+function fvGet(k) { var g = $$('.fvo_' + k + ':checked'); return g.length ? g[0].value : v('fv_' + k); }
+function fvPhoto(k, label) {
+  return fld(fvLab(k + 'Photo', label), '<div class="cal-ps"><div class="at-th cal-th" id="fvph_' + k + '">&#128247;</div></div>' +
+    '<input type="file" id="fvf_' + k + '" class="pn-file" accept="image/*" capture="environment" data-ch="fvPhoto" data-k="' + k + '">' +
+    '<label class="btn sm ghost pn-lb" for="fvf_' + k + '">Take photo</label>');
+}
+H.fldForm = function (d) {
+  modalLoading('Visit form');
+  E('fldFormInfo', fa()).then(function (i) {
+    FV = { selfieId: d.id, info: i, card: '', req: '', reqKey: 'V' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10) };
+    var o = i.options;
+    var staff = i.staff.map(function (s) {
+      var me = s.id === i.selfId;
+      return '<label class="hb"><input type="checkbox" class="fvst" value="' + esc(s.id) + '"' + (me ? ' checked disabled' : '') + '> <span>' + esc(s.name) + (me ? ' (you)' : '') + '</span></label>';
+    }).join('');
+    var body = '<div class="msg i">Date and time are saved automatically by the server. Typed text becomes CAPITAL LETTERS.' + (Object.keys(i.required).length ? ' Fields marked <b style="color:#c0392b">*</b> are required.' : '') + '</div>' +
+      fld('Employees on this visit', '<div class="sec" style="margin-top:0">' + staff + '</div>', 'Tick the other Field Staff who were with you. The visit appears in their Field tab too.') +
+      fvText('customer', 'Customer / company name') + fvText('contact', 'Contact person name') + fvText('designation', 'Designation') +
+      fld(fvLab('phone', 'Phone no. (10 digits)'), '<input type="text" id="fv_phone" maxlength="10" inputmode="numeric" autocomplete="off" oninput="this.value=this.value.replace(/[^0-9]/g,\'\').slice(0,10)">') +
+      fld(fvLab('address', 'Address'), '<textarea id="fv_address" rows="2" maxlength="300"' + FV_UP + '></textarea>') +
+      fld(fvLab('email', 'Email'), '<input type="text" id="fv_email" inputmode="email" autocomplete="off" autocapitalize="none">') +
+      fvSel('ctype', 'Type of customer', o.ctype) + fvSel('purpose', 'Purpose of visit', o.purpose) +
+      '<div id="fvAmt" style="display:none">' + fld(fvLab('amount', 'Amount collected (Rs)'), '<input type="number" id="fv_amount" min="0" step="any" inputmode="decimal">') + '</div>' +
+      fvText('product', 'Product they are interested in') +
+      fld(fvLab('discussion', 'Any discussion'), '<textarea id="fv_discussion" rows="4" maxlength="2000"' + FV_UP + '></textarea>') +
+      fvSel('interest', 'Interest level', o.interest) + fvSel('timeline', 'Expected timeline', o.timeline) +
+      fld(fvLab('orderSize', 'Expected order size (Rs)'), '<input type="number" id="fv_orderSize" min="0" step="any" inputmode="decimal">') +
+      fvSel('nextAction', 'Next action', o.nextAction) +
+      fvPhoto('card', 'Photo of visiting card') + fvPhoto('req', 'Photo for requirement');
+    modal('Visit form', body, '<button class="btn gr" data-a="mclose">Cancel</button><button class="btn ok" data-a="fvSave">Save visit</button>');
+  }).catch(function (e) { closeModal(); if (e.code === 'AUTH') signOut(e.message); else toast(e.message, true); });
+};
+CHG.fvPick = function (el) {
+  var k = el.getAttribute('data-k');
+  if (el.checked) $$('.fvo_' + k).forEach(function (c) { if (c !== el) c.checked = false; });
+  if (k === 'purpose') { var a = $('#fvAmt'); if (a) a.style.display = fvGet('purpose') === 'PAYMENT COLLECTION' ? '' : 'none'; }
+};
+/* camera only (capture), then shrink: about 700-1000 px wide, about 120-200 KB */
+function fvShrink(im) {
+  var ws = [1000, 850, 700, 560], q = [0.72, 0.6, 0.5, 0.4];
+  for (var a = 0; a < ws.length; a++) {
+    var w = Math.min(ws[a], im.naturalWidth), h = Math.round(im.naturalHeight * w / im.naturalWidth);
+    var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(im, 0, 0, w, h);
+    for (var i = 0; i < q.length; i++) { var u = c.toDataURL('image/jpeg', q[i]); if (u.length <= FV_MAX) return u; }
+  }
+  return '';
+}
+CHG.fvPhoto = function (el) {
+  var f = el.files && el.files[0], k = el.getAttribute('data-k');
+  if (!f || !FV) return;
+  if (!/^image\//.test(f.type)) { toast('Please take a photo.', true); el.value = ''; return; }
+  var r = new FileReader();
+  r.onload = function () {
+    var im = new Image();
+    im.onload = function () {
+      var u = fvShrink(im); el.value = '';
+      if (!u) { toast('The photo is too large. Please take it again.', true); return; }
+      if (!FV) return;
+      FV[k] = u;
+      var t = document.getElementById('fvph_' + k); if (t) t.innerHTML = '<img alt="Photo" src="' + u + '">';
+    };
+    im.onerror = function () { toast('That photo could not be read. Please try again.', true); };
+    im.src = r.result;
+  };
+  r.onerror = function () { toast('That photo could not be read. Please try again.', true); };
+  r.readAsDataURL(f);
+};
+H.fvSave = function (d, b) {
+  if (!FV || FV.busy) return;
+  var p = { selfieId: FV.selfieId, requestId: FV.reqKey, staff: $$('.fvst:checked').map(function (c) { return c.value; }) };
+  Object.assign(p, fa());
+  ['customer', 'contact', 'designation', 'phone', 'address', 'email', 'ctype', 'purpose', 'product', 'discussion', 'interest', 'timeline', 'orderSize', 'nextAction', 'amount']
+    .forEach(function (k) { p[k] = fvGet(k); });
+  if (FV.card) p.cardPhoto = { data: FV.card.split(',')[1] };
+  if (FV.req) p.reqPhoto = { data: FV.req.split(',')[1] };
+  var pay = p.purpose === 'PAYMENT COLLECTION', miss = [];       // quick message only; the server enforces the same rule
+  FV.info.fields.forEach(function (f) {
+    var k = f[0]; if (!FV.info.required[k] || (k === 'amount' && !pay)) return;
+    var has = k === 'cardPhoto' ? !!FV.card : k === 'reqPhoto' ? !!FV.req : String(p[k] || '').trim() !== '';
+    if (!has) miss.push(f[1]);
+  });
+  if (miss.length) { toast('Please fill: ' + miss.join(', ') + '.', true); return; }
+  if (p.phone && String(p.phone).length !== 10) { toast('Phone number must be 10 digits.', true); return; }
+  FV.busy = true;
+  run(b, function () {
+    return E('fldVisitSave', p).then(function (r) {
+      toast(r.message);
+      FLD.list.forEach(function (x) { if (x.id === FV.selfieId) x.visitId = r.visit.id; });
+      FLD.visits = FLD.visits || [];
+      if (!FLD.visits.some(function (x) { return x.id === r.visit.id; })) FLD.visits.unshift(r.visit);
+      FV = null; closeModal();
+      var a = $('#fldList'), c = $('#fldVis');
+      if (S.page === 'field') { if (a) a.innerHTML = fldRowsHtml(); if (c) c.innerHTML = fldVisRows(); fldReload(); }
+    });
+  }, 'Saving...').then(function () { if (FV) FV.busy = false; });
+};
+function fldVisRows() {
+  var l = FLD.visits || [];
+  if (!l.length) return '<div class="ld">No visits yet.</div>';
+  return l.map(function (x) {
+    return '<div class="mw-r" data-a="fvOpen" data-id="' + esc(x.id) + '" style="cursor:pointer"><div class="mw-m" style="width:78px">' + esc(x.dateShort) +
+      '<div class="hint" style="font-weight:400">' + esc(x.time) + '</div></div><div class="mw-c"><b>' + esc(x.customer || '-') + '</b>' +
+      (x.purpose ? '<span class="mw-ch">' + esc(x.purpose) + '</span>' : '') + (x.interest ? '<span class="mw-ch">' + esc(x.interest) + '</span>' : '') +
+      '</div><span class="hint">Open &rsaquo;</span></div>';
+  }).join('');
+}
+H.fvOpen = function (d) {
+  var x = (FLD.visits || []).filter(function (y) { return y.id === d.id; })[0]; if (!x) return;
+  var inr = function (n) { return n == null ? '' : 'Rs ' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 }); };
+  var rows = [['Date and time', x.dateText + ', ' + x.time], ['Recorded by', x.by], ['Employees', x.names.join(', ')], ['Customer', x.customer],
+    ['Contact person', x.contact], ['Designation', x.designation], ['Phone', x.phone], ['Address', x.address], ['Email', x.email],
+    ['Type of customer', x.ctype], ['Purpose', x.purpose], ['Amount collected', inr(x.amount)], ['Product', x.product], ['Discussion', x.discussion],
+    ['Interest level', x.interest], ['Expected timeline', x.timeline], ['Expected order size', inr(x.orderSize)], ['Next action', x.nextAction],
+    ['Card photo', x.hasCard ? 'Saved' : ''], ['Requirement photo', x.hasReq ? 'Saved' : '']];
+  modal('Visit - ' + (x.customer || x.id), '<div class="kv">' + rows.map(function (r) {
+    return r[1] ? '<b>' + esc(r[0]) + '</b><span style="white-space:pre-wrap">' + esc(r[1]) + '</span>' : '';
+  }).join('') + '</div>', '<button class="btn gr" data-a="mclose">Close</button>');
+};
 function fabSync(p) {
   var f = $('#fab'); if (!f) return;
   var show = S.role === 'emp' ? ['home', 'apps', 'att', 'lvd', 'hol'] : ['dash', 'aapps', 'aatt', 'emps', 'bal'];
@@ -2898,35 +3387,36 @@ function pkTick() {
   }
   secs = Math.max(0, secs);
   function z(n) { return ('0' + n).slice(-2); }
-  w.textContent = z(Math.floor(secs / 3600)) + ':' + z(Math.floor(secs % 3600 / 60)) + ':' + z(secs % 60);
+  var tx = z(Math.floor(secs / 3600)) + ':' + z(Math.floor(secs % 3600 / 60)) + ':' + z(secs % 60);
+  if (w.firstChild) w.firstChild.nodeValue = tx; else w.textContent = tx;
   var l = document.getElementById('pkWorkLbl');
   if (l) l.textContent = outM !== null ? 'Hours worked today' : 'Working time';
 }
 function pkStart() { pkTick(); if (!AT.clk) AT.clk = setInterval(pkTick, 1000); }
 
 function hpush(st) { try { history.pushState(st, ''); } catch (e) { } }
-window.addEventListener('popstate', function (e) {
-  if (S.skip > 0) { S.skip--; return; }
+S.armed = false;
+function bkArm() { try { history.pushState({ k: 1 }, ''); S.armed = true; } catch (e) { } }
+document.addEventListener('click', function () { if (S.role && !S.armed) bkArm(); }, true);
+window.addEventListener('popstate', function () {
+  S.armed = false;
   if (!S.role) return;
-  var nav = $('#nav'); if (nav && nav.classList.contains('open')) { nav.classList.remove('open'); hpush({ p: S.page }); return; }
-  if (S.mo) {
-    if ($('#modal .md.pol')) { hpush({ m: 1 }); return; }   // leave policy must be accepted
-    S.mo = false; closeModal(true); return;
-  }
-  var p = e.state && e.state.p;
-  if (p && PG[p]) H.go({ p: p, pop: 1 });
+  var handled = false;
+  try { handled = window.klBack ? window.klBack() : false; } catch (e) { }
+  if (handled) { bkArm(); return; }
+  toast('Press back again to exit');
 });
 
 /* ---------- modal ---------- */
 function modalLoading(title) { modal(title, '<div class="ld">Loading...</div>'); S.ldm = true; }
 function modal(title, body, foot, small) {
-  if (!S.mo) { S.mo = true; hpush({ m: 1 }); }
+  S.mo = true;
   S.ldm = false; $('#modal').style.display = '';
   $('#modal').innerHTML = '<div class="ov"><div class="md' + (small ? ' s' : '') + '"><div class="mh"><b>' + esc(title) + '</b><button class="x" data-a="mclose">&times;</button></div><div class="mb">' + body + '</div>' + (foot ? '<div class="mf">' + foot + '</div>' : '') + '</div></div>';
 }
 function closeModal(fromPop) {
   pnCleanup(); S.ldm = false; $('#modal').style.display = ''; $('#modal').innerHTML = '';
-  if (S.mo) { S.mo = false; if (!fromPop) { S.skip = (S.skip || 0) + 1; try { history.back(); } catch (e) { S.skip--; } } }
+  S.mo = false;
 }
 H.mclose = closeModal;
 /* ---------- leave policy ---------- */
@@ -2934,25 +3424,22 @@ function penLis() {
   var p = (S.cfg && S.cfg.pen) || [];
   return ['1st', '2nd', '3rd'].map(function (o, i) {
     var x = p[i]; if (!x) return '';
-    return '<li>' + o + ' unauthorized leave: ' + x.days + ' day(s) of salary deducted + Rs ' + x.amount + ' penalty.</li>';
+    return '<li>' + o + ' aisi leave par: ' + x.days + ' din ki salary ka deduction + Rs ' + x.amount + ' penalty.</li>';
   }).join('');
-}
-function policyHtml() {
-  var c = S.cfg || {};
-  var ul = '<ul style="margin:6px 0 0;padding-left:18px;line-height:1.6">';
-  return '<div class="msg i"><b>Leave Policy</b>' + ul +
-    '<li>Each year you can get up to <b>' + c.clAnnual + '</b> Casual Leave (' + c.clMonthly + ' credited every month) and <b>' + c.slAnnual + '</b> Sick Leave (' + c.slMonthly + ' credited every month).</li>' +
-    '<li>' + (c.clCarry ? 'Unused Casual Leave carries forward within the year.' : 'Unused Casual Leave lapses at the end of each month.') + '</li>' +
-    '<li>Casual Leave needs at least <b>' + c.clNotice + ' hours</b> notice. Other Leave needs <b>' + c.otherNotice + ' hours</b>.</li>' +
-    '<li>Sick Leave longer than <b>' + c.medThreshold + ' day(s)</b> needs a medical certificate.</li>' +
-    '<li>Public holidays: <b>' + c.holidayAllowance + '</b> per year.</li></ul></div>' +
-    '<div class="msg w"><b>Penalty Rules (unauthorized / unapproved leave)</b>' + ul + penLis() + '<li>' + esc(c.penaltyPolicy) + '</li></ul></div>' +
-    '<div class="msg i"><b>Important:</b> Please apply for leave in advance whenever possible. Repeated leave without notice, a false reason, or missing proof for sick leave can lead to salary deduction or other action. By submitting an application you confirm that all details are correct.</div>';
 }
 function penTxt(p) {
   return (p || []).map(function (x, i) { return ['1st', '2nd', '3rd'][i] + ': ' + x.days + ' day salary + Rs ' + x.amount; }).join('; ') + '.';
 }
-
+function policyHtml() {
+  return '<div class="msg i"><b>Leave Policy</b><ul style="margin:6px 0 0;padding-left:18px;line-height:1.6">' +
+    '<li>Har saal 12 paid leaves, 8 public holidays aur 12 paid sick leaves milti hain.</li>' +
+    '<li>12 paid leaves: 1-2 din ki leave par <b>2 din ka notice</b>, 2 din se zyada leave par <b>1 hafte ka notice</b> dena zaroori hai.</li>' +
+    '<li>Sick leave ke liye <b>doctor ka certificate compulsory</b> hai.</li></ul></div>' +
+    '<div class="msg w"><b>Penalty Rules (unauthorised / unapproved leave)</b><ul style="margin:6px 0 0;padding-left:18px;line-height:1.6">' +
+    penLis() +
+    '<li>3 ya usse zyada continuous unauthorised leave ki situation me company service terminate kar sakti hai.</li></ul></div>' +
+    '<div class="msg i"><b>Important:</b> Leave possible ho to hamesha pehle se apply karein. Bina bataye ya last moment pe baar-baar chhutti lene par salary deduction ya doosri penalty lag sakti hai. Galat reason dena, ya sick leave ke liye proof na dene par bhi action ho sakta hai. Is form ko submit karke aap confirm karte ho ki saari details sahi hain.</div>';
+}
 function penCard(list) {
   return '<div class="card"><h3>My Unauthorized Leave / Penalty Record</h3>' + tbl(['Incident', 'Dates', 'Days', 'Occurrence', 'Salary deduction (days)', 'Penalty (Rs)', 'Remarks'], (list || []).map(function (u) {
     return '<tr><td>' + esc(u.id) + '</td><td>' + esc(u.from) + (u.from !== u.to ? ' - ' + esc(u.to) : '') + '</td><td class="num">' + u.duration + '</td><td class="num">' + u.occ + '</td><td class="num">' + u.salary + '</td><td class="num">' + u.penalty + '</td><td>' + esc(u.remarks) + '</td></tr>';
@@ -3002,10 +3489,16 @@ function ask(msg, label, cls) {
 
 
 /* ---------- session ---------- */
-function save() { try { sessionStorage.setItem('kl', JSON.stringify({ role: S.role, token: S.token, user: S.user, cfg: S.cfg })); } catch (e) { } }
+function save() {
+  var s = JSON.stringify({ role: S.role, token: S.token, user: S.user, cfg: S.cfg });
+  try { localStorage.setItem('kl', s); } catch (e) { try { sessionStorage.setItem('kl', s); } catch (x) { } }
+}
 function signOut(msg) {
-  S.token = null; S.role = null; S.user = null; S.emps = []; S.df = {}; S.af = {}; S.page = null; S.allowed = null; AT.data = null; AT.cal = null; AT.uid = ''; AT.ph = {}; CAL.data = null; CAL.sel = ''; CAL.uid = ''; loggingOut = false; RC = {}; GEN++; S.warmed = false;
+  S.hist = [];
+  S.token = null; S.fieldOn = false; FLD.actor = ''; FLD.picked = false; S.role = null; S.user = null; S.emps = []; S.df = {}; S.af = {}; S.page = null; S.allowed = null; AT.data = null; AT.cal = null; AT.uid = ''; AT.ph = {}; CAL.data = null; CAL.sel = ''; CAL.uid = ''; loggingOut = false; RC = {}; GEN++; S.warmed = false;
+  try { localStorage.removeItem('kl'); } catch (e) { }
   try { sessionStorage.removeItem('kl'); } catch (e) { }
+  try { localStorage.removeItem('klc'); localStorage.removeItem('kla2'); } catch (e) { }
   closeModal(); S.view = 'login'; S.otp = false; login(msg);
 }
 var loggingOut = false;
@@ -3019,8 +3512,9 @@ H.logout = function (d, b) {
   setTimeout(function () { loggingOut = false; signOut(); }, 400);
 };
 function begin(role, r) {
+  S.hist = [];
   RC = {}; GEN++; S.warmed = false;
-  S.role = role; S.token = r.token; S.user = role === 'emp' ? r.user : r.admin; S.cfg = r.config || {}; save(); shell();
+  S.role = role; S.token = r.token; S.user = role === 'emp' ? r.user : r.admin; S.cfg = r.config || {}; save(); pcLoad(); attRestore(); shell();
   if (role === 'adm') A('listEmployees').then(function (l) { S.emps = l; }).catch(function () { });
   H.go({ p: role === 'emp' ? 'home' : 'dash' });
 }
@@ -3047,7 +3541,7 @@ function logoSeen(lv) {
   raw('pub', 'getLogo').then(function (r) { if (r) { logoStore(r.ver, r.logo); logoRefresh(); } }).catch(function () { }).then(function () { logoBusy = false; });
 }
 function logoPoll() { if (document.hidden) return; raw('pub', 'getPublicInfo').catch(function () { }); }   // raw: must not clear the screen caches
-setInterval(logoPoll, 45000);
+setInterval(logoPoll, 300000);
 document.addEventListener('visibilitychange', function () { if (!document.hidden) logoPoll(); });
 function savedId(role) { try { return localStorage.getItem(role === 'adm' ? 'kl_aid' : 'kl_eid') || ''; } catch (e) { return ''; } }
 function savedPw(role) {
@@ -3057,24 +3551,6 @@ function savedPw(role) {
   } catch (e) { return ''; }
 }
 function encPw(p) { return btoa(unescape(encodeURIComponent(p))); }
-var DEMO_PW = 'password123';
-var DEMO = {
-  emp: { t: 'Employee demo login', id: 'testuser1byatf@gmail.com' },
-  adm: { t: 'Admin demo login', id: 'testuser2byatf@gmail.com' }
-};
-function demoBox() {
-  var c = DEMO[S.tab] || DEMO.emp;
-  return '<div class="demo"><b>' + c.t + '</b>' +
-    '<div>ID: <code>' + c.id + '</code></div>' +
-    '<div>Password: <code>' + DEMO_PW + '</code></div>' +
-    '<button type="button" class="lnk" data-a="demoFill">Fill these in</button></div>';
-}
-H.demoFill = function () {
-  var c = DEMO[S.tab] || DEMO.emp;
-  var i = document.getElementById('li'), p = document.getElementById('lp');
-  if (i) i.value = c.id;
-  if (p) p.value = DEMO_PW;
-};
 function login(msg) {
   $('#toast').innerHTML = '';
   $('#boot').style.display = 'none';
@@ -3094,7 +3570,7 @@ function login(msg) {
       fld('Password', '<input type="password" id="lp" name="password" autocomplete="current-password" value="' + esc(spw) + '">') +
       '<label class="hb" style="margin:10px 0 0"><input type="checkbox" id="rm"' + (sid ? ' checked' : '') + '> <span>Remember my login info</span></label>' +
       '<div id="lm"></div><p><button class="btn" type="submit" data-a="signIn" style="width:100%">Sign in</button></p>' +
-      '<p><button class="lnk" type="button" data-a="toForgot">Forgot password? / First-time sign in</button></p>' + demoBox() + '</form>';
+      '<p><button class="lnk" type="button" data-a="toForgot">Forgot password? / First-time sign in</button></p></form>';
   }
   $('#app').innerHTML = '<div class="login"><div class="lbrand"><div class="lgo">' + logoHtml() + '</div><div class="lbt"><h1>' + esc(CO) + '</h1><p>Employee Management Portal. Mark your attendance and manage your leave, all in one place.</p></div></div><div class="lform"><div class="lbox">' + b + '</div></div></div>';
   $$('.login .lbox input:not([type=checkbox])').forEach(function (el) {
@@ -3119,7 +3595,7 @@ H.toLogin = function () { S.view = 'login'; login(); };
 H.signIn = function (d, b) {
   var id = v('li'), pw = v('lp'), keep = v('rm'), role = S.tab, key = role === 'adm' ? 'kl_aid' : 'kl_eid';
   run(b, function () {
-    return P(role === 'adm' ? 'adminLogin' : 'employeeLogin', { identifier: id, password: pw }).then(function (r) {
+    return P(role === 'adm' ? 'adminLogin' : 'employeeLogin', { identifier: id, password: pw, stay: true }).then(function (r) {
       try {
   var pk = role === 'adm' ? 'kl_apw' : 'kl_epw';
   if (keep && String(id).trim()) { localStorage.setItem(key, String(id).trim()); localStorage.setItem(pk, encPw(pw)); }
@@ -3175,7 +3651,8 @@ function navApply(force) {
   });
 }
 H.navgrp = function (d) { S.navOpen = S.navOpen || {}; S.navOpen[d.g] = !S.navOpen[d.g]; navApply(false); };
-var AN = [['dash', 'Dashboard', '&#9632;'], ['aatt', 'Attendance', '&#10003;'], ['leave', 'Leave', '&#9998;', [['aapps', 'Applications'], ['manual', 'Manual Leave Entry'], ['una', 'Unauthorized Leave'], ['bal', 'Balances & Ledger']]], ['emps', 'Employees', '&#9787;'], ['pay', 'Payslips', '&#8377;'], ['bonus', 'Diwali Bonus', '&#9733;'], ['ahol', 'Public Holidays', '&#9728;'], ['|'], ['set', 'Settings', '&#9881;'], ['admins', 'Administrators', '&#9823;'], ['log', 'System Log', '&#9783;'], ['pwd', 'Change Password', '&#9919;']];
+var AN = [['dash', 'Dashboard', '&#9632;'], ['aatt', 'Attendance', '&#10003;'], ['leave', 'Leave', '&#9998;', [['aapps', 'Applications'], ['manual', 'Manual Leave Entry'], ['una', 'Unauthorized Leave'], ['bal', 'Balances & Ledger']]], ['emps', 'Employees', '&#9787;'], ['fvis', 'Field Visits', '&#9873;'], ['payg', 'Payments', '&#8377;', [['pay', 'Payslips'], ['sstmt', 'Salary statement'], ['adv', 'Advances'], ['extra', 'Extra work']]],
+  ['bonus', 'Diwali Bonus', '&#9733;'], ['ahol', 'Public Holidays', '&#9728;'], ['|'], ['set', 'Settings', '&#9881;'], ['admins', 'Administrators', '&#9823;'], ['log', 'System Log', '&#9783;'], ['pwd', 'Change Password', '&#9919;']];
 var BI = {
   pay: '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/><path d="M9 16h2.5a2 2 0 0 0 0-4"/></svg>',
   home: '<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10.5V20h14v-9.5"/><path d="M10 20v-5h4v5"/></svg>',
@@ -3195,6 +3672,7 @@ function bnavHtml() {
   }).join('') + '<a class="bn-more" data-a="burger"><i>' + BI.more + '</i>More</a></div>';
 }
 function bnavSync(p) {
+  if (p === 'sstmt' || p === 'extra') p = 'pay';
   var hit = false;
   $$('#bnav a[data-p]').forEach(function (a) {
     var on = a.getAttribute('data-p') === p; if (on) hit = true;
@@ -3204,7 +3682,7 @@ function bnavSync(p) {
 }
 function shell() {
   var nav = S.role === 'emp' ? EN : AN;
-  $('#app').innerHTML = '<div class="top"><button class="burger" data-a="burger">&#9776;</button><div class="brand"><span class="blg">' + logoHtml() + '</span><span class="bnm">' + esc(CO) + '<small>' + (S.role === 'emp' ? 'Employee Portal' : 'Admin Portal') + '<span class="bu"> &middot; ' + esc(S.user && S.user.name) + '</span></small></span></div><div class="who"><button class="btn sm ghost rf" data-a="rfr" aria-label="Refresh">&#8635;</button><span class="nm">' + esc(S.user && S.user.name) + '</span><span class="chip">' + (S.role === 'emp' ? 'Employee' : 'Admin') + '</span><button class="btn sm ghost" data-a="logout">Sign out</button></div></div><div class="lay"><nav id="nav">' + navHtml(nav) + '<div class="sep so"></div><a class="so" data-a="logout">&#9211; Sign out</a></nav><main id="main"></main></div>' + bnavHtml() + fabHtml();
+  $('#app').innerHTML = '<div class="top"><button class="burger" data-a="burger">&#9776;</button><div class="brand"><span class="blg">' + logoHtml() + '</span><span class="bnm">' + esc(CO) + '<small>' + (S.role === 'emp' ? 'Employee Portal' : 'Admin Portal') + '<span class="bu"> &middot; ' + esc(S.user && S.user.name) + '</span></small></span></div><div class="who"><button class="btn sm ghost rf" data-a="rfr" aria-label="Refresh">&#8635;</button><span class="nm">' + esc(S.user && S.user.name) + '</span><span class="chip">' + (S.role === 'emp' ? 'Employee' : 'Admin') + '</span><button class="btn sm ghost" data-a="logout">Sign out</button></div></div><div class="lay"><nav id="nav">' + navHtml(nav) + '<div class="sep so"></div><a class="so" data-a="logout">&#9211; Sign out</a></nav><main id="main"></main></div>' + bnavHtml() + fabHtml() + fieldFabHtml();
   tellReady();
 }
 H.burger = function () { $('#nav').classList.toggle('open'); };
@@ -3220,14 +3698,25 @@ function autoRefresh() {
   RC = {}; GEN++;                                                      // drop old data so the screen gets fresh data
   softRender(S.page);
 }
-setInterval(autoRefresh, 60000);
-document.addEventListener('visibilitychange', function () { if (!document.hidden) autoRefresh(); });
-/* auto refresh removed: pages reload only when the user taps the refresh button or pulls down */
+var hiddenAt = 0;
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (hiddenAt && Date.now() - hiddenAt > 180000) autoRefresh();   // only after being away 3+ minutes
+});
+/* ===== BACK BUTTON: remembers the tabs you opened (do not remove) ===== */
+S.hist = [];
+function navTrack(prev, d) {
+  if (d.back || !prev || prev === d.p) return;
+  var h = S.hist, i = d.keep ? -1 : h.lastIndexOf(d.p);
+  if (i >= 0) { h.length = i; return; }
+  h.push(prev);
+  if (h.length > 30) h.shift();
+}
 H.go = function (d) {
-  var prev = S.page;
-  if (!d.pop && prev !== d.p) { if (prev == null) { try { history.replaceState({ p: d.p }, ''); } catch (e) { } } else hpush({ p: d.p }); }
-  S.page = d.p; $$('#nav a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-p') === d.p); }); navApply(true); bnavSync(d.p); fabSync(d.p); S.anim = true; var n = $('#nav'); if (n) n.classList.remove('open');
-  loader(); Promise.resolve().then(function () { return PG[d.p](); }).then(function () { if (!S.warmed && S.role) { S.warmed = true; setTimeout(warm, 600); } }).catch(function (e) { if (e.code === 'AUTH') signOut(e.message); else if (S.page === d.p) main('<div class="msg e">' + esc(e.message) + '</div>'); });
+  var prev = S.page; navTrack(prev, d);
+  S.scr = S.scr || {}; if (prev) S.scr[prev] = window.scrollY || 0;   // remember where you were on the page you leave
+  S.page = d.p; $$('#nav a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-p') === d.p); }); navApply(true); bnavSync(d.p); fabSync(d.p); fieldFabSync(d.p); S.anim = true; var n = $('#nav'); if (n) n.classList.remove('open');
+  clearTimeout(S.lt); S.lt = setTimeout(loader, 150); if (!d.pop) window.scrollTo(0, 0); Promise.resolve().then(function () { return PG[d.p](); }).then(function () { if (d.back && S.page === d.p && S.scr[d.p]) { var y = S.scr[d.p]; requestAnimationFrame(function () { window.scrollTo(0, y); }); } if (!S.warmed && S.role) { S.warmed = true; setTimeout(warm, 600); } }).catch(function (e) { if (e.code === 'AUTH') signOut(e.message); else if (S.page === d.p) main('<div class="msg e">' + esc(e.message) + '</div>'); });
 };
 function reload() { H.go({ p: S.page }); }
 /* ---------- month + year picker (used by every month switcher) ---------- */
@@ -3311,7 +3800,7 @@ main('<h2>Welcome, ' + esc(S.user && S.user.name) + '</h2>' +
   '<div id="attCal"></div></div>');
   attBoot(S.user ? String(S.user.id) : '');
   return E('home').then(function (d) {
-    var al = d.employee.allowed || ['CL', 'SL', 'OTHER']; S.allowed = al;
+    var al = d.employee.allowed || ['CL', 'SL', 'OTHER']; S.allowed = al; S.fieldOn = !!d.field; fieldFabSync('home');
     var lt = $('#etLv'); if (lt && d.counts.pending) lt.innerHTML = 'Leave <i style="background:#e0a100;color:#3a2900;border-radius:10px;padding:1px 7px;font-size:11px;margin-left:4px">' + d.counts.pending + '</i>';
     var sa = $('#nav a[data-p="eslip"]'); if (sa) sa.style.display = d.payslip ? '' : 'none';
     var sp = $('#nav a[data-p="salpay"]'); if (sp) sp.style.display = d.accountant ? '' : 'none';
@@ -3358,6 +3847,54 @@ function attPunchRow(label, time, dist, flag, hasPhoto, type, none) {
   var body = time ? '<b class="at-t">' + esc(time) + '</b>' + attChip(dist, flag) : '<span class="at-no">' + esc(none) + '</span>';
   return '<div class="at-p"><div class="at-th" id="atph' + type + '">' + (hasPhoto ? '<span class="spin"></span>' : '&ndash;') + '</div><div class="at-pi"><small>' + label + '</small>' + body + '</div></div>';
 }
+function vibePop(list, type) {
+  (list || []).filter(function (x) { return type === 'OUT' ? (x.tone !== 'late' && x.tone !== 'early') : (x.tone === 'late' || x.tone === 'early'); }).forEach(function (x, i) {
+    setTimeout(function () {
+      var ic = { late: '💀', short: '👀', great: '🏆', early: '🚀' }[x.tone];
+      var tt = { late: 'Late punch', short: 'Short day', great: 'Great work', early: 'Early bird' }[x.tone];
+      var d = document.createElement('div');
+      d.className = 'vf vf-' + x.tone;
+      var GZ = {
+        early: ['Early bird, big W 🚀', 'Punctual king, no cap', 'Day started right, fr', 'Discipline hits different, fr'],
+        late: ['Not you being late 💀', 'Bro really slept in 😭', 'Lowkey late, no cap', 'Bestie, traffic or neend?'],
+        short: ['Short day, kinda sus 👀', 'Left early? Bold move', 'Bro, shift ended early'],
+        great: ['Absolute W, big boss 🏆', 'You ate, no crumbs', 'Main character energy, fr', 'Slayed the whole shift']
+      };
+      var gl = GZ[x.tone] || GZ.great, gz = gl[Math.floor(Math.random() * gl.length)];
+      var cf = '';
+      if (x.tone === 'great' || x.tone === 'early') {
+        ['🎉', '✨', '🎊', '⭐', '✨', '🎉'].forEach(function (c, k) {
+          cf += '<span class="vp-cf" style="left:' + (8 + k * 15) + '%;animation-delay:' + (k * 0.12) + 's">' + c + '</span>';
+        });
+      }
+      d.innerHTML = '<div class="vf-t">KISAN<br>EMPLOYEE</div><div class="vf-m"><b>' + tt + '</b><span>' + esc(gz) + '</span></div><div class="vf-e"><span>' + ic + '</span></div><div class="vf-s"></div><button class="vf-x" aria-label="Close">&times;</button><i class="vf-bar"></i>';
+      d.onclick = function () { d.remove(); };
+      document.body.appendChild(d);
+      setTimeout(function () { d.classList.add('out'); setTimeout(function () { d.remove(); }, 300); }, 7000);
+    }, i * 400);
+  });
+}
+function lateVibeHtml(d) {
+  var h = '', L = d.late;
+  if (L && L.on && d.canIn) {
+    if (L.perm === 'PENDING') h += '<div class="msg i" style="margin:10px 14px 0">Your late punch request is with Admin. Hang tight ⏳</div>';
+    else if (L.perm === 'ALLOWED') h += '<div class="msg o" style="margin:10px 14px 0">Admin allowed you. You can punch in now ✅</div>';
+    else if (L.perm === 'REJECTED') h += '<div class="msg e" style="margin:10px 14px 0">Admin did not allow a late punch today.' + (L.remarks ? ' Reason: ' + esc(L.remarks) : '') + '</div>';
+    else h += '<div class="hint" style="margin:10px 16px 0">Punch in by ' + esc(L.cutoff) + '. Free late punches left this month: <b>' + L.freeLeft + '</b></div>';
+  }
+  return h;
+}
+function lateAskOpen() {
+  var L = AT.data.late;
+  modal('Late punch-in', '<div class="msg w">It is past ' + esc(L.cutoff) + ' and you have used all ' + L.free + ' free late punches this month. Ask Admin to allow today\'s punch-in.</div>' +
+    fld('Why are you late?', '<textarea id="lrs" rows="3" maxlength="300"></textarea>'),
+    '<button class="btn gr" data-a="mclose">Cancel</button><button class="btn ok" data-a="lateAsk">Send to Admin</button>');
+}
+H.lateAsk = function (d, b) {
+  var why = v('lrs').trim();
+  if (why.length < 3) { toast('Please write the reason.', true); return; }
+  run(b, function () { return E('lateAsk', { reason: why }).then(function (r) { closeModal(); toast(r.message); }); }, 'Sending...').then(function () { attLoad(true); });
+};
 function attCardHtml(d) {
   var t = d.today, s = d.summary;
   var mode = d.canIn ? 'in' : d.canOut ? 'out' : 'done';
@@ -3393,7 +3930,7 @@ function attCardHtml(d) {
     '<div class="pk-mid"><div class="pk-c">' + timerHtml + '<span class="pk-state">' + state + '</span></div>' + btn + '</div></div>' +
     '<div class="pk-tiles">' + tile('in', 'Punch in', t.inTime, t.inDist, t.inFlag, t.hasInPhoto, 'Not yet') +
     tile('out', 'Punch out', t.outTime, t.outDist, t.outFlag, t.hasOutPhoto, d.pio ? 'Not required' : (t.inTime ? 'Pending' : 'Not yet')) + '</div>' +
-    st + (notes ? '<div class="pk-notes">' + notes + '</div>' : '') +
+    st + lateVibeHtml(d) + (notes ? '<div class="pk-notes">' + notes + '</div>' : '') +
     '<div class="pk-mon"><div class="pk-mon-h"><b>' + esc(d.monthLabel) + '</b><span>' + s.percent + '% attendance</span></div>' +
     '<div class="pc-bar"><i style="width:' + Math.max(0, Math.min(100, s.percent)) + '%"></i></div>' +
     '<div class="at-tiles"><div class="at-tile p"><span>Present</span><b>' + s.present + '</b></div><div class="at-tile l"><span>On leave</span><b>' + s.onLeave + '</b></div><div class="at-tile a"><span>Absent</span><b>' + s.absent + '</b></div></div></div></div>';
@@ -3425,6 +3962,7 @@ function attLoad(quiet) {
   if (!quiet) box.innerHTML = '<div class="card at"><div class="ld">Loading attendance...</div></div>';
   return E('attToday').then(function (d) {
     AT.data = d; AT.off = d.serverNow - Date.now(); AT.uid = S.user ? String(S.user.id) : '';
+    try { localStorage.setItem('kla2', JSON.stringify({ u: S.user && S.user.id, d: d })); } catch (e) { }
     if (d.cal) AT.cal = d.cal; else if (!CAL.data) attCalLoad('');
     var b = $('#attCard'); if (!b || S.page !== 'home') return;
     if (d.cal && (!CAL.month || CAL.month === d.cal.month)) { CAL.data = d.cal; CAL.month = d.cal.month; calSelFix(d.cal); calRender(); }
@@ -3471,20 +4009,55 @@ H.atBig = function (d) {
 function pnFoot(h) { var f = $('#modal .mf'); if (f) f.innerHTML = h; }
 function pnBody() {
   return '<div class="pn-clk"><div><small>Server time</small><b id="pnClock">--:--:--</b></div><div class="pn-dt" id="pnDate"></div></div>' +
-    '<div class="pn-loc" id="pnLoc"></div><div class="pn-cam" id="pnCam"><div class="ld">Starting camera...</div></div><div id="pnWarn"></div>' +
+    '<div class="pn-loc" id="pnLoc"></div><div class="pn-cam" id="pnCam"><div class="ld">Starting camera...</div></div><div id="pnWarn"></div>' + pnOdoHtml() +
 '<input type="file" id="pnFile" class="pn-file" accept="image/*" capture="user" data-ch="pnFile">' +
-    '<div class="pn-con">By punching, you agree that your <b>photo, the time and your location</b> are recorded and can be seen by Admin.</div>';
+    '<div class="pn-con">' + (PN && PN.type === 'FIELD' ? 'By taking a selfie' : 'By punching') + ', you agree that your <b>photo, the time and your location</b> are recorded and can be seen by Admin.</div>';
 }
+function pnOdoHtml() {
+  if (!(S.fieldOn && PN && PN.type !== 'FIELD')) return '';
+  return '<div class="sec" style="margin:0 0 12px"><b>Odometer (' + (PN.type === 'IN' ? 'start' : 'end') + ')</b>' +
+    fld('Reading (km)', '<input type="number" id="pnKm" min="0" step="any" inputmode="decimal">') +
+    '<div class="cal-ps"><div class="at-th cal-th" id="pnOdPh">&#128247;</div></div>' +
+    '<input type="file" id="pnOdFile" class="pn-file" accept="image/*" capture="environment" data-ch="pnOdo">' +
+    '<label class="btn sm ghost pn-lb" for="pnOdFile">Take odometer photo</label></div>';
+}
+CHG.pnOdo = function (el) {
+  var f = el.files && el.files[0];
+  if (!f || !PN) return;
+  if (!/^image\//.test(f.type)) { toast('Please take a photo.', true); el.value = ''; return; }
+  var r = new FileReader();
+  r.onload = function () {
+    var im = new Image();
+    im.onload = function () {
+      var u = fvShrink(im); el.value = '';
+      if (!u) { toast('The photo is too large. Please take it again.', true); return; }
+      if (!PN) return;
+      PN.odoPhoto = u;
+      var t = document.getElementById('pnOdPh'); if (t) t.innerHTML = '<img alt="Odometer" src="' + u + '">';
+    };
+    im.onerror = function () { toast('That photo could not be read. Please try again.', true); };
+    im.src = r.result;
+  };
+  r.onerror = function () { toast('That photo could not be read. Please try again.', true); };
+  r.readAsDataURL(f);
+};
 H.atPunch = function (d) {
+  if (d.t !== 'OUT' && AT.data && AT.data.late && AT.data.late.on) {
+    var L = AT.data.late, tp = new Date(Date.now() + (AT.off || 0)).toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false }).split(':');
+    if (Number(tp[0]) * 60 + Number(tp[1]) > L.cutoffMin && L.freeLeft <= 0 && L.perm !== 'ALLOWED') {
+      if (L.perm === 'PENDING') { toast('Your request is with Admin. Checking for their reply...'); attLoad(true); return; }
+      lateAskOpen(); return;
+    }
+  }
   var type = d.t === 'OUT' ? 'OUT' : 'IN';
-  PN = { type: type, stream: null, watch: null, pos: null, locErr: '', photo: null, photoUrl: '', mode: 'live', why: '', step: 'cam', snap: null, chk: null, busy: false,
+  PN = { type: type, stream: null, watch: null, pos: null, locErr: '', photo: null, photoUrl: '', mode: 'live', why: '', step: 'cam', snap: null, chk: null, busy: false, locating: false, locTok: 0, best: null, locStart: 0, locTm: null, locDeadline: 0,
     req: 'P' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10), clock: null };
   modal(type === 'IN' ? 'Punch in' : 'Punch out', pnBody(), '<span></span>');
   var m = $('#modal .md'); if (m) m.classList.add('pn');
   pnFoot('<button class="btn gr" data-a="mclose">Cancel</button><button class="btn pn-main" disabled>Starting camera...</button>');
   var dt = $('#pnDate'); if (dt && AT.data) dt.textContent = AT.data.dateText;
   pnTick(); PN.clock = setInterval(pnTick, 1000);
-  pnStartLoc(); pnStartCam();
+  pnLocShow(); pnWatchStart(); pnStartCam();   // GPS warms up while the camera starts
 };
 function pnTick() {
   var e = $('#pnClock'); if (!e) return;
@@ -3500,42 +4073,77 @@ function pnCleanup() {
 }
 
 /* location */
-function pnStartLoc() {
+var LOC_GOOD = 50;        // metres: this accurate or better = use it immediately
+var LOC_WAIT = 2000;      // ms after the selfie: use the best reading we have by then
+var LOC_GIVEUP = 12000;   // ms with no reading at all: show "location not available"
+
+function pnWatchStart() {
   if (!PN) return;
-  PN.pos = null; PN.locErr = ''; pnLocShow();
-  if (!navigator.geolocation) { PN.locErr = 'blocked'; pnLocShow(); return; }
+  try { if (PN.watch != null && navigator.geolocation) navigator.geolocation.clearWatch(PN.watch); } catch (e) { }
+  PN.watch = null; PN.best = null; PN.locErr = ''; PN.locStart = Date.now();
+  if (!navigator.geolocation) { PN.locErr = 'blocked'; return; }
+  var tok = PN.locTok;
   try {
     PN.watch = navigator.geolocation.watchPosition(function (p) {
-      if (!PN) return;
-      var c = p.coords, cur = PN.pos;
-      if (!cur || c.accuracy <= cur.acc + 5 || (p.timestamp - cur.ts) > 15000) PN.pos = { lat: c.latitude, lng: c.longitude, acc: Math.round(c.accuracy), ts: p.timestamp };
-      PN.locErr = ''; pnLocShow();
-      if (PN.step === 'confirm' && !PN.snap && !PN.busy) pnCheckLoc();
+      if (!PN || PN.locTok !== tok) return;
+      var c = p.coords;
+      if (!PN.best || c.accuracy < PN.best.acc) PN.best = { lat: c.latitude, lng: c.longitude, acc: Math.round(c.accuracy), ts: p.timestamp };
+      PN.locErr = '';
+      if (PN.locating) pnLocTry();
     }, function (e) {
-      if (!PN) return;
-      if (!PN.pos) PN.locErr = e.code === 1 ? 'denied' : e.code === 3 ? 'timeout' : 'unavailable';
-      pnLocShow();
-    }, { enableHighAccuracy: true, maximumAge: 0, timeout: 25000 });
-  } catch (x) { PN.locErr = 'blocked'; pnLocShow(); }
+      if (!PN || PN.locTok !== tok) return;
+      if (!PN.best) { PN.locErr = e.code === 1 ? 'denied' : e.code === 3 ? 'timeout' : 'unavailable'; if (PN.locating) pnLocTry(); }
+    }, { enableHighAccuracy: true, maximumAge: 15000, timeout: 20000 });
+  } catch (x) { PN.locErr = 'blocked'; }
+}
+function pnReadLoc() {
+  if (!PN) return;
+  PN.pos = null; PN.snap = null; PN.chk = null; PN.locating = true;
+  PN.locDeadline = Date.now() + LOC_WAIT;
+  if (PN.watch == null && !PN.locErr) pnWatchStart();
+  pnLocShow(); pnStep('confirm');
+  pnLocTry();
+}
+function pnLocTry() {
+  if (!PN || !PN.locating) return;
+  clearTimeout(PN.locTm);
+  var b = PN.best, now = Date.now();
+  if (b && (b.acc <= LOC_GOOD || now >= PN.locDeadline)) { pnLocDone(); return; }
+  if (!b && PN.locErr) { pnLocDone(); return; }
+  if (!b && now - PN.locStart > LOC_GIVEUP) { PN.locErr = 'timeout'; pnLocDone(); return; }
+  PN.locTm = setTimeout(pnLocTry, 200);
+}
+function pnLocDone() {
+  if (!PN) return;
+  clearTimeout(PN.locTm);
+  PN.locating = false;
+  if (PN.best) { PN.pos = PN.best; PN.locErr = ''; pnLocShow(); pnCheckLoc(); }
+  else { pnLocShow(); pnStep('confirm'); }
+}
+function pnLocStop() {
+  if (!PN) return;
+  clearTimeout(PN.locTm);
+  PN.locating = false; PN.pos = null; PN.snap = null; PN.chk = null;
 }
 function pnLocShow() {
   var el = $('#pnLoc'); if (!el || !PN) return;
-  var h;
-  if (PN.pos) {
-    var a = PN.pos.acc, q = a <= 30 ? 'ok' : a <= 100 ? 'warn' : 'bad';
-    h = '<span class="at-chip ' + q + '">Location ready &middot; accuracy &plusmn;' + a + ' m</span>' + (a > 100 ? '<div class="pn-lw">GPS is weak. Move near a window or outdoors for a better reading.</div>' : '');
+  var h = '';
+  /* ONE status only: while the location is being read and checked, the single message sits below the selfie (see pnStep),
+     and the result replaces it. Nothing is shown up here, so the screen never shows two location messages. */
+  if (PN.locating) h = '';
+  else if (PN.pos) {
+    h = PN.pos.acc > 100 ? '<div class="pn-lw">GPS is weak. Move near a window or outdoors for a better reading.</div>' : '';
   } else if (PN.locErr) {
     var m = { denied: 'Location permission was denied or blocked. Allow location for this site in your phone or browser settings.',
       timeout: 'Location is taking too long. Check that GPS is switched on.', unavailable: 'Your device could not find its location.',
       blocked: 'Location is blocked on this page.' }[PN.locErr];
-    h = '<span class="at-chip gry">Location not available</span><div class="pn-lw">' + esc(m) + ' You can still punch, but it will be flagged for Admin review.</div><button class="lnk" data-a="pnRetryLoc">Try location again</button>';
-  } else h = '<span class="at-chip gry"><span class="spin"></span> Getting your location...</span>';
+    h = '<span class="at-chip gry">Location not available</span><div class="pn-lw">' + esc(m) + (PN.type === 'FIELD' ? ' The selfie is not saved without your location.' : ' You cannot punch until your location is fetched.') + '</div><button class="lnk" data-a="pnRetryLoc">Try location again</button>';
+  } else if (!PN.photo) h = '<span class="at-chip gry">Your location is read once, when you take the selfie</span>';
   el.innerHTML = h;
 }
 H.pnRetryLoc = function () {
-  if (!PN) return;
-  try { if (PN.watch != null) navigator.geolocation.clearWatch(PN.watch); } catch (e) { }
-  pnStartLoc();
+  if (!PN || PN.busy || !PN.photo) return;
+  pnWatchStart(); pnReadLoc();
 };
 
 /* camera: live preview first, phone camera file input as the fallback */
@@ -3609,11 +4217,12 @@ function pnGotPhoto(c) {
   if (PN.stream) { try { PN.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { } PN.stream = null; }
   var b = $('#pnCam'); if (b) b.innerHTML = '<img class="pn-shot" alt="Your selfie" src="' + url + '">';
   PN.snap = null; PN.chk = null;
-  if (PN.pos) pnCheckLoc(); else pnStep('confirm');
+  pnReadLoc();                                          // the one and only location reading of this punch
 }
 H.pnRetake = function () {
   if (!PN || PN.busy) return;
   PN.photo = null; PN.photoUrl = ''; PN.snap = null; PN.chk = null;
+  pnLocStop(); pnLocShow();                             // forget the old reading; a new selfie reads the location again
   if (PN.mode === 'live') {
     var b = $('#pnCam'); if (b) b.innerHTML = '<div class="ld">Starting camera...</div>';
     pnStartCam();
@@ -3625,6 +4234,7 @@ H.pnRetake = function () {
 /* distance check (server calculated) then the confirm step */
 function pnCheckLoc() {
   if (!PN || !PN.pos) return;
+  if (PN.type === 'FIELD') { pnStep('confirm'); return; }
   var snap = PN.pos; PN.snap = snap; PN.chk = null; pnStep('confirm');
   E('attCheck', { lat: snap.lat, lng: snap.lng }).then(function (r) {
     if (!PN || PN.snap !== snap) return;
@@ -3644,31 +4254,60 @@ function pnStep(step) {
   if (step === 'cam') {
     if (warnEl) warnEl.innerHTML = '';
     pnFoot(cancel + (PN.mode === 'live'
-      ? '<button class="btn pn-main" id="pnBtn" data-a="pnShoot">Take selfie &amp; ' + verb + '</button>'
-      : '<label class="btn pn-main pn-lb" for="pnFile">Take selfie &amp; ' + verb + '</label>'));
+      ? '<button class="btn pn-main" id="pnBtn" data-a="pnShoot">Take selfie' + (PN.type === 'FIELD' ? '' : ' &amp; ' + verb) + '</button>'
+      : '<label class="btn pn-main pn-lb" for="pnFile">Take selfie' + (PN.type === 'FIELD' ? '' : ' &amp; ' + verb) + '</label>'));
     return;
   }
+  if (PN.type === 'FIELD') { pnStepField(cancel); return; }
   var c = PN.chk, w, label = 'Confirm ' + verb, ready = true, cls = '';
-  if (!PN.snap) {
-    w = '<div class="msg w"><b>Location not available.</b> You can still ' + verb + ', but it will be saved with the flag <b>"Location unavailable"</b> for Admin review. Or wait a moment for the location to arrive.</div>';
-    label = 'Continue without location &amp; ' + verb;
-  } else if (!c) { ready = false; w = '<div class="msg i"><span class="spin"></span> Checking your distance from the office...</div>'; }
-  else if (c.error) w = '<div class="msg w">The distance could not be checked now. Your punch will still be saved and the server will record the exact distance.</div>';
+  if (PN.locating) {
+    ready = false; label = 'Please wait...';
+    w = '<div class="msg i"><span class="spin"></span> Fetching your location... please wait.</div>';
+  } else if (!PN.snap) {
+    ready = false;
+    w = '<div class="msg e"><b>Location not fetched.</b> You cannot ' + verb + ' without your location. Turn on GPS and allow location, then tap "Try location again".</div>';
+  } else if (!c) { ready = false; w = '<div class="msg i"><span class="spin"></span> Checking distance from the office...</div>'; }
+  else if (c.error) { ready = false; w = '<div class="msg e">The distance could not be checked. Please tap "Try location again".</div>'; }
   else if (!c.officeSet) w = '<div class="msg i">Admin has not set the office location yet. Your punch will be saved with the flag "Office location not set".</div>';
   else if (!c.inside) {
     w = '<div class="msg e"><b>You are outside the office premises.</b> You are about ' + c.distance + ' m away (allowed: ' + c.radius + ' m). You can still ' + verb + ', but it will be saved with the flag <b>"Outside premises"</b> for Admin review.</div>';
     label = 'Confirm ' + verb + ' anyway'; cls = ' bad';
   } else w = '<div class="msg o">You are inside the office premises (' + c.distance + ' m from the office).</div>';
   if (warnEl) warnEl.innerHTML = w;
-  pnFoot(cancel + '<button class="btn gr" data-a="pnRetake">Retake</button><button class="btn pn-main' + cls + '" id="pnBtn" data-a="pnSend"' + (ready ? '' : ' disabled') + '>' + label + '</button>');
+  var okBtn = ready ? '<button class="btn pn-main' + (c && c.inside ? ' ok' : cls) + '" id="pnBtn" data-a="pnSend">' + label + '</button>' : '';
+  var retryBtn = (!PN.locating && (!PN.snap || (c && c.error))) ? '<button class="btn pn-main" data-a="pnRetryLoc">Try location again</button>' : '';
+  pnFoot(cancel + (PN.locating ? '' : '<button class="btn gr" data-a="pnRetake">Retake</button>') + retryBtn + okBtn);
 }
 H.pnSend = function (d, b) {
   if (!PN || !PN.photo || PN.busy) return;
   var p = { type: PN.type, photo: { data: PN.photo }, requestId: PN.req };
-  if (PN.snap) { p.lat = PN.snap.lat; p.lng = PN.snap.lng; p.accuracy = PN.snap.acc; } else p.noLocation = true;
+  var L = PN.snap && PN.best && PN.best.acc < PN.snap.acc ? PN.best : PN.snap;
+  if (!L) { toast('Location is required to punch.', true); return; }
+p.lat = L.lat; p.lng = L.lng; p.accuracy = L.acc;
+  var km = parseFloat(v('pnKm')), hasKm = isFinite(km) && km >= 0;
+  var fo = !!S.fieldOn && (hasKm || !!PN.odoPhoto);   // send odometer only if something was entered
+  var early = false;
+  try {
+    var EL = AT.data && AT.data.late;
+    if (p.type === 'IN' && EL && EL.on && EL.cutoffMin != null) {
+      var tq = new Date(Date.now() + (AT.off || 0)).toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false }).split(':');
+      early = Number(tq[0]) * 60 + Number(tq[1]) <= EL.cutoffMin;
+    }
+  } catch (e) { }
+  if (fo) {
+    if (!hasKm) { toast('Please enter the odometer reading, or clear the photo.', true); return; }
+    if (!PN.odoPhoto) { toast('Please take the odometer photo, or clear the reading.', true); return; }
+  }
   PN.busy = true;
   run(b, function () {
-    return E('attPunch', p).then(function (r) { toast(r.message); closeModal(); attLoad(true); });
+    var pre = fo ? E('fldOdo', { type: PN.type === 'IN' ? 'START' : 'END', km: km, photo: { data: PN.odoPhoto.split(',')[1] },
+      requestId: PN.req + 'O', lat: L.lat, lng: L.lng, accuracy: L.acc }) : Promise.resolve();
+    return pre.then(function () { return E('attPunch', p); })
+      .then(function (r) {
+        toast(r.message); vibePop(r.vibe, p.type);
+        if (early && !(r.vibe || []).some(function (z) { return z.tone === 'late'; })) vibePop([{ tone: 'early', text: '' }], 'IN');
+        closeModal(); attLoad(true);
+      });
   }, 'Saving...').then(function () { if (PN) PN.busy = false; });
 };
 /* ---------- attendance calendar ---------- */
@@ -3811,7 +4450,7 @@ H.atmOpen = function (d) {
   S.empTab = 'cal';
   CAL.uid = S.user ? String(S.user.id) : '';
   CAL.sel = d.d; CAL.month = d.d.slice(0, 7); CAL.jump = true;
-  H.go({ p: 'home' });
+  H.go({ p: 'home', keep: true });
   var n = 0, found = 0, t = setInterval(function () {
     n++;
     var box = document.getElementById('attCal');
@@ -4156,13 +4795,13 @@ H.dhReg = function () { atS().tab = 'reg'; H.go({ p: 'aatt' }); };
 H.dhToday = function () { atS().tab = 'day'; atS().date = ''; H.go({ p: 'aatt' }); };
 
 PG.dash = function () {
-  return Promise.all([S.emps.length ? S.emps : A('listEmployees'), A('dashboard', S.df), A('attList', { date: '' })]).then(function (r) {
+  return Promise.all([S.emps.length ? S.emps : A('listEmployees'), A('dashboard', S.df), A('attList', { date: '' }), A('listUnauthorized').catch(function (e) { if (e.code === 'AUTH') throw e; return { list: [] }; })]).then(function (r) {
     if (S.page !== 'dash') return;
     S.emps = r[0]; var d = r[1], at = r[2], c = d.cards, f = S.df, ac = at.counts;
     var hr = new Date().getHours(), gr = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
     var presentNow = (ac.present || 0) + (ac.approval || 0);   // punched-in days count as present
     var pendAtt = at.pendingTotal || 0, pendLv = d.pending.length, flagged = ac.flagged;
-    bnBadge({ aatt: pendAtt, aapps: pendLv });
+    bnBadge({ aatt: pendAtt + (at.latePending || 0), aapps: pendLv });
 
     /* ---------- ATTENDANCE column ---------- */
     var attRows = at.rows.map(function (x) {
@@ -4224,10 +4863,12 @@ var onl = d.onLeaveList.length
       '<div class="grid g3"><div class="card"><h3>Application status</h3>' + bars(d.status) + '</div><div class="card"><h3>Days by type</h3>' + bars(d.typeDist, LT) + '</div><div class="card"><h3>Monthly leave days</h3><div class="cols">' + cols + '</div><div class="leg"><i class="cCL"></i>CL<i class="cSL"></i>SL<i class="cOTHER"></i>Other</div></div></div>' +
       '<h3 style="margin-top:14px">Employee-wise ' + (f.status ? f.status.toLowerCase() : 'approved') + ' leave (days)</h3>' + empCards(d.empCards, f.leaveType, true, d.year);
     /* ---------- running banner ---------- */
-var rtN = d.onLeaveList.length;
+var ulToday = ((r[3] && r[3].list) || []).filter(function (u) { return u.from <= at.date && at.date <= u.to; });
+var rtList = d.onLeaveList.map(function (o) { return { name: o.name, type: o.type, label: LT[o.type] }; }).concat(ulToday.map(function (u) { return { name: u.name, type: 'UL', label: 'Unauthorized Leave' }; }));
+var rtN = rtList.length;
 var rtItems = rtN
-  ? d.onLeaveList.map(function (o) {
-      return '<span class="rt-p t-' + esc(o.type) + '"><i class="rt-av">' + esc(ini_(o.name)) + '</i><b>' + esc(o.name) + '</b><em>' + esc(LT[o.type]) + '</em></span><span class="rt-sp">&#9679;</span>';
+  ? rtList.map(function (o) {
+      return '<span class="rt-p t-' + esc(o.type) + '"><i class="rt-av">' + esc(ini_(o.name)) + '</i><b>' + esc(o.name) + '</b><em>' + esc(o.label) + '</em></span><span class="rt-sp">&#9679;</span>';
     }).join('')
   : '<span class="rt-ok"><i>&#10003;</i>No one has taken leave today</span><span class="rt-sp">&#9679;</span><span class="rt-ok">Have a great day!</span><span class="rt-sp">&#9679;</span>';
 var rtGroup = '<div class="rt-g">' + rtItems + '</div>';
@@ -4303,14 +4944,14 @@ function atS() { S.at = S.at || { tab: 'day', date: '', q: '', st: '', from: '',
 function atTabs() {
   var f = atS();
   var pc = f.pt ? ' (' + f.pt + ')' : '';
-  return '<div class="at-btns subtabs" style="margin:0 0 12px"><button class="btn sm' + (f.tab === 'day' ? '' : ' ghost') + '" data-a="atTab" data-t="day">Daily list</button><button class="btn sm' + (f.tab === 'pend' ? '' : ' ghost') + '" data-a="atTab" data-t="pend">Pending approval' + pc + '</button><button class="btn sm' + (f.tab === 'flag' ? '' : ' ghost') + '" data-a="atTab" data-t="flag">Flagged punches</button><button class="btn sm' + (f.tab === 'reg' ? '' : ' ghost') + '" data-a="atTab" data-t="reg">Monthly register</button></div>';
+  return '<div class="at-btns subtabs" style="margin:0 0 12px"><button class="btn sm' + (f.tab === 'day' ? '' : ' ghost') + '" data-a="atTab" data-t="day">Daily list</button><button class="btn sm' + (f.tab === 'pend' ? '' : ' ghost') + '" data-a="atTab" data-t="pend">Pending approval' + pc + '</button><button class="btn sm' + (f.tab === 'flag' ? '' : ' ghost') + '" data-a="atTab" data-t="flag">Flagged punches</button><button class="btn sm' + (f.tab === 'reg' ? '' : ' ghost') + '" data-a="atTab" data-t="reg">Monthly register</button>' + (f.lo ? '<button class="btn sm' + (f.tab === 'late' ? '' : ' ghost') + '" data-a="atTab" data-t="late">Late requests' + (f.lp ? ' (' + f.lp + ')' : '') + '</button>' : '') + '</div>';
 }
 H.atTab = function (d) { atS().tab = d.t; reload(); };
-PG.aatt = function () { var t = atS().tab; return t === 'flag' ? atFlagLoad() : t === 'pend' ? atPendLoad() : t === 'reg' ? atRegLoad() : atDayLoad(); };
+PG.aatt = function () { var t = atS().tab; return t === 'late' ? atLateLoad() : t === 'flag' ? atFlagLoad() : t === 'pend' ? atPendLoad() : t === 'reg' ? atRegLoad() : atDayLoad(); };
 
 /* ---- daily list ---- */
 function atDayLoad() {
-  return A('attList', { date: atS().date }).then(function (d) { ADL.day = d; atS().date = d.date; atS().pt = d.pendingTotal; atDayRender(); });
+  return A('attList', { date: atS().date }).then(function (d) { ADL.day = d; atS().date = d.date; atS().pt = d.pendingTotal; atS().lp = d.latePending; atS().lo = d.lateOn; atDayRender(); });
 }
 function atShift(ymd, n) {
   var p = ymd.split('-'), d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + n);
@@ -4357,6 +4998,33 @@ function atDayRender() {
     '<div class="hint" style="margin:10px 0">Active employees: ' + c.total + ' &middot; Paid holiday: ' + c.holiday + ' &middot; Weekly off: ' + c.weekoff + '</div>' +
     tbl(['Employee', 'Status', 'Punch in', 'Punch out', 'Hours', 'Flags', ''], rows, 'No employees match.', true) + '</div>');
 }
+
+/* ---- late requests ---- */
+function atLateLoad() {
+  return A('lateList').then(function (d) { ADL.late = d; atS().lp = d.pending; atS().lo = d.on; atLateRender(); });
+}
+function atLateRender() {
+  var d = ADL.late; if (!d || S.page !== 'aatt' || atS().tab !== 'late') return;
+  var rows = d.list.map(function (r) {
+    var st = r.status, chip = st === 'PENDING' ? '<span class="at-chip warn">Waiting</span>' : st === 'REJECTED' ? '<span class="at-chip bad">Rejected</span>' :
+      st === 'USED' ? '<span class="at-chip ok">Allowed &amp; punched</span>' : '<span class="at-chip ok">Allowed</span>';
+    return '<tr><td>' + esc(r.dateD) + '<div class="hint">' + esc(r.at) + '</div></td><td><b>' + esc(r.name) + '</b><br><small class="hint">' + esc(r.empId) + '</small></td><td>' + esc(r.reason) + '</td><td>' + chip +
+      (r.remarks ? '<div class="hint">' + esc(r.remarks) + '</div>' : '') + '</td><td>' + (st === 'PENDING'
+        ? '<button class="btn sm ok" data-a="lateYes" data-id="' + esc(r.id) + '">Allow</button> <button class="btn sm bad" data-a="lateNo" data-id="' + esc(r.id) + '">Reject</button>' : '') + '</td></tr>';
+  });
+  main('<h2>Attendance</h2>' + atTabs() + '<div class="card"><div class="hint" style="margin-bottom:10px">Employees who used all free late punches ask here. Allowing lets that employee punch in today only.</div>' +
+    tbl(['Date', 'Employee', 'Reason', 'Status', ''], rows, 'No late requests.', true) + '</div>');
+}
+H.lateYes = function (d, b) { run(b, function () { return A('lateDecide', { id: d.id, allow: true }).then(function (r) { toast(r.message); reload(); }); }); };
+H.lateNo = function (d) {
+  modal('Reject late request', fld('Reason (mandatory)', '<input type="text" id="lnr" maxlength="300">'),
+    '<button class="btn gr" data-a="mclose">Cancel</button><button class="btn bad" data-a="lateNoDo" data-id="' + esc(d.id) + '">Reject</button>', true);
+};
+H.lateNoDo = function (d, b) {
+  var why = v('lnr').trim();
+  if (why.length < 3) { toast('Please enter the reason.', true); return; }
+  run(b, function () { return A('lateDecide', { id: d.id, allow: false, remarks: why }).then(function (r) { closeModal(); toast(r.message); reload(); }); });
+};
 
 /* ---- pending approval ---- */
 function atPendLoad() {
@@ -4461,6 +5129,19 @@ H.atOpen = function (d) {
     modal('Attendance - ' + r.emp.name, body, foot);
     if (x.hasInPhoto) atAdminPhoto(r.emp.id, r.date, 'IN');
     if (x.hasOutPhoto) atAdminPhoto(r.emp.id, r.date, 'OUT');
+    if (pioEmp && pioEmp.fieldStaff) {
+      A('fldTrips', { from: r.date, to: r.date, empId: r.emp.id }).then(function (t) {
+        var mb = $('#modal .mb');
+        if (!mb || ADL.cur !== r) return;
+        var rows = (t.list || []).filter(function (x) { return x.start || x.end; });
+        if (!rows.length) return;
+        mb.insertAdjacentHTML('beforeend', '<div class="sec"><h3>Odometer (Field Staff)</h3>' + rows.map(function (x) {
+          return '<div class="kv cal-kv"><b>Start</b><span>' + (x.start ? esc(x.start.km) + ' km &middot; ' + esc(x.start.time) : '-') + '</span>' +
+            '<b>End</b><span>' + (x.end ? esc(x.end.km) + ' km &middot; ' + esc(x.end.time) : '<span class="at-chip warn">Not entered</span>') + '</span>' +
+            '<b>Distance</b><span><b>' + (x.distance == null ? '-' : x.distance + ' km') + '</b></span></div>';
+        }).join('') + '<div class="hint">Photos: Field Visits &gt; Trips.</div></div>');
+      }).catch(function () { });
+    }
   }).catch(function (e) { closeModal(); if (e.code === 'AUTH') signOut(e.message); else toast(e.message, true); });
 };
 H.atSetPunch = function (d, b) {
@@ -4487,9 +5168,10 @@ H.atReview = function (d, b) {
 /* ---- monthly register ---- */
 var REG_CLS = { P: 'p', PA: 'pa', H: 'h', A: 'a', CL: 'cl', SL: 'sl', OL: 'ol', UL: 'ul', PH: 'ph', W: 'wo' };
 function atRegLoad() {
-  return A('attRegister', { month: atS().month || '' }).then(function (d) { ADL.reg = d; atS().month = d.month; atS().pt = d.pending; atRegRender(); });
+  return A('attRegister', { month: atS().month || '', showInactive: !!atS().showInact }).then(function (d) { ADL.reg = d; atS().month = d.month; atS().pt = d.pending; atRegRender(); });
 }
 H.atRegGo = function (d) { if (!d.m) return; atS().month = d.m; reload(); };
+CHG.atRegInact = function (el) { atS().showInact = el.checked; reload(); };
 
 function atRegIsCal() { return atS().rv === 'cal'; }
 function atRegToggle() {
@@ -4505,7 +5187,7 @@ function atRegCal(d) {
   var f = atS(), row = d.rows.filter(function (r) { return r.id === f.re; })[0] || d.rows[0], t = row.t;
   f.re = row.id;
   var sums = [['Present', t.present, 'p'], ['Absent', t.absent, 'a'], ['CL', t.cl, 'cl'], ['SL', t.sl, 'sl'], ['OL', t.ol, 'ol'], ['UL', t.ul || 0, 'ul'], ['Hol.', t.holidays, 'ph'], ['Off', t.weekOff, 'wo'], ['Pend.', t.pending, 'pa']];
-  var info = fld('Employee', '<select id="rgemp" data-ch="atRegEmp">' + opts(d.rows.map(function (r) { return [r.id, r.name + ' (' + r.id + ')']; }), row.id) + '</select>') +
+  var info = fld('Employee', '<select id="rgemp" data-ch="atRegEmp">' + opts(d.rows.map(function (r) { return [r.id, r.name + ' (' + r.id + ')' + (r.inactive ? ' - Inactive' : '')]; }), row.id) + '</select>') +
     '<div class="rgc-sum">' + sums.map(function (s) {
       return '<div class="rgc-t s-' + s[2] + '"><span>' + s[0] + '</span><b>' + s[1] + '</b></div>';
     }).join('') + '</div>';
@@ -4527,7 +5209,7 @@ function atRegRender() {
     ['Present', 'Absent', 'CL', 'SL', 'OL', 'UL', 'Hol.', 'Off', 'Pend.'].map(function (h) { return '<th class="rg-t">' + h + '</th>'; }).join('') + '</tr></thead>';
   var body = d.rows.map(function (r) {
     var t = r.t;
-    return '<tr><td class="rg-n"><b>' + esc(r.name) + '</b><small>' + esc(r.id) + '</small></td>' + r.c.map(function (code, i) {
+    return '<tr' + (r.inactive ? ' class="rg-off"' : '') + '><td class="rg-n"><b>' + esc(r.name) + '</b><small>' + esc(r.id) + (r.inactive ? ' &middot; Inactive' + (r.inactiveFrom ? ' from ' + esc(fd(r.inactiveFrom)) : '') : '') + '</small></td>' + r.c.map(function (code, i) {
       var day = d.days[i];
       return '<td class="rg-c"' + (code ? ' data-a="atOpen" data-e="' + esc(r.id) + '" data-d="' + day.date + '" style="cursor:pointer"' : '') + '><span class="rg-x s-' + (code ? (REG_CLS[code] || 'none') : 'none') + '">' + (code || '&middot;') + '</span></td>';
     }).join('') + [t.present, t.absent, t.cl, t.sl, t.ol, t.ul || 0, t.holidays, t.weekOff, t.pending].map(function (n) { return '<td class="rg-t">' + n + '</td>'; }).join('') + '</tr>';
@@ -4550,6 +5232,7 @@ function atRegRender() {
   main('<h2>Attendance</h2>' + atTabs() + '<div class="card"><div class="at-top"><h3>Monthly register</h3><div class="cal-nav">' +
     '<button class="btn sm ghost" data-a="atRegGo" data-m="' + esc(d.prev) + '" aria-label="Previous month">&lsaquo;</button>' + mPick('atRegGo', d.month) +
     '<button class="btn sm ghost" data-a="atRegGo" data-m="' + esc(d.next) + '" aria-label="Next month"' + (d.next ? '' : ' disabled') + '>&rsaquo;</button></div></div>' +
+    '<div class="pn-sw"><div><b>Show inactive employees</b><small>ON = inactive employees are shown greyed out and counted only up to their last active day (' + (d.inactiveN || 0) + ' this month). OFF = hidden.</small></div><label class="sw"><input type="checkbox" data-ch="atRegInact"' + (d.showInactive ? ' checked' : '') + '><i></i></label></div>' +
     fin + atRegToggle() + '<p><button class="btn gr" data-a="atRegCsv">Download CSV</button></p>' +
     (atRegIsCal() ? atRegCal(d) : '<div class="tw">' + (d.rows.length ? '<table class="rg">' + head + '<tbody>' + body + '</tbody></table>' : '<div class="ld">No employees for this month.</div>') + '</div>') +
     '<div class="cal-leg">' + leg + '</div><div class="hint" style="margin-top:8px">Tap a day to open it. Half day counts 0.5 in Present and 0.5 in Absent. Pending days are not counted as Present.</div></div>');
@@ -4589,6 +5272,7 @@ PG.manual = function () {
 H.mSave = function (d, b) { var p = readLeave('m'); p.employeeId = v('mem'); p.remarks = v('mrm'); run(b, function () { return A('manualLeave', p).then(function (r) { toast(r.message); if (r.notify) bg('adm', 'notifyEmployee', r.notify); if (S.page === 'manual') PG.manual().then(function () { }); }); }); };
 
 /* ======================= ADMIN: employees ======================= */
+var lastKeSync = 0;
 
 function epNum(allowed, key, val) {
   var full = key === 'CL' ? 'Casual leave' : 'Sick leave';
@@ -4602,7 +5286,8 @@ function empRender(l) {
   var own = S.user && S.user.role === 'OWNER';
   var act = l.filter(function (e) { return e.status === 'Active'; }).length;
   var withCL = l.filter(function (e) { return e.allowed.indexOf('CL') > -1; }).length;
-  var rows = l.length ? l.map(function (e) {
+  var vis = S.empInact ? l : l.filter(function (e) { return e.status === 'Active'; });
+  var rows = vis.length ? vis.map(function (e) {
     var on = e.status === 'Active';
     return '<div class="ep-g ep-r' + (on ? '' : ' off') + '">' +
       '<div class="ep-nm"><div class="ep-mo">' + esc(ini_(e.name)) + '</div><div><b>' + esc(e.name) + '</b><small>' + esc(e.id) + '</small></div></div>' +
@@ -4614,37 +5299,66 @@ function empRender(l) {
       '<button class="ep-b p" data-a="empForm" data-id="' + esc(e.id) + '">Edit</button>' +
       (own ? '<button class="ep-b d" data-a="empDel" data-id="' + esc(e.id) + '" data-n="' + esc(e.name) + '">Delete</button>' : '') + '</div></div>';
   }).join('') : '<div class="ld">No employees found.</div>';
-  main('<h2>Employees</h2><div class="emp-act"><button class="btn" data-a="kfNew">+ New employee</button>' +
+  main('<h2>Employees</h2><div class="emp-act"><button class="btn" data-a="kfNew">+ New employee</button><button class="btn" data-a="keOpen">+ Add existing KE employee</button>' +
     (own ? '<button class="btn gr bin-ic" data-a="binOpen" title="Bin" aria-label="Bin"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg></button>' : '') + '</div>' +
     '<div class="ep-sg"><div class="ep-st"><span>Employees</span><b>' + l.length + '</b></div><div class="ep-st"><span>Active</span><b>' + act + '</b></div><div class="ep-st"><span>Inactive</span><b>' + (l.length - act) + '</b></div><div class="ep-st"><span>With casual leave</span><b>' + withCL + '</b></div></div>' +
-    '<div class="ep-pn"><div class="ep-tb"><b>Employee directory</b><span>' + l.length + ' records</span></div>' +
+    '<div class="pn-sw"><div><b>Include inactive employees</b><small>ON = inactive employees are shown in the list (' + (l.length - act) + ' inactive). OFF = only active employees are shown.</small></div><label class="sw"><input type="checkbox" data-ch="empInact"' + (S.empInact ? ' checked' : '') + '><i></i></label></div>' +
+    '<div class="ep-pn"><div class="ep-tb"><b>Employee directory</b><span>' + vis.length + ' records</span></div>' +
     '<div class="ep-g ep-h"><div>Employee</div><div>Contact</div><div>Department</div><div class="c" title="Casual leave balance">CL</div><div class="c" title="Sick leave balance">SL</div><div>Status</div><div></div></div>' + rows + '</div>');
 }
+CHG.empInact = function (el) { S.empInact = el.checked; empRender(S.emps); };
 PG.emps = function () {
-  return A('listEmployees').then(function (l) { empRender(l); });
+  return A('listEmployees').then(function (l) {
+    empRender(l);
+    if (Date.now() - lastKeSync > 120000) {
+      lastKeSync = Date.now();
+      A('keSync').then(function (r) {
+        if (r.changed && S.page === 'emps') A('listEmployees').then(function (l2) { if (S.page === 'emps') empRender(l2); });
+      }).catch(function () { });
+    }
+  });
 };
 H.empForm = function (d) {
   var e = d.id ? S.emps.filter(function (x) { return x.id === d.id; })[0] : {}; S.editId = d.id || '';
-  modal(d.id ? 'Edit employee ' + d.id : 'Add employee', '<div class="row"><div>' + fld('Full name', '<input type="text" id="en" value="' + esc(e.name) + '">') + '</div><div>' + fld('Status', '<select id="es">' + opts([['Active', 'Active'], ['Inactive', 'Inactive']], e.status || 'Active') + '</select>') + '</div></div><div class="row"><div>' + fld('Email', '<input type="text" id="ee" value="' + esc(e.email) + '">') + '</div><div>' + fld('Mobile (10 digits)', '<input type="text" id="ep" value="' + esc(e.phone) + '">') + '</div></div><div class="row"><div>' + fld('Department', '<input type="text" id="ed" value="' + esc(e.department) + '">') + '</div><div>' + fld('Designation', '<input type="text" id="eg" value="' + esc(e.designation) + '">') + '</div></div>' + fld('Joining date', '<input type="date" id="ej" value="' + esc(e.joining) + '">', 'Employees log in with the email or mobile number saved here.') + fld('Leave types this employee can use', ['CL', 'SL', 'OTHER'].map(function (k) {
+  modal(d.id ? 'Edit employee ' + d.id : 'Add employee', '<div class="row"><div>' + fld('Full name', '<input type="text" id="en" value="' + esc(e.name) + '">') + '</div><div>' + fld('Status', '<select id="es">' + opts([['Active', 'Active'], ['Inactive', 'Inactive']], e.status || 'Active') + '</select>') + '</div></div><div class="row"><div>' + fld('Inactive from (date)', '<input type="date" id="eif" value="' + esc(e.inactiveFrom || '') + '">', 'Only for Inactive employees. Payslip salary is counted up to and including this date. Blank = today.') + '</div></div><div class="row"><div>' + fld('Email', '<input type="text" id="ee" value="' + esc(e.email) + '">') + '</div><div>' + fld('Mobile (10 digits)', '<input type="text" id="ep" value="' + esc(e.phone) + '">') + '</div></div><div class="row"><div>' + fld('Department', '<input type="text" id="ed" value="' + esc(e.department) + '">') + '</div><div>' + fld('Designation', '<input type="text" id="eg" value="' + esc(e.designation) + '">') + '</div></div>' + fld('Joining date', '<input type="date" id="ej" value="' + esc(e.joining) + '">', 'Employees log in with the email or mobile number saved here.') + fld('Leave types this employee can use', ['CL', 'SL', 'OTHER'].map(function (k) {
     return '<label class="hb"><input type="checkbox" id="al_' + k + '"' + ((e.allowed || ['CL', 'SL', 'OTHER']).indexOf(k) > -1 ? ' checked' : '') + '> ' + LT[k] + '</label>';
-  }).join('')) + fld('Attendance', '<label class="hb"><input type="checkbox" id="epo"' + (e.punchInOnly ? ' checked' : '') + '> Punch-in only (no punch-out needed)</label>', 'Use for staff who only punch in, for example field staff.'), '<button class="btn gr" data-a="mclose">Cancel</button>' + '<button class="btn" data-a="empSave">Save</button>');
+  }).join('')) + fld('Attendance', '<label class="hb"><input type="checkbox" id="epo"' + (e.punchInOnly ? ' checked' : '') + '> Punch-in only (no punch-out needed)</label>', 'Use for staff who only punch in, for example field staff.') + fld('Field Staff', '<label class="hb"><input type="checkbox" id="efs"' + (e.fieldStaff ? ' checked' : '') + '> Field Staff (shows the Field button in the Employee Portal)</label>', 'Only Admin can assign this. Other employees never see the button.'), '<button class="btn gr" data-a="mclose">Cancel</button>' + (d.id ? '<button class="btn gr" data-a="empCode" data-id="' + esc(d.id) + '">Login code</button>' : '') + '<button class="btn" data-a="empSave">Save</button>');
 };
 H.empSave = function (d, b) {
   var al = ['CL', 'SL', 'OTHER'].filter(function (k) { return v('al_' + k); });
   run(b, function () {
-    return A('saveEmployee', { id: S.editId, name: v('en'), status: v('es'), email: v('ee'), phone: v('ep'), department: v('ed'), designation: v('eg'), joiningDate: v('ej'), allowed: al, punchInOnly: !!v('epo') }).then(function (r) {
-      patchEmp(S.editId, { name: v('en'), status: v('es'), email: v('ee'), phone: v('ep'), department: v('ed'), designation: v('eg'), joining: v('ej'), allowed: al, punchInOnly: !!v('epo') });
+    return A('saveEmployee', { id: S.editId, name: v('en'), status: v('es'), email: v('ee'), phone: v('ep'), department: v('ed'), designation: v('eg'), joiningDate: v('ej'), allowed: al, punchInOnly: !!v('epo'), fieldStaff: !!v('efs'), inactiveFrom: v('eif') }).then(function (r) {
+      patchEmp(S.editId, { name: v('en'), status: v('es'), email: v('ee'), phone: v('ep'), department: v('ed'), designation: v('eg'), joining: v('ej'), allowed: al, punchInOnly: !!v('epo'), fieldStaff: !!v('efs'), inactiveFrom: v('eif') });
       closeModal(); toast(r.message); reload();
     });
   });
 };
 H.empDel = function (d, b) {
-  ask('Move ' + d.n + ' (' + d.id + ') to the Bin? They will be blocked from logging in. You can restore them within 30 days; after that all their records, including personal details, are permanently deleted.', 'Yes, move to Bin', 'bad').then(function (y) {
+  ask('Move ' + d.n + ' (' + d.id + ') to the Bin? They will be blocked from logging in, and their record in the KE Employment sheet will be marked Inactive. You can restore them within 30 days; after that all their LMS records are permanently deleted.', 'Yes, move to Bin', 'bad').then(function (y) {
     if (y) run(b, function () { return A('deleteEmployee', { id: d.id }).then(function (r) { toast(r.message); reload(); }); });
   });
 };
-
-
+var KS = { IN_LMS: 'Already in LMS', ID_DIFFERS: 'In LMS with another ID', BIN: 'In Bin', DELETED_BEFORE: 'Deleted earlier', INACTIVE: 'Inactive in KE', EXCEPTION: 'Exception', NEW: 'New' };
+H.keOpen = function (d, b) {
+  modalLoading('Add employee from KE Employment'); b = null;
+  run(b, function () {
+    return A('keList').then(function (r) {
+      var rows = r.list.map(function (x) {
+        var can = x.state === 'NEW';
+        return '<tr><td>' + (can ? '<input type="checkbox" class="kck" value="' + esc(x.id) + '">' : '') + '</td><td>' + esc(x.id) + '</td><td>' + esc(x.name) + '</td><td>' + esc(x.mobile) + '</td><td>' + esc(x.dept) + '</td><td>' + esc(x.desig) + '</td><td>' + fd(x.joining) + '</td><td>' + esc(KS[x.state] || x.state) + '</td></tr>';
+      });
+      modal('Add employee from KE Employment', '<div class="msg i">Tick the people to add. They keep their KE Employment ID. Only name, email, mobile, department, designation and joining date are copied.</div>' + tbl(['', 'KE ID', 'Name', 'Mobile', 'Department', 'Designation', 'Joined', 'Status'], rows, 'The KE Employment sheet has no employees.'),
+        '<button class="btn gr" data-a="mclose">Close</button><button class="btn" data-a="keDo">Add selected</button>');
+      document.querySelector('.md').style.maxWidth = '980px';
+    });
+  });
+};
+H.keDo = function (d, b) {
+  var ids = $$('.kck:checked').map(function (e) { return e.value; });
+  if (!ids.length) { toast('Please tick at least one employee.', true); return; }
+  run(b, function () { return A('keImport', { ids: ids }).then(function (r) { closeModal(); toast(r.message); reload(); }); });
+};
+H.keSync = function (d, b) { run(b, function () { return A('keSync').then(function (r) { toast(r.message); reload(); }); }); };
 
 /* ---------- FULL KE PROFILE ---------- */
 var ISO_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -4663,7 +5377,7 @@ H.kfView = function (d, b) {
       var body = r.groups.map(function (g) {
         return '<h3 style="margin-top:14px">' + esc(g.title) + '</h3><div class="kv">' + g.fields.map(function (f) { return '<b>' + esc(f.label || f.h) + '</b><span>' + kfVal(f) + '</span>'; }).join('') + '</div>';
       }).join('');
-      modal('Employee details - ' + d.id, body, '<button class="btn gr" data-a="mclose">Close</button><button class="btn" data-a="kfEdit">Edit details</button>');
+      modal('Employee details - ' + d.id, body, '<button class="btn gr" data-a="mclose">Close</button><button class="btn gr" data-a="docOpen" data-id="' + esc(d.id) + '">Documents</button><button class="btn" data-a="kfEdit">Edit details</button>');
       document.querySelector('.md').style.maxWidth = '860px';
     });
   });
@@ -4724,7 +5438,7 @@ function kfForm(r, id) {
     return '<h3 style="margin-top:14px">' + esc(g.title) + '</h3><div class="row" style="align-items:flex-start">' + fs.map(function (f) { f.i = n++; if (f.join) S.kfJoin = f.i; return kfField(f, f.i); }).join('') + '</div>';
   }).join('');
   modal(id ? 'Edit details - ' + id : 'New employee',
-    '<div class="msg i">' + (id ? 'Changes are saved to the employee record.' : 'The employee is added with the next Employee ID. Fields marked * are required. The Review Date is set automatically (joining date + 1 year).') + '</div>' + body,
+    '<div class="msg i">' + (id ? 'Changes are saved to the KE Employment sheet and the LMS.' : 'The employee is added to the KE Employment sheet and the LMS with the next KE ID. Fields marked * are required. The Review Date is set automatically (joining date + 1 year).') + '</div>' + body,
     '<button class="btn gr" data-a="mclose">Cancel</button><button class="btn" data-a="kfSave">Save</button>');
   document.querySelector('.md').style.maxWidth = '860px';
 }
@@ -4760,9 +5474,9 @@ H.binOpen = function (d, b) {
   modalLoading('Deleted employees (Bin)'); b = null;
   run(b, function () {
     return A('binList').then(function (r) {
-      modal('Deleted employees (Bin)', '<div class="msg i">Deleted employees are kept for ' + r.days + ' days, then permanently removed from the EMS.</div>' +
-        tbl(['<input type="checkbox" data-ch="binAll">', 'ID', 'Name', 'Deleted', 'By', 'Days left', ''], r.list.map(function (x) {
-          return '<tr><td><input type="checkbox" class="bck" value="' + esc(x.id) + '"></td><td>' + esc(x.id) + '</td><td>' + esc(x.name) + '</td><td>' + esc(x.at) + '</td><td>' + esc(x.by) + '</td><td class="num">' + x.left + '</td><td><button class="btn sm ok" data-a="binRestore" data-id="' + esc(x.id) + '">Restore</button></td></tr>';
+      modal('Deleted employees (Bin)', '<div class="msg i">Deleted employees are kept for ' + r.days + ' days, then permanently removed from the LMS. The KE Employment sheet is never deleted from.</div>' +
+        tbl(['<input type="checkbox" data-ch="binAll">', 'ID', 'Name', 'Deleted', 'By', 'Days left', 'KE sheet', ''], r.list.map(function (x) {
+          return '<tr><td><input type="checkbox" class="bck" value="' + esc(x.id) + '"></td><td>' + esc(x.id) + '</td><td>' + esc(x.name) + '</td><td>' + esc(x.at) + '</td><td>' + esc(x.by) + '</td><td class="num">' + x.left + '</td><td>' + esc(x.sync) + '</td><td><button class="btn sm ok" data-a="binRestore" data-id="' + esc(x.id) + '">Restore</button></td></tr>';
         }), 'The Bin is empty.'), '<button class="btn gr" data-a="mclose">Close</button><button class="btn bad" data-a="binDelSel">Delete selected</button><button class="btn bad" data-a="binDelAll">Delete all</button><button class="btn gr" data-a="binPurge">Remove expired now</button>');
     });
   });
@@ -4798,7 +5512,101 @@ H.binDelAll = function (d, b) {
     run(null, function () { return A('binDelete', { all: true }).then(function (r) { toast(r.message); H.binOpen({}, null); }); });
   });
 };
-
+H.migOpen = function (d, b) {
+  run(b, function () {
+    return A('keMigrationPreview').then(function (r) {
+      var body = '<div class="msg w">Review the changes. Every leave application, ledger entry, bonus and penalty record moves to the new ID. A backup copy of the LMS file is made first.</div>' +
+        tbl(['Name in LMS', 'Name in KE sheet', 'Current ID', 'New ID'], r.plan.map(function (x) { return '<tr><td>' + esc(x.name) + '</td><td>' + esc(x.regName) + '</td><td>' + esc(x.oldId) + '</td><td><b>' + esc(x.newId) + '</b></td></tr>'; }), 'No IDs need to change.') +
+        (r.notes.length ? '<div class="msg i" style="margin-top:10px">' + r.notes.map(esc).join('<br>') + '</div>' : '');
+      modal('Match LMS IDs with KE Employment', body, '<button class="btn gr" data-a="mclose">Close</button>' + (r.plan.length ? '<button class="btn" data-a="migDo">Apply changes</button>' : ''));
+    });
+  });
+};
+H.migDo = function (d, b) {
+  ask('Change these employee IDs now? This renames the ID in all their LMS records. Their open sessions end and they log in again.', 'Yes, apply', '').then(function (y) {
+    if (y) run(null, function () { return A('keMigrationApply', { confirm: true }).then(function (r) { closeModal(); toast(r.message); reload(); }); });
+  });
+};
+/* ======================= EMPLOYEE DOCUMENTS (Aadhaar / PAN / Passbook) ======================= */
+var ED = null, ED_MAX = 5 * 1024 * 1024;
+function edSize(kb) { return kb >= 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB'; }
+function edDraw() {
+  var h = '<div class="msg w">Private ID documents. Only Admins can open them and every view is saved in the System Log. PDF, JPG or PNG, up to 5 MB each.</div>';
+  Object.keys(ED.types).forEach(function (k) {
+    var items = ED.list.filter(function (x) { return x.type === k; });
+    h += '<div class="card" style="margin:0 0 12px"><div class="at-top"><h3>' + esc(ED.types[k]) + '</h3><span class="at-date">' + items.length + ' file(s)</span></div>';
+    h += items.length ? items.map(function (x) {
+      return '<div class="mw-r"><div class="mw-c col"><b>' + esc(x.name) + '</b><span class="hint">' + esc(edSize(x.kb)) + ' &middot; ' + esc(x.at) + ' &middot; ' + esc(x.by) + '</span></div>' +
+        '<div class="rl-b"><button class="btn sm" data-a="docView" data-id="' + esc(x.id) + '">View</button>' +
+        (ED.owner ? '<button class="btn sm bad" data-a="docDel" data-id="' + esc(x.id) + '">Delete</button>' : '') + '</div></div>';
+    }).join('') : '<div class="hint">Nothing uploaded yet.</div>';
+    h += '<input type="file" id="edf_' + k + '" class="pn-file" accept=".pdf,.jpg,.jpeg,.png,image/jpeg,image/png,application/pdf" data-ch="edPick" data-t="' + k + '">' +
+      '<label class="btn sm ghost pn-lb" for="edf_' + k + '" style="margin-top:8px">+ Upload ' + esc(ED.types[k]) + '</label></div>';
+  });
+  modal('Documents - ' + ED.name, h, '<button class="btn gr" data-a="mclose">Close</button>');
+}
+H.docOpen = function (d) {
+  modalLoading('Documents');
+  A('empDocList', { empId: d.id }).then(function (r) {
+    ED = { id: d.id, name: r.name, owner: r.owner, types: r.types, list: r.list, busy: false };
+    edDraw();
+  }).catch(function (e) { closeModal(); if (e.code === 'AUTH') signOut(e.message); else toast(e.message, true); });
+};
+CHG.edPick = function (el) {
+  var f = el.files && el.files[0], type = el.getAttribute('data-t');
+  if (!f || !ED || ED.busy) return;
+  var isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name), isImg = /^image\/(jpeg|png)$/.test(f.type);
+  if (!isPdf && !isImg) { toast('Only PDF, JPG or PNG files are allowed.', true); el.value = ''; return; }
+  if (f.size > 25 * 1024 * 1024) { toast('This file is too large.', true); el.value = ''; return; }
+  if (isPdf && f.size > ED_MAX) { toast('The PDF is larger than 5 MB.', true); el.value = ''; return; }
+  var rd = new FileReader();
+  rd.onerror = function () { toast('That file could not be read.', true); };
+  rd.onload = function () {
+    function send(b64, name) {
+      el.value = '';
+      ED.busy = true;
+      run(null, function () {
+        return A('empDocUpload', { empId: ED.id, type: type, file: { name: name, data: b64 }, requestId: 'D' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10) })
+          .then(function (r) { toast(r.message); return A('empDocList', { empId: ED.id }); })
+          .then(function (r) { ED.list = r.list; edDraw(); });
+      }).then(function () { if (ED) ED.busy = false; });
+    }
+    if (isPdf) { send(String(rd.result).split(',')[1], f.name); return; }
+    var im = new Image();            // photos are made smaller first, so the upload is quick and Drive space is saved
+    im.onerror = function () { toast('That photo could not be read.', true); };
+    im.onload = function () {
+      var k = Math.min(1, 1800 / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k);
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      var cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(im, 0, 0, w, h);
+      var u = c.toDataURL('image/jpeg', 0.82);
+      if (u.length > 6800000) { toast('The photo is too large. Please use a smaller one.', true); return; }
+      send(u.split(',')[1], f.name.replace(/\.\w+$/, '') + '.jpg');
+    };
+    im.src = rd.result;
+  };
+  rd.readAsDataURL(f);
+};
+H.docView = function (d, b) {
+  run(b, function () {
+    return A('empDocGet', { id: d.id }).then(function (r) {
+      if (/^image\//.test(r.mime)) {
+        modal(r.name, '<img alt="Document" style="width:100%;border-radius:8px;display:block" src="data:' + r.mime + ';base64,' + r.data + '">',
+          '<button class="btn gr" data-a="docBack">Back</button><button class="btn" data-a="docSave" data-n="' + esc(r.name) + '" data-m="' + esc(r.mime) + '">Download</button>');
+        S.docData = r.data;
+      } else { saveFile(r.name, r.mime, r.data); }
+    });
+  });
+};
+H.docSave = function (d) { if (S.docData) saveFile(d.n, d.m, S.docData); };
+H.docBack = function () { S.docData = null; if (ED) H.docOpen({ id: ED.id }); else closeModal(); };
+H.docDel = function (d) {
+  ask('Delete this document? The file goes to the Drive trash and cannot be restored from the portal.', 'Yes, delete', 'bad').then(function (y) {
+    if (!y) { if (ED) H.docOpen({ id: ED.id }); return; }
+    run(null, function () {
+      return A('empDocDelete', { id: d.id }).then(function (r) { toast(r.message); H.docOpen({ id: ED.id }); });
+    });
+  });
+};
 function ini_(n) { return String(n || '?').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase(); }
 
 function r2_(n) { return Math.round((Number(n) || 0) * 100) / 100; }
@@ -4950,7 +5758,7 @@ PG.una = function () {
   return Promise.all([S.emps.length ? S.emps : A('listEmployees'), A('listUnauthorized')]).then(function (r) {
     S.emps = r[0]; var d = r[1]; S.una = d.list;
     main('<h2>Unauthorized Leave Register</h2><div class="msg w"><b>Company policy:</b> ' + penTxt(d.pen) + ' ' + esc(d.policy) + ' The system only records incidents; it never deducts salary or terminates automatically.</div><p><button class="btn" data-a="unaForm">+ Record incident</button></p><div class="card">' + tbl(['ID', 'Employee', 'Dates', 'Days', 'Occurrence', 'Salary deduction (days)', 'Penalty (Rs)', 'Remarks', 'Action taken', ''], d.list.map(function (u) {
-      return '<tr><td>' + esc(u.id) + '</td><td>' + esc(u.name) + '<div class="hint">' + esc(u.empId) + ' - total ' + d.counts[u.empId] + '</div></td><td>' + fd(u.from) + (u.from !== u.to ? ' - ' + fd(u.to) : '') + '</td><td class="num">' + u.duration + '</td><td class="num">' + u.occ + '</td><td class="num">' + u.salary + '</td><td class="num">' + u.penalty + '</td><td>' + esc(u.remarks) + '</td><td>' + esc(u.action) + '</td><td><button class="btn sm" data-a="unaForm" data-id="' + esc(u.id) + '">Correct</button></td></tr>';
+      return '<tr><td>' + esc(u.id) + '</td><td>' + esc(u.name) + '<div class="hint">' + esc(u.empId) + ' - total ' + d.counts[u.empId] + '</div></td><td>' + fd(u.from) + (u.from !== u.to ? ' - ' + fd(u.to) : '') + '</td><td class="num">' + u.duration + '</td><td class="num">' + u.occ + '</td><td class="num">' + u.salary + '</td><td class="num">' + u.penalty + '</td><td>' + esc(u.remarks) + '</td><td>' + esc(u.action) + '</td><td><button class="btn sm" data-a="unaForm" data-id="' + esc(u.id) + '">Correct</button>' + (S.user && S.user.role === 'OWNER' ? ' <button class="btn sm bad" data-a="unaDel" data-id="' + esc(u.id) + '">Delete</button>' : '') + '</td></tr>';
     }), 'No unauthorized leave recorded.', true) + '</div>');
   });
 };
@@ -4964,6 +5772,21 @@ H.unaSuggest = function (d, b) {
 H.unaSave = function (d, b) {
   var emp = v('ue') || (S.una.filter(function (x) { return x.id === S.uid; })[0] || {}).empId;
   run(b, function () { return A('saveUnauthorized', { id: S.uid, employeeId: emp, incidentDate: v('ui'), fromDate: v('uf') || v('ui'), toDate: v('ut') || v('uf') || v('ui'), salaryDays: v('usd'), penalty: v('up'), remarks: v('ur'), action: v('ua'), correctionReason: v('uc') }).then(function (r) { closeModal(); toast(r.message); reload(); }); });
+};
+H.unaDel = function (d) {
+  var u = S.una.filter(function (x) { return x.id === d.id; })[0] || {};
+  modal('Delete incident ' + d.id,
+    '<div class="msg w">Delete <b>' + esc(u.name || '') + '</b>\'s unauthorized leave (' + fd(u.from) + (u.from !== u.to ? ' - ' + fd(u.to) : '') + ')? ' +
+    'The salary deduction and penalty on the payslip are removed, the days go back to normal attendance, and this employee\'s later incidents are renumbered. It is recorded in the System Log.</div>' +
+    fld('Reason for deleting (mandatory)', '<input type="text" id="udr" maxlength="300">'),
+    '<button class="btn gr" data-a="mclose">Cancel</button><button class="btn bad" data-a="unaDelDo" data-id="' + esc(d.id) + '">Delete incident</button>');
+};
+H.unaDelDo = function (d, b) {
+  var why = v('udr').trim();
+  if (why.length < 3) { toast('Please enter the reason for deleting.', true); return; }
+  run(b, function () {
+    return A('deleteUnauthorized', { id: d.id, reason: why }).then(function (r) { closeModal(); toast(r.message); reload(); });
+  });
 };
 
 /* ======================= ADMIN: Diwali bonus ======================= */
@@ -5031,13 +5854,19 @@ function wageCard(w) {
     '<div><span>Deducted so far</span><b>&#8377;' + inr(w.confirmedAmt + w.penTotal) + '</b></div>' +
     '<div><span>On hold</span><b>&#8377;' + inr(w.holdAmt) + '</b></div>' +
     '<div><span>Earned so far</span><b>&#8377;' + inr(w.projected) + '</b></div></div>' +
+    (w.prevDue > 0 ? '<div class="bl-top" style="margin:8px 0 12px;grid-template-columns:repeat(2,minmax(0,1fr))">' +
+      '<div><span>Previous due</span><b>&#8377;' + inr(w.prevDue) + '</b><span>' + esc(w.dueItems.map(function (i) { return i.label; }).join(', ')) + ' (unpaid)</span></div>' +
+      '<div><span>Net payable till now</span><b>&#8377;' + inr(w.netTill) + '</b><span>Previous due + earned so far</span></div></div>' : '') +
+    (w.dueNotReady ? '<div class="msg w">' + w.dueNotReady + ' earlier month(s) are not final yet (days waiting for approval), so they are not in Previous due.</div>' : '') +
     '<div class="pc-m" style="margin-bottom:10px"><span class="pc-ch ok">Present <b>' + w.present + '</b></span>' +
     (w.paidLeave ? '<span class="pc-ch">Paid leave <b>' + w.paidLeave + '</b></span>' : '') +
     (w.absent ? '<span class="pc-ch lop">Absent <b>' + w.absent + '</b></span>' : '') +
     (w.otherLeave ? '<span class="pc-ch">Other leave <b>' + w.otherLeave + '</b></span>' : '') +
+    (w.extra ? '<span class="pc-ch bn">Extra work <b>&#8377;' + inr(w.extra) + '</b></span>' : '') +
     (w.pending ? '<span class="pc-ch">Awaiting approval <b>' + w.pending + '</b></span>' : '') + '</div>' +
-    (w.pending ? '<div class="msg w">' + w.pending + ' day(s) are waiting for Admin approval (&#8377;' + inr(w.holdAmt) + '). If not approved, your pay would be about &#8377;' + inr(w.ifHoldLost) + '.</div>' : '') +
+    (w.pending ? '<div class="msg w">' + w.pending + ' day(s) are waiting for Admin approval (&#8377;' + inr(w.holdAmt) + '). If not approved, your pay would be about &#8377;' + inr(w.projected) + '.</div>' : '') +
     (w.bonus ? '<div class="msg o">Diwali bonus of &#8377;' + inr(w.bonus) + ' is included this month.</div>' : '') +
+    (w.extra ? '<div class="msg o">Extra work of &#8377;' + inr(w.extra) + ' (' + w.extraDays + (w.extraDays === 1 ? ' day' : ' days') + ') is included this month.</div>' : '') +
     '<div class="hint">Estimate only: it assumes you are present for the rest of the month. One day\'s pay is &#8377;' + inr(w.rate) + ' (salary / ' + w.base + '). The final payslip appears after the month ends.</div></div>';
 }
 PG.eslip = function () {
@@ -5087,9 +5916,9 @@ PG.salpay = function () {
       }
       return '<div class="pc"><div class="pc-h"><div class="bc-av">' + esc(ini_(x.name)) + '</div><div class="bc-id"><b>' + esc(x.name) + '</b><small>' + esc(x.empId) + (x.dept ? ' &middot; ' + esc(x.dept) : '') + '</small></div>' +
         '<div class="pc-net"><small>Net pay</small><b>' + (x.net == null ? '-' : '&#8377;' + inr(x.net)) + '</b></div></div>' +
-        '<div class="pc-m" style="margin-top:10px">' + st + '<span style="margin-left:auto">' + btn + '</span></div></div>';
+        '<div class="pc-m" style="margin-top:10px">' + st + (x.extra ? '<span class="pc-ch bn">Includes extra work <b>&#8377;' + inr(x.extra) + '</b></span>' : '') + '<span style="margin-left:auto">' + btn + '</span></div></div>';
     }).join('');
-    main(nav + '<div class="msg i">Pay the employee from the bank, then tap <b>Mark as Paid</b>. Only finished months are shown. A slip is ready only when no day is waiting for Admin approval.</div>' + top +
+    main(nav + '<p><button class="btn" data-a="go" data-p="spadv">Advances</button></p><div class="msg i">Pay the employee from the bank, then tap <b>Mark as Paid</b>. Only finished months are shown. A slip is ready only when no day is waiting for Admin approval.</div>' + top +
       (ready.length ? '<p><button class="btn ok" data-a="spAll">Mark all ready as Paid (' + ready.length + ')</button></p>' : '') +
       '<div class="pc-list">' + (cards || '<div class="ld">No employees found.</div>') + '</div>');
   });
@@ -5145,44 +5974,35 @@ H.holSave = function (d, b) { run(b, function () { return A('saveHoliday', { dat
 
 /* ======================= ADMIN: payslips ======================= */
 var PSM = '';
-PG.pay = function () {
-  return A('payslipList', { month: PSM }).then(function (d) {
-    if (d.restricted) { main('<h2>Payslips</h2><div class="msg w">Payslips are restricted to the Owner admin. The Owner can allow other Admins in Settings &gt; Payslip.</div>'); return; }
-    PSM = d.month;
-    function inr(n) { return n == null ? '-' : Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
-    var rows = d.rows || [];
-    var note = '';
-    if (d.salErr) note += '<div class="msg w">Salary could not be read from Employee Details: ' + esc(d.salErr) + '</div>';
-    if (!d.ended) note += '<div class="pc-live"><span class="pc-dot"></span>Month in progress. Slips are provisional and update live from Attendance.</div>';
-    var nav = '<div class="pc-top"><h2 style="margin:0">Payslips</h2><div class="cal-nav">' +
-      '<button class="btn sm ghost" data-a="psGo" data-m="' + esc(d.prev) + '" aria-label="Previous month">&lsaquo;</button>' + mPick('psGo', d.month) +
-      '<button class="btn sm ghost" data-a="psGo" data-m="' + esc(d.next || '') + '" aria-label="Next month"' + (d.next ? '' : ' disabled') + '>&rsaquo;</button></div></div>';
-    function box(l, n) { return '<div><span>' + l + '</span><b>' + n + '</b></div>'; }
-    var top = '<div class="bl-top">' + box('Employees', rows.length) + box('Salary', inr(sum_(rows, function (r) { return r.salary; }))) + box('Deductions', inr(sum_(rows, function (r) { return r.deductions; }))) + box('Net payable', inr(sum_(rows, function (r) { return r.net; }))) + '</div>';
-    var cards = rows.map(function (r) {
-      var wn = r.warnings && r.warnings.length;
-      var pct = r.salary ? Math.max(0, Math.min(100, Math.round((Number(r.net) || 0) / Number(r.salary) * 100))) : 0;
-      var lopCh = Number(r.lop) > 0 ? '<span class="pc-ch lop">LOP days <b>' + r.lop + '</b></span>' : '<span class="pc-ch ok">Full attendance</span>';
-      return '<div class="pc' + (wn ? ' wn' : '') + '" data-a="psView" data-id="' + esc(r.empId) + '">' +
-        '<div class="pc-h"><div class="bc-av">' + esc(ini_(r.name)) + '</div><div class="bc-id"><b>' + esc(r.name) + '</b><small>' + esc(r.empId) + (r.dept ? ' &middot; ' + esc(r.dept) : '') + '</small></div>' +
-        '<div class="pc-net"><small>' + (d.ended ? 'Net pay' : 'Earned so far') + '</small><b>&#8377;' + inr(r.net) + '</b></div></div>' +
-        '<div class="pc-bar"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="pc-m"><span class="pc-ch">Salary <b>&#8377;' + inr(r.salary) + '</b></span>' + lopCh +
-        '<span class="pc-ch">Deductions <b>&#8377;' + inr(r.deductions) + '</b></span>' +
-        (r.bonus ? '<span class="pc-ch bn">Bonus <b>&#8377;' + inr(r.bonus) + '</b></span>' : '') +
-        (r.paid ? '<span class="pc-ch ok">Paid ' + esc(r.paid) + '</span>' : '') + '<span class="pc-go">View slip &rsaquo;</span></div>' +
-        (wn ? '<div class="pc-w">&#9888; ' + esc(r.warnings[0]) + '</div>' : '') + '</div>';
-    }).join('');
-    main(nav + note + (d.owner ? '<p><button class="btn" data-a="slipAcc">Employee payslip access</button> <button class="btn gr" data-a="accSet">Accountant</button></p>' : '') + top + '<div class="pcw"><input type="search" class="lsr" placeholder="Search name or ID...">' +
-      '<div class="pc-list">' + (cards || '<div class="ld">No employees found.</div>') + '</div></div>');
+var PENSET = null;
+function penOn() { return PENSET && /^(TRUE|YES|Y|1|ON)$/i.test(String(PENSET.value).trim()); }
+function penToggle() {
+  if (!PENSET) return '';
+  return '<div class="pn-sw"><div><b>Include unauthorized leave penalty</b><small>ON = penalties recorded in that month are deducted on the payslips.</small></div>' +
+    '<label class="sw"><input type="checkbox" data-ch="slipPen"' + (penOn() ? ' checked' : '') + '><i></i></label></div>';
+}
+CHG.slipPen = function (el) {
+  var it = PENSET; if (!it) return;
+  var on = el.checked, val, c = {};
+  if (/^select:/.test(it.type)) {
+    val = it.type.slice(7).split('|').filter(function (x) { return on ? /^(yes|true|on)$/i.test(x) : /^(no|false|off)$/i.test(x); })[0] || (on ? 'Yes' : 'No');
+  } else val = on ? 'TRUE' : 'FALSE';
+  c[it.key] = val; el.disabled = true;
+  A('saveSettings', { changes: c }).then(function () {
+    toast(on ? 'Penalty will be included in payslips.' : 'Penalty will not be included in payslips.'); reload();
+  }).catch(function (e) {
+    el.disabled = false; el.checked = !on;
+    if (e.code === 'AUTH') { signOut(e.message); return; }
+    toast(e.message, true);
   });
 };
+
 PG.payOld = function () {
   return A('payslipList', { month: PSM }).then(function (d) {
     if (d.restricted) { main('<h2>Payslips</h2><div class="msg w">Payslips are restricted to the Owner admin. The Owner can allow other Admins in Settings &gt; Payslip.</div>'); return; }
     PSM = d.month;
     var warn = '';
-    if (d.salErr) warn += '<div class="msg w">Salary could not be read from Employee Details: ' + esc(d.salErr) + '</div>';
+    if (d.salErr) warn += '<div class="msg w">Salary could not be read from KE Employment: ' + esc(d.salErr) + '</div>';
     if (!d.ended) warn += '<div class="msg i">This month is not over yet. Slips are provisional and will change as attendance is recorded.</div>';
     main('<h2>Payslips</h2>' + warn + '<div class="msg i">Payslips are calculated live from Attendance. To correct one, change the day in Attendance &gt; Daily list; the payslip updates automatically.</div><div class="bar"><div><button class="btn gr" data-a="psGo" data-m="' + esc(d.prev) + '">&laquo; Prev</button> <b style="margin:0 10px">' + esc(d.label) + '</b>' + (d.next ? ' <button class="btn gr" data-a="psGo" data-m="' + esc(d.next) + '">Next &raquo;</button>' : '') + '</div></div><div class="card">' +
       tbl(['Employee', 'Dept', 'Salary', 'Loss-of-pay days', 'Deductions', 'Bonus', 'Net pay', ''], d.rows.map(function (r) {
@@ -5198,7 +6018,7 @@ function psOpen(id) {
   A('payslip', { empId: id, month: PSM, pen: PSPEN }).then(function (r0) {
     var s = r0.slip; PSLIP = s;
     var tg = '<label class="hb" style="margin:0 0 10px"><input type="checkbox" data-ch="psPen"' + (s.penOn ? ' checked' : '') + '> <span><b>Apply unauthorized leave penalty</b> <span class="hint">(this payslip only; Print and PDF follow it)</span></span></label>';
-    modal('Payslip - ' + s.name + ' - ' + s.monthLabel, tg + s.html, '<button class="btn gr" data-a="mclose">Close</button><button class="btn gr" data-a="psPrint">Print</button><button class="btn" data-a="psPdf">Download PDF</button>');
+    modal('Payslip - ' + s.name + ' - ' + s.monthLabel, tg + (r0.slip.inactive ? '<div style="filter:grayscale(1);opacity:.85">' + s.html + '</div>' : s.html), '<button class="btn gr" data-a="mclose">Close</button><button class="btn gr" data-a="psPrint">Print</button><button class="btn" data-a="psPdf">Download PDF</button>');
   }).catch(function (e) { closeModal(); toast(e.message || String(e), true); });
 }
 H.psView = function (d) { PSPEN = ''; psOpen(d.id); };
@@ -5220,6 +6040,144 @@ H.psPdf = function (d, b) {
   run(b, function () { return A('payslipPdf', { empId: PSLIP.empId, month: PSM, pen: PSPEN }).then(function (r) { saveFile(r.name, r.mime, r.data); }); });
 };
 
+/* ======================= PAYMENTS: Payslips cards, Salary statement, Dues ======================= */
+function inrF(n) { return n == null ? '-' : Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
+function payTabs(act) {
+  return '<div class="chips">' + [['pay', 'Payslips'], ['stmt', 'Salary statement'], ['dues', 'Dues'], ['extra', 'Extra work']].map(function (x) {
+    return '<a class="chp' + (act === x[0] ? ' on' : '') + '" data-a="payGo" data-t="' + x[0] + '">' + x[1] + '</a>';
+  }).join('') + '</div>';
+}
+H.payGo = function (d) {
+  if (d.t === 'extra') { H.go({ p: 'extra' }); return; }
+  if (d.t === 'pay') { H.go({ p: 'pay' }); return; }
+  S.ssView = d.t; H.go({ p: 'sstmt' });
+};
+ 
+PG.pay = function () {
+  return Promise.all([A('payslipList', { month: PSM }), A('getSettings').catch(function (e) { if (e.code === 'AUTH') throw e; return null; })]).then(function (res) {
+    var d = res[0], st = res[1];
+    PENSET = (st && st.items || []).filter(function (it) { return /PAYSLIP.*PENALTY|PENALTY.*PAYSLIP/i.test(it.key); })[0] || null;
+    if (d.restricted) { main('<h2>Payments</h2>' + payTabs('pay') + '<div class="msg w">Payslips are restricted to the Owner admin. The Owner can allow other Admins in Settings &gt; Payslip.</div>'); return; }
+    PSM = d.month;
+    var allRows = d.rows || [];
+var inactN = allRows.filter(function (r) { return r.inactive; }).length;
+var rows = S.showInact ? allRows : allRows.filter(function (r) { return !r.inactive; });
+    function cur(r) { return d.ended ? (Number(r.balance) || 0) : (Number(r.net) || 0); }
+    var curLabel = d.ended ? 'This month due' : 'Earned so far';
+    var note = '';
+    if (d.salErr) note += '<div class="msg w">Salary could not be read from KE Employment: ' + esc(d.salErr) + '</div>';
+    if (!d.ended) note += '<div class="pc-live"><span class="pc-dot"></span>Month in progress. Slips are provisional and update live from Attendance.</div>';
+    var nav = '<div class="pc-top"><div class="cal-nav">' +
+      '<button class="btn sm ghost" data-a="psGo" data-m="' + esc(d.prev) + '" aria-label="Previous month">&lsaquo;</button>' + mPick('psGo', d.month) +
+      '<button class="btn sm ghost" data-a="psGo" data-m="' + esc(d.next || '') + '" aria-label="Next month"' + (d.next ? '' : ' disabled') + '>&rsaquo;</button></div></div>';
+    function box(l, n) { return '<div><span>' + l + '</span><b>' + n + '</b></div>'; }
+    var expected = sum_(rows, function (r) { return Number(r.salary) || 0; });   // full monthly salary of everyone (18000 + 30000 + ...)
+var prevDues = sum_(rows, function (r) { return r.prevDue; });
+var totalPay = sum_(rows, function (r) { return r.payable; });   // pay earned till today (this month) + previous dues
+var top = '<div class="bl-top">' + box('Employees', rows.length) + box('Expected pay', inrF(expected)) +
+  box('Previous dues', inrF(prevDues)) + box('Total payable', inrF(totalPay)) + '</div>';
+    var cards = rows.map(function (r) {
+      var wn = r.warnings && r.warnings.length, prev = Number(r.prevDue) || 0, tag = '';
+      if (d.ended) {
+        if (r.status === 'Paid') tag = '<span class="pc-ch ok">&#10003; Paid' + (r.paid ? ' ' + esc(r.paid) : '') + '</span>';
+        else if (r.status === 'Part paid') tag = '<span class="pc-ch lop">Part paid <b>&#8377;' + inrF(r.paidAmt) + '</b></span>';
+        else if (r.status === 'Unpaid') tag = '<span class="pc-ch lop">Unpaid</span>';
+      }
+      var lopCh = Number(r.lop) > 0 ? '<span class="pc-ch lop">LOP days <b>' + r.lop + '</b></span>' : '<span class="pc-ch ok">Full attendance</span>';
+      return '<div class="pc' + (wn ? ' wn' : '') + (r.inactive ? ' off' : '') + '" data-a="psView" data-id="' + esc(r.empId) + '">' +
+        '<div class="pc-h"><div class="bc-av">' + esc(ini_(r.name)) + '</div><div class="bc-id"><b>' + esc(r.name) + '</b><small>' + esc(r.empId) + (r.dept ? ' &middot; ' + esc(r.dept) : '') + '</small></div></div>' +
+        '<div class="pc-pay"><div><span>' + curLabel + '</span><b>&#8377;' + inrF(cur(r)) + '</b></div>' +
+        '<div class="' + (prev > 0 ? 'due' : 'nil') + '"><span>Previous due</span><b>&#8377;' + inrF(prev) + '</b></div>' +
+        '<div class="tot"><span>Total payable</span><b>&#8377;' + inrF(r.payable) + '</b></div></div>' +
+        '<div class="pc-m">' + tag + '<span class="pc-ch">Net pay <b>&#8377;' + inrF(r.net) + '</b></span>' + lopCh +
+        '<span class="pc-ch">Deductions <b>&#8377;' + inrF(r.deductions) + '</b></span>' +
+        (r.bonus ? '<span class="pc-ch bn">Bonus <b>&#8377;' + inrF(r.bonus) + '</b></span>' : '') +
+        (r.extra ? '<span class="pc-ch bn">Extra work <b>&#8377;' + inrF(r.extra) + '</b></span>' : '') +
+        (r.inactive ? '<span class="pc-ch">Inactive' + (r.inactiveFrom ? ' from <b>' + esc(fd(r.inactiveFrom)) + '</b>' : '') + '</span>' : '') +
+        '<span class="pc-go">View slip &rsaquo;</span></div>' +
+        (wn ? '<div class="pc-w">&#9888; ' + esc(r.warnings[0]) + '</div>' : '') + '</div>';
+    }).join('');
+    var inactSw = '<div class="pn-sw"><div><b>Show inactive employees</b><small>ON = payslips of inactive employees are also shown (' + inactN + ' inactive this month). OFF = hidden.</small></div>' +
+  '<label class="sw"><input type="checkbox" data-ch="slipInact"' + (S.showInact ? ' checked' : '') + '><i></i></label></div>';
+var optBody = inactSw + penToggle() + (d.owner ? '<p><button class="btn" data-a="slipAcc">Employee payslip access</button> <button class="btn gr" data-a="accSet">Accountant</button></p>' : '');
+    var opt = optBody.trim() ? sect('payopt', 'Options', optBody, false) : '';
+    main('<h2>Payments</h2>' + payTabs('pay') + nav + note + top + opt +
+      '<div class="pcw"><input type="search" class="lsr" placeholder="Search name or ID...">' +
+      '<div class="pc-list">' + (cards || '<div class="ld">No employees found.</div>') + '</div></div>');
+  });
+};
+CHG.slipInact = function (el) { S.showInact = el.checked; reload(); };
+var SS = { last: null };
+var SS_ST = { 'Paid': 'p', 'Part paid': 'h', 'Unpaid': 'a', 'In progress': 'pa', 'Not final': 'wo', 'Overpaid': 'ov', 'Nil': 'wo' };
+function ssChip(s) { return '<span class="cal-st s-' + (SS_ST[s] || 'wo') + '">' + esc(s) + '</span>'; }
+ 
+PG.sstmt = function () {
+  S.ssf = S.ssf || {};
+  if (S.ssView === 'dues') return ssDues();
+  return A('salaryStatement', S.ssf).then(function (d) {
+    if (d.restricted) { main('<h2>Payments</h2>' + payTabs('stmt') + '<div class="msg w">Payslips are restricted to the Owner admin. The Owner can allow other Admins in Settings &gt; Payslip.</div>'); return; }
+    SS.last = d;
+    var f = S.ssf, first = d.months.length ? d.months[0].v : '', lastM = d.months.length ? d.months[d.months.length - 1].v : '';
+    var on = (f.empId ? 1 : 0) + (f.status ? 1 : 0) + (f.q ? 1 : 0) + (d.from !== first ? 1 : 0) + (d.to !== lastM ? 1 : 0);
+    var stOpts = opts(['Paid', 'Part paid', 'Unpaid', 'In progress', 'Not final', 'Overpaid', 'Nil'].map(function (x) { return [x, x]; }), f.status, 'All');
+    var bar = '<div class="bar"><div>' + fld('Employee', '<select id="ssE">' + opts(d.emps.map(function (e) { return [e.id, e.name + ' (' + e.id + ')']; }), f.empId, 'All') + '</select>') + '</div>' +
+      '<div>' + fld('From month', '<select id="ssF">' + opts(d.months.map(function (m) { return [m.v, m.l]; }), d.from) + '</select>') + '</div>' +
+      '<div>' + fld('To month', '<select id="ssT">' + opts(d.months.map(function (m) { return [m.v, m.l]; }), d.to) + '</select>') + '</div>' +
+      '<div>' + fld('Status', '<select id="ssS">' + stOpts + '</select>') + '</div>' +
+      '<div>' + fld('Search', '<input type="text" id="ssQ" value="' + esc(f.q || '') + '" placeholder="Name or ID">') + '</div>' +
+      '<div><button class="btn" data-a="ssApply">Apply</button> <button class="btn gr" data-a="ssReset">Reset</button></div></div>';
+    function box(l, n) { return '<div><span>' + l + '</span><b>' + n + '</b></div>'; }
+    var t = d.totals;
+    var top = '<div class="bl-top">' + box('Rows', t.count) + box('Net pay', inrF(t.net)) + box('Paid', inrF(t.paid)) + box('Closing due', inrF(t.due)) + '</div>';
+    var body = d.rows.map(function (r) {
+      return '<tr><td><b>' + esc(r.name) + '</b><br><small class="hint">' + esc(r.empId) + '</small></td><td>' + esc(r.label) + '</td>' +
+        '<td class="num">' + inrF(r.opening) + '</td><td class="num">' + inrF(r.net) + '</td><td class="num">' + inrF(r.paid) + '</td>' +
+        '<td class="num"' + (r.closing > 0 ? ' style="color:#c0392b;font-weight:700"' : '') + '>' + inrF(r.closing) + '</td><td>' + ssChip(r.status) + '</td></tr>';
+    });
+    if (body.length) body.push('<tr class="ss-total"><td><b>Total</b></td><td></td><td></td><td class="num"><b>' + inrF(t.net) + '</b></td><td class="num"><b>' + inrF(t.paid) + '</b></td><td class="num"><b>' + inrF(t.due) + '</b></td><td></td></tr>');
+    main('<h2>Payments</h2>' + payTabs('stmt') + '<div class="card">' + bar +
+      '<div class="hint" style="margin:-4px 0 10px">' + (on ? on + ' filter(s) on. ' : '') + 'Showing ' + esc(d.months.filter(function (m) { return m.v === d.from; })[0].l) + ' to ' + esc(d.months.filter(function (m) { return m.v === d.to; })[0].l) + '.</div>' +
+      '<div class="ss-act"><button class="btn gr" data-a="ssPdf">Download PDF</button><button class="btn gr" data-a="ssCsv">Download CSV</button></div>' +
+      top + tbl(['Employee', 'Month', 'Opening due', 'Net pay', 'Paid', 'Closing due', 'Status'], body, 'No rows match these filters.', true) +
+      (d.more ? '<div class="hint">Showing the first 1000 rows. Narrow the filters to see the rest.</div>' : '') +
+      '<div class="hint" style="margin-top:8px">Closing due = opening due + net pay - paid. The current month is provisional (In progress).</div></div>');
+  });
+};
+H.ssApply = function () { S.ssf = { empId: v('ssE'), from: v('ssF'), to: v('ssT'), status: v('ssS'), q: v('ssQ') }; reload(); };
+H.ssReset = function () { S.ssf = {}; reload(); };
+H.ssPdf = function (d, b) {
+  run(b, function () { return A('salaryStatementPdf', S.ssf || {}).then(function (r) { saveFile(r.name, r.mime, r.data); }); });
+};
+H.ssCsv = function () {
+  var d = SS.last; if (!d) return;
+  function q(s) { s = String(s == null ? '' : s); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }
+  var lines = [['Employee ID', 'Employee', 'Month', 'Opening due', 'Net pay', 'Paid', 'Closing due', 'Status'].map(q).join(',')];
+  d.rows.forEach(function (r) { lines.push([r.empId, r.name, r.label, r.opening, r.net, r.paid, r.closing, r.status].map(q).join(',')); });
+  lines.push(['', 'TOTAL', '', '', d.totals.net, d.totals.paid, d.totals.due, ''].map(q).join(','));
+  saveFile('salary-statement-' + d.from + '-to-' + d.to + '.csv', 'text/csv', btoa(unescape(encodeURIComponent('\ufeff' + lines.join('\r\n')))));
+};
+H.ssView = function (d) { S.ssf = { empId: d.id }; S.ssView = 'stmt'; H.go({ p: 'sstmt' }); };
+ 
+function ssDues() {
+  return A('salaryDues').then(function (d) {
+    if (d.restricted) { main('<h2>Payments</h2>' + payTabs('dues') + '<div class="msg w">Payslips are restricted to the Owner admin.</div>'); return; }
+    function box(l, n) { return '<div><span>' + l + '</span><b>' + n + '</b></div>'; }
+    var t = d.totals;
+    var top = '<div class="bl-top">' + box('With dues', t.count) + box('Salary due', inrF(t.salary)) + box('Advance balance', inrF(t.advance)) + box('Total due', inrF(t.total)) + '</div>';
+    var cards = d.rows.map(function (r) {
+      return '<div class="pc"><div class="pc-h"><div class="bc-av">' + esc(ini_(r.name)) + '</div><div class="bc-id"><b>' + esc(r.name) + '</b><small>' + esc(r.empId) + '</small></div>' +
+        '<div class="pc-net"><small>Total due</small><b style="color:' + (r.total > 0 ? '#c0392b' : '#1b8a4b') + '">&#8377;' + inrF(r.total) + '</b></div></div>' +
+        '<div class="pc-pay two"><div class="' + (r.salaryDue > 0 ? 'due' : 'nil') + '"><span>Salary due</span><b>&#8377;' + inrF(r.salaryDue) + '</b></div>' +
+        '<div class="' + (r.advBalance > 0 ? 'due' : 'nil') + '"><span>Advance balance</span><b>&#8377;' + inrF(r.advBalance) + '</b></div></div>' +
+        '<div class="pc-m">' + (r.total > 0 ? '' : '<span class="pc-ch ok">&#10003; No dues</span>') +
+        '<span style="margin-left:auto"><button class="btn sm" data-a="ssView" data-id="' + esc(r.empId) + '">View statement</button></span></div></div>';
+    }).join('');
+    main('<h2>Payments</h2>' + payTabs('dues') + '<div class="hint" style="margin:0 0 10px">Finished months only, up to ' + esc(d.upto) + '. Same figures as the "Dues Summary" sheet.</div>' + top +
+      '<div class="pcw"><input type="search" class="lsr" placeholder="Search name or ID...">' +
+      '<div class="pc-list">' + (cards || '<div class="ld">No employees found.</div>') + '</div></div>');
+  });
+}
+ 
 /* ---- company logo (Owner only) ---- */
 function logoCard() {
   return '<div class="card" id="logoCard"><h3>Company logo</h3><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="lgo" style="width:90px;height:90px;margin:0;border:1px solid var(--line)">' + logoHtml() + '</div><div><div class="hint" style="margin-bottom:8px">' + (LOGO_URL ? 'Shown on the login page.' : 'No logo uploaded. A plain mark is shown instead.') + ' PNG, JPG or WEBP; it is resized automatically. Only the Owner admin can change it.</div><input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" data-ch="logoPick" style="display:none"><button class="btn" data-a="logoUp">' + (LOGO_URL ? 'Replace logo' : 'Upload logo') + '</button> ' + (LOGO_URL ? '<button class="btn gr" data-a="logoDel">Remove logo</button>' : '') + '</div></div></div>';
@@ -5282,7 +6240,7 @@ PG.set = function () {
   return Promise.all([A('getSettings'), A('bonusRules')]).then(function (x) {
     var d = x[0], br = x[1], groups = [], by = {};
     S.brules = br;
-    d.items.forEach(function (it) { if (!by[it.group]) { by[it.group] = []; groups.push(it.group); } by[it.group].push(it); });
+    d.items.forEach(function (it) { if (/PAYSLIP.*PENALTY|PENALTY.*PAYSLIP/i.test(it.key)) return; if (!by[it.group]) { by[it.group] = []; groups.push(it.group); } by[it.group].push(it); });
     main('<h2>Settings</h2>' + logoCard() + '<div class="msg i">All company rules are managed here - no code changes needed. Changes take effect immediately and are recorded in the System Log.' + (d.canEditAccess ? '' : ' <b>Admin Access settings can be changed only by the Owner admin.</b>') + '</div><p><button class="btn" data-a="setSave">Save all changes</button> <button class="btn gr" data-a="runMaint">Run daily maintenance now</button> <button class="btn gr" data-a="remNow">Send pending reminder now</button></p>' +
       groups.map(function (g) {
         return '<div class="card"><h3>' + esc(g) + '</h3>' + by[g].map(function (it) { return '<div class="row" style="align-items:center;border-top:1px solid var(--line);padding:8px 0"><div style="flex:2"><b>' + esc(friendly(it.key)) + '</b><div class="hint">' + esc(it.desc) + '</div></div><div style="flex:1.4">' + ctl(it) + '</div></div>'; }).join('') + (g === 'Diwali Bonus' ? ruleRows(br) : '') + '</div>';
@@ -5313,7 +6271,7 @@ H.remNow = function (d, b) { run(b, function () { return A('sendReminderNow').th
 PG.admins = function () {
   return A('listAdmins').then(function (d) {
     S.adl = d.list;
-    main('<h2>Administrators</h2>' + (d.canEdit ? '<p><button class="btn" data-a="admForm">+ Add administrator</button></p>' : '<div class="msg w">Only the Owner admin can add or edit administrators.</div>') + '<div class="card">' + tbl(['ID', 'Name', 'Email', 'Mobile', 'Role', 'Status', 'Password set', ''], d.list.map(function (a) { return '<tr><td>' + esc(a.id) + '</td><td>' + esc(a.name) + '</td><td>' + esc(a.email) + '</td><td>' + esc(a.phone) + '</td><td>' + a.role + '</td><td>' + badge(a.status) + '</td><td>' + (a.hasPassword ? 'Yes' : 'No') + '</td><td>' + (d.canEdit ? '<button class="btn sm" data-a="admForm" data-id="' + esc(a.id) + '">Edit</button>' + (S.user && S.user.id !== a.id ? ' <button class="btn sm bad" data-a="admDel" data-id="' + esc(a.id) + '" data-n="' + esc(a.name) + '">Delete</button>' : '') : '') + '</td></tr>'; })) + '</div><div class="hint">Passwords are never visible. Use "Login code" to let someone set or reset their own password.</div>');
+    main('<h2>Administrators</h2>' + (d.canEdit ? '<p><button class="btn" data-a="admForm">+ Add administrator</button></p>' : '<div class="msg w">Only the Owner admin can add or edit administrators.</div>') + '<div class="card">' + tbl(['ID', 'Name', 'Email', 'Mobile', 'Role', 'Status', 'Password set', ''], d.list.map(function (a) { return '<tr><td>' + esc(a.id) + '</td><td>' + esc(a.name) + '</td><td>' + esc(a.email) + '</td><td>' + esc(a.phone) + '</td><td>' + a.role + '</td><td>' + badge(a.status) + '</td><td>' + (a.hasPassword ? 'Yes' : 'No - give a login code') + '</td><td>' + (d.canEdit ? '<button class="btn sm" data-a="admForm" data-id="' + esc(a.id) + '">Edit</button> <button class="btn sm gr" data-a="admCode" data-id="' + esc(a.id) + '">Login code</button>' + (S.user && S.user.id !== a.id ? ' <button class="btn sm bad" data-a="admDel" data-id="' + esc(a.id) + '" data-n="' + esc(a.name) + '">Delete</button>' : '') : '') + '</td></tr>'; })) + '</div><div class="hint">Passwords are never visible. Use "Login code" to let someone set or reset their own password.</div>');
   });
 };
 H.admForm = function (d) {
@@ -5375,15 +6333,286 @@ PG.pwd = function () {
 H.pwSave = function (d, b) { run(b, function () { return A('changePassword', { currentPassword: v('pc'), newPassword: v('pn'), confirmPassword: v('pf') }).then(function (r) { signOut(r.message); }); }); };
 
 
+/* ======================= ADVANCES ======================= */
+function advForm(list, kind) {
+  S.advKind = kind;
+  var t = new Date(), mm = ('0' + (t.getMonth() + 1)).slice(-2);
+  var today = t.getFullYear() + '-' + mm + '-' + ('0' + t.getDate()).slice(-2);
+  modal('Record advance',
+    fld('Employee', '<select id="avE">' + opts(list, '', 'Select employee') + '</select>') +
+    fld('Advance amount (Rs)', '<input type="number" min="1" id="avA">') +
+    fld('Date taken', '<input type="date" id="avD" value="' + today + '" max="' + today + '">') +
+    fld('Deduct from which month salary', '<input type="month" id="avM" value="' + t.getFullYear() + '-' + mm + '">') +
+    fld('Note (optional)', '<input type="text" id="avN" maxlength="300">'),
+    '<button class="btn gr" data-a="mclose">Cancel</button><button class="btn ok" data-a="advSave">Save</button>');
+}
+H.advSave = function (d, b) {
+  var emp = v('avE'), amt = parseFloat(v('avA')), mon = v('avM');
+  if (!emp) { toast('Employee select karo.', true); return; }
+  if (!(amt > 0)) { toast('Advance amount daalo.', true); return; }
+  if (!mon) { toast('Salary month chuno.', true); return; }
+  var p = { empId: emp, amount: amt, instalment: amt, date: v('avD'), startMonth: mon, note: v('avN') };
+  run(b, function () {
+    return (S.advKind === 'emp' ? E('payAccAdvance', p) : A('advSave', p)).then(function (r) { closeModal(); toast(r.message); reload(); });
+  }, 'Saving...');
+};
 
+/* ---- Owner page ---- */
+PG.adv = function () {
+  return A('advList', {}).then(function (d) {
+    var rows = d.rows.map(function (a) {
+      return '<tr><td>' + esc(a.name) + '<div class="hint">' + esc(a.empId) + ' &middot; ' + esc(a.id) + '</div></td><td>' + esc(a.date) +
+        '</td><td class="num">' + inrF(a.amount) + '</td><td class="num">' + inrF(a.inst) + '</td><td>' + esc(a.startLabel) +
+        '</td><td class="num">' + inrF(a.balance) + '</td><td>' + badge(a.status) + '</td><td>' +
+        (a.status === 'Active' ? '<button class="btn sm bad" data-a="advCancel" data-id="' + esc(a.id) + '">Cancel</button>' : '') + '</td></tr>';
+    });
+    main('<h2>Advances</h2><p><button class="btn" data-a="advNew">+ Give advance</button></p>' +
+      '<div class="bl-top" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><span>Advances</span><b>' + d.rows.length + '</b></div><div><span>Total balance</span><b>&#8377;' + inrF(d.totalBalance) + '</b></div></div>' +
+      '<div class="card">' + tbl(['Employee', 'Given', 'Advance', 'Instalment', 'Starts', 'Balance', 'Status', ''], rows, 'No advances recorded yet.', true) + '</div>');
+  });
+};
+H.advNew = function () {
+  advForm(S.emps.filter(function (e) { return e.status === 'Active'; }).map(function (e) { return [e.id, e.name + ' (' + e.id + ')']; }), 'adm');
+};
+H.advCancel = function (d) {
+  S.advId = d.id;
+  modal('Cancel advance ' + d.id, fld('Reason (mandatory)', '<input type="text" id="avR" maxlength="300">') +
+    '<div class="hint">Kuch recover nahi hua to cancel hoga. Kuch kat chuka hai to baaki amount write-off hoga.</div>',
+    '<button class="btn gr" data-a="mclose">Close</button><button class="btn bad" data-a="advCancelDo">Cancel advance</button>', true);
+};
+H.advCancelDo = function (d, b) {
+  var why = v('avR').trim();
+  if (why.length < 3) { toast('Reason daalo.', true); return; }
+  run(b, function () { return A('advCancel', { id: S.advId, reason: why }).then(function (r) { closeModal(); toast(r.message); reload(); }); });
+};
+
+/* ---- Accountant page ---- */
+PG.spadv = function () {
+  return E('payAccAdvList', {}).then(function (d) {
+    S.spAdvEmps = d.emps;
+    var rows = d.rows.map(function (a) {
+      return '<tr><td>' + esc(a.name) + '<div class="hint">' + esc(a.empId) + ' &middot; ' + esc(a.id) + '</div></td><td>' + esc(a.date) +
+        '</td><td class="num">' + inrF(a.amount) + '</td><td class="num">' + inrF(a.inst) + '</td><td>' + esc(a.startLabel) +
+        '</td><td class="num">' + inrF(a.balance) + '</td></tr>';
+    });
+    main('<h2>Advances</h2><p><button class="btn" data-a="spAdv2">+ Give advance</button> <button class="btn gr" data-a="go" data-p="salpay">&lsaquo; Salary Payments</button></p>' +
+      '<div class="card">' + tbl(['Employee', 'Given', 'Advance', 'Instalment', 'Starts', 'Balance'], rows, 'No active advances.', true) + '</div>');
+  });
+};
+H.spAdv2 = function () {
+  advForm((S.spAdvEmps || []).map(function (e) { return [e.id, e.name + ' (' + e.id + ')']; }), 'emp');
+};
+/* ======================= ADMIN: FIELD VISITS ======================= */
+var FA = { tab: 'v', f: {}, t: {}, last: null };
+function faTabs() {
+  return '<div class="chips">' + [['v', 'Visits'], ['t', 'Trips'], ['r', 'Required fields']].map(function (x) {
+    return '<a class="chp' + (FA.tab === x[0] ? ' on' : '') + '" data-a="faTab" data-t="' + x[0] + '">' + x[1] + '</a>';
+  }).join('') + '</div>';
+}
+H.faTab = function (d) { FA.tab = d.t; reload(); };
+PG.fvis = function () { return FA.tab === 't' ? faTrips() : FA.tab === 'r' ? faReq() : faVisits(); };
+function faStaffOpts(list, sel) { return opts(list.map(function (s) { return [s.id, s.name]; }), sel, 'All'); }
+
+function faVisits() {
+  return A('fldVisits', FA.f).then(function (d) {
+    FA.last = d; FA.f.from = d.from; FA.f.to = d.to;
+    var f = FA.f, t = d.totals;
+    var rows = d.list.map(function (x) {
+      return '<tr><td>' + esc(x.dateText) + '<div class="hint">' + esc(x.time) + '</div></td><td><b>' + esc(x.customer || '-') + '</b><div class="hint">' + esc(x.contact) + (x.phone ? ' &middot; ' + esc(x.phone) : '') + '</div></td>' +
+        '<td>' + esc(x.names.join(', ')) + '</td><td>' + esc(x.purpose || '-') + '</td><td>' + esc(x.interest || '-') + '</td>' +
+        '<td class="num">' + (x.orderSize == null ? '-' : x.orderSize) + '</td><td class="num">' + (x.amount == null ? '-' : x.amount) + '</td>' +
+        '<td><button class="btn sm" data-a="faOpen" data-id="' + esc(x.id) + '">Open</button></td></tr>';
+    });
+    main('<h2>Field Visits</h2>' + faTabs() + '<div class="card"><div class="bar">' +
+      '<div>' + fld('From', '<input type="date" id="fa_from" value="' + esc(d.from) + '">') + '</div>' +
+      '<div>' + fld('To', '<input type="date" id="fa_to" value="' + esc(d.to) + '">') + '</div>' +
+      '<div>' + fld('Employee', '<select id="fa_emp">' + faStaffOpts(d.staff, f.empId) + '</select>') + '</div>' +
+      '<div>' + fld('Purpose', '<select id="fa_pur">' + opts(d.options.purpose.map(function (x) { return [x, x]; }), f.purpose, 'All') + '</select>') + '</div>' +
+      '<div>' + fld('Interest', '<select id="fa_int">' + opts(d.options.interest.map(function (x) { return [x, x]; }), f.interest, 'All') + '</select>') + '</div>' +
+      '<div>' + fld('Search', '<input type="text" id="fa_q" value="' + esc(f.q || '') + '" placeholder="Customer, phone, product">') + '</div>' +
+      '<div><button class="btn" data-a="faGo">Search</button> <button class="btn gr" data-a="faReset">Reset</button></div></div>' +
+      '<div class="bl-top"><div><span>Visits</span><b>' + t.count + '</b></div><div><span>HOT leads</span><b>' + t.hot + '</b></div><div><span>Expected orders (Rs)</span><b>' + inrF(t.order) + '</b></div><div><span>Collected (Rs)</span><b>' + inrF(t.amount) + '</b></div></div>' +
+      '<p><button class="btn gr" data-a="faCsv">Download CSV</button></p>' +
+      tbl(['Date', 'Customer', 'Staff', 'Purpose', 'Interest', 'Expected order', 'Collected', ''], rows, 'No visits in this period.', true) +
+      (d.more ? '<div class="hint">Showing the latest 500. Narrow the filters to see the rest.</div>' : '') + '</div>');
+  });
+}
+H.faGo = function () { FA.f = { from: v('fa_from'), to: v('fa_to'), empId: v('fa_emp'), purpose: v('fa_pur'), interest: v('fa_int'), q: v('fa_q') }; reload(); };
+H.faReset = function () { FA.f = {}; reload(); };
+H.faCsv = function () {
+  var d = FA.last; if (!d) return;
+  function q(s) { s = String(s == null ? '' : s); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }
+  var head = ['Date', 'Time', 'Customer', 'Contact', 'Designation', 'Phone', 'Email', 'Address', 'Customer type', 'Purpose', 'Product', 'Discussion', 'Interest', 'Timeline', 'Expected order', 'Next action', 'Amount collected', 'Staff'];
+  var lines = [head.map(q).join(',')];
+  d.list.forEach(function (x) {
+    lines.push([x.dateText, x.time, x.customer, x.contact, x.designation, x.phone, x.email, x.address, x.ctype, x.purpose, x.product, x.discussion, x.interest, x.timeline, x.orderSize, x.nextAction, x.amount, x.names.join(', ')].map(q).join(','));
+  });
+  saveFile('field-visits-' + d.from + '-to-' + d.to + '.csv', 'text/csv', btoa(unescape(encodeURIComponent('\ufeff' + lines.join('\r\n')))));
+};
+function faPhoto(id, boxId) {
+  if (!id) return;
+  var key = 'FA' + id;
+  function put(u) { var e = document.getElementById(boxId); if (e) e.innerHTML = u ? '<img alt="Photo" src="' + u + '" data-a="atBig" data-k="' + key + '">' : '&ndash;'; }
+  if (AT.ph[key]) { put(AT.ph[key]); return; }
+  A('fldPhoto', { id: id }).then(function (r) { AT.ph[key] = 'data:' + r.mime + ';base64,' + r.data; put(AT.ph[key]); }).catch(function () { put(''); });
+}
+H.faOpen = function (d) {
+  modalLoading('Visit');
+  A('fldVisit', { id: d.id }).then(function (r) {
+    var x = r.visit, s = r.selfie, inr = function (n) { return n == null ? '' : 'Rs ' + inrF(n); };
+    var rowsKv = [['Date and time', x.dateText + ', ' + x.time], ['Recorded by', x.by], ['Staff on visit', x.names.join(', ')], ['Customer', x.customer], ['Contact person', x.contact],
+      ['Designation', x.designation], ['Phone', x.phone], ['Email', x.email], ['Address', x.address], ['Customer type', x.ctype], ['Purpose', x.purpose],
+      ['Amount collected', inr(x.amount)], ['Product', x.product], ['Discussion', x.discussion], ['Interest', x.interest], ['Timeline', x.timeline],
+      ['Expected order', inr(x.orderSize)], ['Next action', x.nextAction]];
+    var body = '<div class="cal-ps">' + (s && s.hasPhoto ? '<div class="cal-p"><div class="at-th cal-th" id="faS"><span class="spin"></span></div><small>Selfie</small></div>' : '') +
+      (r.cardId ? '<div class="cal-p"><div class="at-th cal-th" id="faC"><span class="spin"></span></div><small>Card</small></div>' : '') +
+      (r.reqId ? '<div class="cal-p"><div class="at-th cal-th" id="faR"><span class="spin"></span></div><small>Requirement</small></div>' : '') + '</div>' +
+      (s ? '<div class="kv cal-kv"><b>Selfie location</b><span><span class="at-chip ' + (s.good ? 'ok' : 'warn') + '">' + esc(s.label) + '</span></span></div>' + (s.lat != null ? mapLinks([['Selfie', s.lat, s.lng]]) : '') : '') +
+      '<div class="kv" style="margin-top:12px">' + rowsKv.map(function (k) { return k[1] ? '<b>' + esc(k[0]) + '</b><span style="white-space:pre-wrap">' + esc(k[1]) + '</span>' : ''; }).join('') + '</div>';
+    modal('Visit - ' + (x.customer || x.id), body, '<button class="btn gr" data-a="mclose">Close</button>');
+    if (s && s.hasPhoto) faPhoto(s.id, 'faS');
+    faPhoto(r.cardId, 'faC'); faPhoto(r.reqId, 'faR');
+  }).catch(function (e) { closeModal(); if (e.code === 'AUTH') signOut(e.message); else toast(e.message, true); });
+};
+
+function faTrips() {
+  return A('fldTrips', FA.t).then(function (d) {
+    FA.t.from = d.from; FA.t.to = d.to;
+    var rows = d.list.map(function (x) {
+      return '<tr><td>' + esc(fd(x.date)) + '</td><td><b>' + esc(x.name) + '</b><div class="hint">' + esc(x.empId) + '</div></td>' +
+        '<td class="num">' + (x.start ? x.start.km + '<div class="hint">' + esc(x.start.time) + '</div>' : '-') + '</td>' +
+        '<td class="num">' + (x.end ? x.end.km + '<div class="hint">' + esc(x.end.time) + '</div>' : '-') + '</td>' +
+        '<td class="num"><b>' + (x.distance == null ? '-' : x.distance + ' km') + '</b></td>' +
+        '<td class="num">' + x.saved + '</td><td class="num">' + (x.pending ? '<span class="at-chip bad">' + x.pending + '</span>' : 0) + '</td>' +
+        '<td>' + esc(x.state) + '</td><td>' + (x.start ? '<button class="ep-b" data-a="faOdo" data-id="' + esc(x.start.id) + '" data-km="' + esc(x.start.km) + '" data-t="Start">Start photo</button>' : '') +
+        (x.end ? ' <button class="ep-b" data-a="faOdo" data-id="' + esc(x.end.id) + '" data-km="' + esc(x.end.km) + '" data-t="End">End photo</button>' : '') + '</td></tr>';
+    });
+    main('<h2>Field Visits</h2>' + faTabs() + '<div class="card"><div class="bar">' +
+      '<div>' + fld('From', '<input type="date" id="ft_from" value="' + esc(d.from) + '">') + '</div>' +
+      '<div>' + fld('To', '<input type="date" id="ft_to" value="' + esc(d.to) + '">') + '</div>' +
+      '<div>' + fld('Employee', '<select id="ft_emp">' + faStaffOpts(d.staff, FA.t.empId) + '</select>') + '</div>' +
+      '<div><button class="btn" data-a="faTGo">Search</button></div></div>' +
+      '<div class="bl-top" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><span>Trips</span><b>' + d.list.length + '</b></div><div><span>Total distance</span><b>' + inrF(d.totalKm) + ' km</b></div></div>' +
+      '<h3 style="margin:14px 0 6px">Distance travelled by employee</h3>' +
+      tbl(['Employee', 'Completed trips', 'Total km'], (d.summary || []).map(function (s) {
+        return '<tr><td><b>' + esc(s.name) + '</b><div class="hint">' + esc(s.empId) + '</div></td><td class="num">' + s.trips + '</td><td class="num"><b>' + inrF(s.km) + ' km</b></td></tr>';
+      }), 'No completed trips in this period.', true) +
+      '<h3 style="margin:14px 0 6px">Trips by day</h3>' +
+      tbl(['Date', 'Employee', 'Start km', 'End km', 'Distance', 'Forms saved', 'Forms pending', 'Trip', ''], rows, 'No field activity in this period.', true) + '</div>');
+  });
+}
+H.faTGo = function () { FA.t = { from: v('ft_from'), to: v('ft_to'), empId: v('ft_emp') }; reload(); };
+H.faOdo = function (d) {
+  modal('Odometer ' + (d.t || '') + (d.km ? ' - ' + d.km + ' km' : ''),
+    '<div class="kv cal-kv"><b>Reading</b><span><b>' + esc(d.km || '-') + ' km</b></span></div>' +
+    '<div class="cal-ps"><div class="at-th cal-th fs-big" id="faO"><span class="spin"></span></div></div>',
+    '<button class="btn gr" data-a="mclose">Close</button>');
+  faPhoto(d.id, 'faO');
+};
+
+function faReq() {
+  return A('fldReqGet').then(function (d) {
+    var rows = d.fields.map(function (f) {
+      return '<label class="hb" style="padding:10px 0;border-top:1px solid var(--line)"><input type="checkbox" class="faRq" value="' + esc(f[0]) + '"' + (d.required[f[0]] ? ' checked' : '') + '> <span><b>' + esc(f[1]) + '</b>' +
+        (f[0] === 'amount' ? ' <small class="hint">(only when Purpose = Payment collection)</small>' : '') + '</span></label>';
+    }).join('');
+    main('<h2>Field Visits</h2>' + faTabs() + '<div class="card" style="max-width:640px"><div class="msg i">Ticked fields must be filled before an employee can save a visit form. The server enforces this, not just the screen.</div>' +
+      '<label class="hb"><input type="checkbox" data-ch="faRqAll"> <b>Select all</b></label>' + rows +
+      '<p style="margin-top:14px"><button class="btn" data-a="faReqSave">Save required fields</button></p>' +
+      '<div class="hint">Visit history days are in Settings &gt; Field Staff.</div></div>');
+  });
+}
+CHG.faRqAll = function (el) { $$('.faRq').forEach(function (c) { c.checked = el.checked; }); };
+H.faReqSave = function (d, b) {
+  var keys = $$('.faRq:checked').map(function (c) { return c.value; });
+  run(b, function () { return A('fldReqSave', { required: keys }).then(function (r) { toast(r.message); reload(); }); });
+};
+
+/* ======================= ADMIN: EXTRA WORK ======================= */
+var EXM = '';
+PG.extra = function () {
+  return Promise.all([S.emps.length ? S.emps : A('listEmployees'), A('extraList', { month: EXM })]).then(function (r) {
+    S.emps = r[0]; var d = r[1];
+    if (d.restricted) { main('<h2>Payments</h2>' + payTabs('extra') + '<div class="msg w">Extra Work is restricted to the Owner admin.</div>'); return; }
+    EXM = d.month; S.exl = d.list; S.exOn = d.enabled;
+    var note = d.enabled
+      ? '<div class="msg i">Enter the amount for each extra work day. It is added to that month\'s payslip as an earning.</div>'
+      : '<div class="msg w">Extra Work is switched <b>OFF</b>, so nothing is added to payslips. Turn it on in <b>Settings &gt; Extra Work</b>.</div>';
+    var nav = '<div class="pc-top"><div class="cal-nav"><button class="btn sm ghost" data-a="exGo" data-m="' + esc(d.prev) + '" aria-label="Previous month">&lsaquo;</button>' + mPick('exGo', d.month) +
+      '<button class="btn sm ghost" data-a="exGo" data-m="' + esc(d.next || '') + '" aria-label="Next month"' + (d.next ? '' : ' disabled') + '>&rsaquo;</button></div></div>';
+    var rows = d.list.map(function (x) {
+      return '<tr><td>' + esc(x.dateD) + '</td><td><b>' + esc(x.name) + '</b><div class="hint">' + esc(x.empId) + '</div></td>' +
+        '<td class="num">' + inrF(x.amount) + '</td><td>' + esc(x.note || '-') + '</td><td>' +
+        (x.voided ? '<span class="badge b-REJECTED">Voided</span><div class="hint">' + esc(x.voidReason) + '</div>'
+          : '<span class="badge b-APPROVED">' + (d.enabled ? 'On payslip' : 'Saved') + '</span>') + '</td><td>' +
+        ((x.voided || !d.enabled) ? '' : '<button class="btn sm" data-a="exForm" data-id="' + esc(x.id) + '">Edit</button> <button class="btn sm bad" data-a="exVoid" data-id="' + esc(x.id) + '">Void</button>') + '</td></tr>';
+    });
+    main('<h2>Payments</h2>' + payTabs('extra') + nav + note +
+      '<div class="bl-top" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><span>Entries</span><b>' + d.list.filter(function (x) { return !x.voided; }).length + '</b></div><div><span>Total extra work</span><b>&#8377;' + inrF(d.total) + '</b></div></div>' +
+      (d.enabled ? '<p><button class="btn" data-a="exForm">+ Add extra work</button></p>' : '') +
+      '<div class="card">' + tbl(['Date', 'Employee', 'Amount (Rs)', 'Note', 'Status', ''], rows, 'No extra work recorded this month.', true) + '</div>');
+  });
+};
+H.exGo = function (d) { if (!d.m) return; EXM = d.m; reload(); };
+H.exForm = function (d) {
+  var x = d.id ? S.exl.filter(function (y) { return y.id === d.id; })[0] : null;
+  var t = new Date(), td = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2);
+  S.exid = d.id || '';
+  modal(x ? 'Edit extra work' : 'Add extra work',
+    fld('Employee', x ? '<input type="text" value="' + esc(x.name) + ' (' + esc(x.empId) + ')" disabled>' : '<select id="exE">' + empOpts('', 'Select employee', true) + '</select>') +
+    fld('Date', '<input type="date" id="exD" value="' + esc(x ? x.date : td) + '" max="' + td + '"' + (x ? ' disabled' : '') + '>') +
+    fld('Amount for this day (Rs)', '<input type="number" min="1" step="any" id="exA" value="' + esc(x ? x.amount : '') + '" inputmode="decimal">') +
+    fld('Note (optional)', '<input type="text" id="exN" maxlength="300" value="' + esc(x ? x.note : '') + '" placeholder="e.g. Sunday stock work">'),
+    '<button class="btn gr" data-a="mclose">Cancel</button><button class="btn ok" data-a="exSave">Save</button>');
+};
+H.exSave = function (d, b) {
+  var p = { eid: S.exid, empId: v('exE'), date: v('exD'), amount: v('exA'), note: v('exN') };
+  if (!p.eid && !p.empId) { toast('Please select the employee.', true); return; }
+  if (!(parseFloat(p.amount) > 0)) { toast('Please enter the amount.', true); return; }
+  run(b, function () { return A('extraSave', p).then(function (r) { closeModal(); toast(r.message); reload(); }); }, 'Saving...');
+};
+H.exVoid = function (d) {
+  S.exid = d.id;
+  modal('Void extra work', fld('Reason (mandatory)', '<input type="text" id="exR" maxlength="300">') +
+    '<div class="hint">The amount is removed from the payslip. The entry stays in the list as Voided.</div>',
+    '<button class="btn gr" data-a="mclose">Close</button><button class="btn bad" data-a="exVoidDo">Void entry</button>', true);
+};
+H.exVoidDo = function (d, b) {
+  var why = v('exR').trim();
+  if (why.length < 3) { toast('Please enter the reason.', true); return; }
+  run(b, function () { return A('extraVoid', { id: S.exid, reason: why }).then(function (r) { closeModal(); toast(r.message); reload(); }); });
+};
+window.klBack = function () {
+  try {
+    if (!S.role) return false;
+    if ($('#modal .md.pol')) return true;
+    if (S.mo) { closeModal(); return true; }
+    var nav = $('#nav'); if (nav && nav.classList.contains('open')) { nav.classList.remove('open'); return true; }
+    var fb = $('#fab'); if (fb && fb.classList.contains('open')) { fb.classList.remove('open'); return true; }
+    var home = S.role === 'emp' ? 'home' : 'dash';
+    /* Instagram style: back from a bottom-bar tab goes straight to Home */
+    var tabs = S.role === 'emp' ? ['att', 'apply', 'apps'] : ['aatt', 'aapps', 'emps', 'pay'];
+    if (tabs.indexOf(S.page) >= 0) { S.hist = []; H.go({ p: home, back: true }); return true; }
+    /* inner page (Payslips, Holidays, Leave Details...) -> the page you came from */
+    var h = S.hist || [];
+    while (h.length) {
+      var p = h.pop();
+      if (p && p !== S.page && PG[p]) { H.go({ p: p, back: true }); return true; }
+    }
+    if (S.page && S.page !== home) { H.go({ p: home, back: true }); return true; }
+    /* on Home: scroll to the top; the app then shows "Press back again to exit" */
+    if ((window.scrollY || document.documentElement.scrollTop || 0) > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+    return false;
+  } catch (e) { return false; }
+};
 /* ---------- boot ---------- */
 setTimeout(function () {   // decorative font loads after the page is already visible
   try { var fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap'; document.head.appendChild(fl); } catch (e) { }
 }, 50);
 (function () {
-  var st = null; try { st = JSON.parse(sessionStorage.getItem('kl') || 'null'); } catch (e) { }
+  var st = null; try { st = JSON.parse(localStorage.getItem('kl') || sessionStorage.getItem('kl') || 'null'); } catch (e) { }
   if (st && st.token && st.role) {
-    S.role = st.role; S.token = st.token; S.user = st.user; S.cfg = st.cfg || {}; $('#boot').style.display = 'none'; shell();
+    S.role = st.role; S.token = st.token; S.user = st.user; S.cfg = st.cfg || {}; pcLoad(); attRestore(); $('#boot').style.display = 'none'; shell();
     if (S.role === 'adm') A('listEmployees').then(function (l) { S.emps = l; }).catch(function () { });
     H.go({ p: S.role === 'emp' ? 'home' : 'dash' });
 
@@ -5393,4 +6622,3 @@ setTimeout(function () {   // decorative font loads after the page is already vi
 </script>
 </body>
 </html>
-
