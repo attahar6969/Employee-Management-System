@@ -2492,6 +2492,91 @@ body:has(.ov) #fldFab{display:none}
 @keyframes vfBounce{0%,100%{transform:translateY(0) rotate(0) scale(1)}35%{transform:translateY(-28px) rotate(-12deg) scale(1.15)}70%{transform:translateY(0) rotate(12deg) scale(.96)}}
 @keyframes vfSh{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.75);opacity:.5}}
 @keyframes vfbar{to{transform:scaleX(0)}}
+/* ===== APP GUIDE ===== */
+#ktour{position:fixed;inset:0;z-index:9990;pointer-events:none;font-family:"Segoe UI",Roboto,Arial,sans-serif}
+#ktour .kt-blk{position:fixed;inset:0;pointer-events:auto;background:transparent}
+#ktour.kt-paused .kt-blk{pointer-events:none}
+#ktour .kt-spot{position:fixed;border:3px solid #e53935;border-radius:10px;box-shadow:0 0 0 9999px rgba(10,20,35,.55);transition:all .45s cubic-bezier(.4,0,.2,1);opacity:0;pointer-events:none}
+#ktour .kt-spot.on{opacity:1}
+#ktour .kt-spot.on::after{content:"";position:absolute;inset:-9px;border:2px solid rgba(229,57,53,.55);border-radius:14px;animation:ktPulse 1.4s ease-out infinite}
+@keyframes ktPulse{0%{opacity:1;transform:scale(.97)}100%{opacity:0;transform:scale(1.08)}}
+#ktour .kt-dim{position:fixed;inset:0;background:rgba(10,20,35,.72);opacity:0;transition:opacity .35s;pointer-events:none}
+#ktour .kt-dim.on{opacity:1}
+#ktour .kt-hand{position:fixed;left:50%;top:60%;width:46px;height:46px;margin:-6px 0 0 -14px;transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),opacity .3s;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+#ktour .kt-hand.on{opacity:1}
+#ktour .kt-hand svg{width:46px;height:46px}
+#ktour .kt-rip{position:fixed;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:3px solid #fff;background:rgba(229,57,53,.35);pointer-events:none;animation:ktRip .7s ease-out forwards}
+@keyframes ktRip{0%{transform:scale(.4);opacity:1}100%{transform:scale(4.2);opacity:0}}
+#ktour .kt-title{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.92);opacity:0;transition:all .4s;background:linear-gradient(135deg,#0f3d5e,#165a8a);color:#fff;border-radius:18px;padding:26px 34px;text-align:center;min-width:260px;max-width:86vw;box-shadow:0 18px 40px rgba(0,0,0,.4);pointer-events:none}
+#ktour .kt-title.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#ktour .kt-title small{display:block;color:#f0cf7a;letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:700;margin-bottom:6px}
+#ktour .kt-title b{display:block;font-size:26px;line-height:1.25}
+#ktour .kt-cap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));max-width:min(92vw,820px);background:rgba(0,0,0,.86);color:#fff;font-size:18px;font-weight:600;line-height:1.45;padding:10px 18px;border-radius:10px;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}
+#ktour .kt-cap.on{opacity:1}
+#ktour.kt-nocc .kt-cap{display:none}
+#ktour .kt-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;background:#fff;border-radius:14px;padding:7px 9px;box-shadow:0 8px 28px rgba(0,0,0,.35);pointer-events:auto;max-width:96vw}
+#ktour .kt-bar button,#ktour .kt-bar select{height:38px;min-width:38px;border:1px solid #dbe3ec;background:#f2f5f9;color:#0f3d5e;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;padding:0 9px}
+#ktour .kt-bar button.pri{background:#0f3d5e;color:#fff;border-color:#0f3d5e;min-width:46px}
+#ktour .kt-bar button.cc.off{opacity:.45;text-decoration:line-through}
+#ktour .kt-bar .kt-ct{font-size:13px;color:#667788;font-weight:700;padding:0 4px;white-space:nowrap}
+#ktour .kt-bar select{font-size:13px;padding:0 4px}
+#ktour .kt-rec{display:none;align-items:center;gap:6px;color:#c0392b;font-weight:800;font-size:13px}
+#ktour.kt-recon .kt-rec{display:inline-flex}
+#ktour .kt-rec i{width:10px;height:10px;border-radius:50%;background:#c0392b;animation:ktBlink 1s infinite}
+@keyframes ktBlink{50%{opacity:.2}}
+#ktour .kt-pnote{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#fff3d6;color:#a86a00;border-radius:20px;padding:6px 14px;font-weight:700;font-size:13px;display:none;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+#ktour.kt-paused .kt-pnote{display:block}
+#ktour .kt-menu{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-height:55vh;overflow:auto;min-width:260px;max-width:92vw;pointer-events:auto;display:none;padding:6px}
+#ktour .kt-menu.on{display:block}
+#ktour .kt-menu a{display:block;padding:10px 12px;border-radius:8px;color:#1f2d3a;cursor:pointer;font-weight:600;text-decoration:none}
+#ktour .kt-menu a:hover,#ktour .kt-menu a.on{background:#e3eef8;color:#0f3d5e}
+#ktour .kt-menu .h{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#667788;padding:8px 12px 4px;font-weight:800}
+#ktour .kt-pan{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,20,35,.6);pointer-events:auto;padding:14px}
+#ktour .kt-card{background:#fff;border-radius:18px;max-width:460px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#ktour .kt-ch{background:linear-gradient(135deg,#0f3d5e,#165a8a);color:#fff;padding:18px 20px;border-radius:18px 18px 0 0;position:relative}
+#ktour .kt-ch b{font-size:20px;display:block}
+#ktour .kt-ch small{color:#f0cf7a;font-weight:600}
+#ktour .kt-ch .x{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.15);border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+#ktour .kt-cb{padding:16px 20px 20px}
+#ktour .kt-cb label.l{display:block;font-weight:700;color:#0f3d5e;margin:12px 0 6px;font-size:13px}
+#ktour .kt-cb select{width:100%;height:42px;border:1px solid #dbe3ec;border-radius:9px;padding:0 10px;font-size:14px;background:#fff}
+#ktour .kt-seg{display:flex;flex-wrap:wrap;gap:6px}
+#ktour .kt-seg button{flex:1 1 auto;min-width:54px;height:40px;border:1px solid #dbe3ec;background:#f2f5f9;border-radius:9px;font-weight:700;color:#0f3d5e;cursor:pointer}
+#ktour .kt-seg button.on{background:#0f3d5e;color:#fff;border-color:#0f3d5e}
+#ktour .kt-go{width:100%;height:48px;margin-top:18px;background:#e53935;color:#fff;border:0;border-radius:11px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(229,57,53,.35)}
+#ktour .kt-dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#ktour .kt-dl button{height:40px;border:1px solid #dbe3ec;background:#fff;border-radius:9px;font-weight:700;color:#165a8a;cursor:pointer;font-size:13px}
+#ktour .kt-dl button.w{grid-column:1/-1}
+#ktour .kt-note{font-size:12px;color:#667788;margin-top:8px;line-height:1.45}
+#ktour .kt-warn{font-size:12px;color:#a86a00;background:#fff3d6;border-radius:8px;padding:7px 10px;margin-top:8px;display:none}
+@media(max-width:760px){
+  #ktour .kt-cap{font-size:15px;bottom:calc(116px + env(safe-area-inset-bottom));padding:8px 12px}
+  #ktour .kt-bar{gap:5px;padding:6px}
+  #ktour .kt-bar button,#ktour .kt-bar select{height:36px;min-width:36px;font-size:14px}
+  #ktour .kt-menu{bottom:calc(112px + env(safe-area-inset-bottom))}
+  #ktour .kt-title b{font-size:21px}
+}
+.ktbtn{font-weight:700}
+.ktnew{animation:ktGlow 1.6s ease-in-out 4}
+@keyframes ktGlow{50%{box-shadow:0 0 0 6px rgba(240,207,122,.55)}}
+/* the page has class "lite" which switches animations off: these switch them back on for the guide */
+.lite #ktour .kt-spot{transition:all .45s cubic-bezier(.4,0,.2,1)!important}
+.lite #ktour .kt-spot.on::after{animation:ktPulse 1.4s ease-out infinite!important}
+.lite #ktour .kt-dim{transition:opacity .35s!important}
+.lite #ktour .kt-hand{transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),opacity .3s!important}
+.lite #ktour .kt-rip{animation:ktRip .7s ease-out forwards!important}
+.lite #ktour .kt-title{transition:all .4s!important}
+.lite #ktour .kt-cap{transition:opacity .25s!important}
+.lite #ktour .kt-rec i{animation:ktBlink 1s infinite!important}
+.lite .ktnew{animation:ktGlow 1.6s ease-in-out 4!important}
+/* ===== GUIDE V2 ===== */
+#ktour .kt-mini{position:fixed;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));display:none;gap:6px;align-items:center;background:#fff;border-radius:24px;padding:5px 7px;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:auto}
+#ktour .kt-mini button{height:38px;min-width:38px;border:1px solid #dbe3ec;background:#f2f5f9;color:#0f3d5e;border-radius:19px;font-size:16px;font-weight:700;cursor:pointer;padding:0 10px}
+#ktour .kt-mini button.pri{background:#0f3d5e;color:#fff;border-color:#0f3d5e}
+#ktour.kt-min .kt-bar,#ktour.kt-min .kt-menu{display:none}
+#ktour.kt-min .kt-mini{display:flex}
+#ktour.kt-clean .kt-bar,#ktour.kt-clean .kt-mini,#ktour.kt-clean .kt-menu,#ktour.kt-clean .kt-pnote{display:none!important}
+#ktour .kt-dl button.mp4{background:#1b8a4b;color:#fff;border-color:#1b8a4b;height:48px;font-size:15px}
 </style>
 </head>
 <body data-company="Kisan Enterprises">
@@ -2678,7 +2763,7 @@ function attRestore() {
 var FAST = {};
 var RD = { 'emp|home': 1, 'emp|applications': 1, 'emp|holidays': 1, 'emp|myLeaves': 1, 'adm|dashboard': 1, 'adm|listEmployees': 1, 'adm|listApplications': 1, 'adm|balanceSummary': 1, 'adm|listUnauthorized': 1, 'adm|bonusList': 1, 'adm|listHolidays': 1, 'adm|listAdmins': 1, 'adm|attList': 1, 'adm|attPending': 1, 'adm|attRegister': 1, 'adm|payslipList': 1, 'adm|salaryStatement': 1, 'adm|salaryDues': 1, 'emp|payslip': 1, 'emp|wageTracker': 1, 'emp|payAccList': 1, 'emp|attMonth': 1,  'adm|attFlags': 1 };
 var SOFT = { 'emp|home': 1, 'emp|applications': 1, 'adm|dashboard': 1, 'adm|listEmployees': 1, 'adm|listApplications': 1, 'adm|balanceSummary': 1, 'adm|attList': 1, 'adm|attPending': 1, 'adm|attRegister': 1, 'adm|attFlags': 1, 'adm|payslipList': 1, 'adm|salaryStatement': 1, 'adm|salaryDues': 1, 'emp|payslip': 1, 'emp|wageTracker': 1, 'emp|payAccList': 1, 'emp|attMonth': 1 };
-var RO = { 'adm|attDetail': 1, 'adm|salaryStatementPdf': 1, 'adm|payslip': 1, 'adm|payslipPdf': 1, 'adm|payslipAccess': 1, 'adm|payAccGet': 1, 'emp|payslipPdf': 1, 'adm|attPhoto': 1, 'emp|attToday': 1, 'emp|attPhoto': 1, 'emp|attCheck': 1, 'emp|fldToday': 1, 'emp|fldPhoto': 1, 'emp|fldSelfie': 1, 'emp|fldFormInfo': 1, 'emp|fldVisitSave': 1, 'emp|fldOdo': 1, 'emp|preview': 1, 'emp|notifyAdmin': 1, 'emp|ackPolicy': 1, 'emp|logout': 1, 'adm|logout': 1, 'adm|me': 1, 'adm|getApplication': 1, 'adm|getDocument': 1, 'adm|ledger': 1, 'adm|keList': 1, 'adm|keProfile': 1, 'adm|binList': 1, 'adm|listLog': 1, 'adm|bonusRules': 1, 'adm|keMigrationPreview': 1, 'adm|suggestPenalty': 1, 'adm|notifyEmployee': 1, 'adm|advList': 1, 'emp|payAccAdvList': 1, 'adm|fldVisits': 1, 'adm|fldVisit': 1, 'adm|fldPhoto': 1, 'adm|fldTrips': 1, 'adm|fldReqGet': 1, 'adm|lateList': 1, 'adm|extraList': 1, 'adm|empDocList': 1, 'adm|empDocGet': 1, 'adm|empDocUpload': 1, 'adm|empDocDelete': 1 };
+var RO = { 'adm|attDetail': 1, 'adm|salaryStatementPdf': 1, 'adm|payslip': 1, 'adm|payslipPdf': 1, 'adm|payslipAccess': 1, 'adm|payAccGet': 1, 'emp|payslipPdf': 1, 'adm|attPhoto': 1, 'emp|attToday': 1, 'emp|attPhoto': 1, 'emp|attCheck': 1, 'emp|fldToday': 1, 'emp|fldPhoto': 1, 'emp|fldSelfie': 1, 'emp|fldFormInfo': 1, 'emp|fldVisitSave': 1, 'emp|fldOdo': 1, 'emp|preview': 1, 'emp|notifyAdmin': 1, 'emp|ackPolicy': 1, 'emp|logout': 1, 'adm|logout': 1, 'adm|me': 1, 'adm|getApplication': 1, 'adm|getDocument': 1, 'adm|ledger': 1, 'adm|keList': 1, 'adm|keProfile': 1, 'adm|binList': 1, 'adm|listLog': 1, 'adm|bonusRules': 1, 'adm|keMigrationPreview': 1, 'adm|suggestPenalty': 1, 'adm|notifyEmployee': 1, 'adm|advList': 1, 'emp|payAccAdvList': 1, 'adm|fldVisits': 1, 'adm|fldVisit': 1, 'adm|fldPhoto': 1, 'adm|fldTrips': 1, 'adm|fldReqGet': 1, 'adm|lateList': 1, 'adm|extraList': 1, 'adm|extraRate': 1, 'adm|empDocList': 1, 'adm|empDocGet': 1, 'adm|empDocUpload': 1, 'adm|empDocDelete': 1 };
 
 function ckey(k, p) {
   var q = {}, cy = new Date().getFullYear();
@@ -2730,7 +2815,7 @@ function mutated(k, d) {
   }
 }
 function softRender(pg) {
-  if (!pg || S.page !== pg || !PG[pg]) return;
+  if (!pg || S.page !== pg || !PG[pg] || KT.on) return;
   var m = $('#modal'); if (m && m.innerHTML) return;
   var ae = document.activeElement;
   if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
@@ -3572,7 +3657,7 @@ function login(msg) {
       '<div id="lm"></div><p><button class="btn" type="submit" data-a="signIn" style="width:100%">Sign in</button></p>' +
       '<p><button class="lnk" type="button" data-a="toForgot">Forgot password? / First-time sign in</button></p></form>';
   }
-  $('#app').innerHTML = '<div class="login"><div class="lbrand"><div class="lgo">' + logoHtml() + '</div><div class="lbt"><h1>' + esc(CO) + '</h1><p>Employee Management Portal. Mark your attendance and manage your leave, all in one place.</p></div></div><div class="lform"><div class="lbox">' + b + '</div></div></div>';
+  $('#app').innerHTML = '<div class="login"><div class="lbrand"><div class="lgo">' + logoHtml() + '</div><div class="lbt"><h1>' + esc(CO) + '</h1><p>Employee Management Portal. Mark your attendance and manage your leave, all in one place.</p></div></div><div class="lform"><div class="lbox">' + b + '<p style="text-align:center;margin:14px 0 0"><button class="lnk" type="button" data-a="ktOpen">&#9654; Sign-in guide</button></p></div></div></div>';
   $$('.login .lbox input:not([type=checkbox])').forEach(function (el) {
     var k = (el.type === 'password' || el.id === 'lc' || el.id === 'fc') ? 'lk' : 'us';
     var w = document.createElement('span'); w.className = 'iw ' + k;
@@ -3682,7 +3767,7 @@ function bnavSync(p) {
 }
 function shell() {
   var nav = S.role === 'emp' ? EN : AN;
-  $('#app').innerHTML = '<div class="top"><button class="burger" data-a="burger">&#9776;</button><div class="brand"><span class="blg">' + logoHtml() + '</span><span class="bnm">' + esc(CO) + '<small>' + (S.role === 'emp' ? 'Employee Portal' : 'Admin Portal') + '<span class="bu"> &middot; ' + esc(S.user && S.user.name) + '</span></small></span></div><div class="who"><button class="btn sm ghost rf" data-a="rfr" aria-label="Refresh">&#8635;</button><span class="nm">' + esc(S.user && S.user.name) + '</span><span class="chip">' + (S.role === 'emp' ? 'Employee' : 'Admin') + '</span><button class="btn sm ghost" data-a="logout">Sign out</button></div></div><div class="lay"><nav id="nav">' + navHtml(nav) + '<div class="sep so"></div><a class="so" data-a="logout">&#9211; Sign out</a></nav><main id="main"></main></div>' + bnavHtml() + fabHtml() + fieldFabHtml();
+  $('#app').innerHTML = '<div class="top"><button class="burger" data-a="burger">&#9776;</button><div class="brand"><span class="blg">' + logoHtml() + '</span><span class="bnm">' + esc(CO) + '<small>' + (S.role === 'emp' ? 'Employee Portal' : 'Admin Portal') + '<span class="bu"> &middot; ' + esc(S.user && S.user.name) + '</span></small></span></div><div class="who"><button class="btn sm ghost ktbtn" data-a="ktOpen">&#9654; Guide</button><button class="btn sm ghost rf" data-a="rfr" aria-label="Refresh">&#8635;</button><span class="nm">' + esc(S.user && S.user.name) + '</span><span class="chip">' + (S.role === 'emp' ? 'Employee' : 'Admin') + '</span><button class="btn sm ghost" data-a="logout">Sign out</button></div></div><div class="lay"><nav id="nav">' + navHtml(nav) + '<div class="sep"></div><a data-a="ktOpen">&#9654; App Guide</a><div class="sep so"></div><a class="so" data-a="logout">&#9211; Sign out</a></nav><main id="main"></main></div>' + bnavHtml() + fabHtml() + fieldFabHtml();
   tellReady();
 }
 H.burger = function () { $('#nav').classList.toggle('open'); };
@@ -3690,7 +3775,7 @@ H.rfr = function () { RC = {}; GEN++; reload(); };
 /* automatic refresh: every 60 seconds and whenever the app comes back to the screen */
 var AUTO_PG = { dash: 1, aatt: 1, aapps: 1, emps: 1, bal: 1, att: 1, apps: 1, home: 1 };
 function autoRefresh() {
-  if (!S.role || document.hidden || S.mo || !AUTO_PG[S.page]) return;
+  if (!S.role || document.hidden || S.mo || !AUTO_PG[S.page] || KT.on) return;
   var ae = document.activeElement;
   if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;      // never interrupt typing
   if (S.page === 'aatt' && atS().tab === 'pend') return;               // keep ticked rows in Pending approval
@@ -5437,11 +5522,84 @@ function kfForm(r, id) {
     if (!fs.length) return '';
     return '<h3 style="margin-top:14px">' + esc(g.title) + '</h3><div class="row" style="align-items:flex-start">' + fs.map(function (f) { f.i = n++; if (f.join) S.kfJoin = f.i; return kfField(f, f.i); }).join('') + '</div>';
   }).join('');
+  KD = {}; if (!id) body += kfDocsHtml();
   modal(id ? 'Edit details - ' + id : 'New employee',
     '<div class="msg i">' + (id ? 'Changes are saved to the KE Employment sheet and the LMS.' : 'The employee is added to the KE Employment sheet and the LMS with the next KE ID. Fields marked * are required. The Review Date is set automatically (joining date + 1 year).') + '</div>' + body,
     '<button class="btn gr" data-a="mclose">Cancel</button><button class="btn" data-a="kfSave">Save</button>');
   document.querySelector('.md').style.maxWidth = '860px';
 }
+/* ---------- documents chosen inside the New employee form (uploaded right after the employee is saved) ---------- */
+var KD = {}, KP = null;
+var KD_TYPES = [['PHOTO', 'Passport size photo'], ['AADHAAR', 'Aadhaar card'], ['PAN', 'PAN card'], ['PASSBOOK', 'Bank passbook']];
+function kdLabel(k) { return KD_TYPES.filter(function (t) { return t[0] === k; })[0][1]; }
+function kfDocsHtml() {
+  return '<h3 style="margin-top:14px">Documents (optional)</h3><div class="hint" style="margin-bottom:8px">They are uploaded privately right after the employee is saved. Passport photo: JPG or PNG. Others: PDF, JPG or PNG, up to 5 MB.</div>' +
+    '<div class="row" style="align-items:flex-start">' + KD_TYPES.map(function (t) {
+      var acc = t[0] === 'PHOTO' ? '.jpg,.jpeg,.png,image/jpeg,image/png' : '.pdf,.jpg,.jpeg,.png,image/jpeg,image/png,application/pdf';
+      return '<div style="flex:1 1 240px">' + fld(esc(t[1]), '<div id="kdn_' + t[0] + '" class="hint" style="margin:0 0 6px">No file chosen</div>' +
+        '<input type="file" id="kdf_' + t[0] + '" class="pn-file" accept="' + acc + '" data-ch="kdPick" data-t="' + t[0] + '">' +
+        '<label class="btn sm ghost pn-lb" for="kdf_' + t[0] + '">Choose file</label>') + '</div>';
+    }).join('') + '</div>';
+}
+function kdShow(t) {
+  var e = document.getElementById('kdn_' + t), x = KD[t]; if (!e) return;
+  if (!x) { e.innerHTML = 'No file chosen'; return; }
+  var img = !/\.pdf$/i.test(x.name);
+  e.innerHTML = (img ? '<img alt="" style="width:56px;height:56px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:8px" src="data:image/jpeg;base64,' + x.data + '">' : '&#128196; ') +
+    esc(x.name) + ' <button type="button" class="lnk" data-a="kdClear" data-t="' + t + '">Remove</button>';
+}
+CHG.kdPick = function (el) {
+  var f = el.files && el.files[0], t = el.getAttribute('data-t');
+  if (!f) return;
+  edPrepare(f, t).then(function (file) { KD[t] = file; el.value = ''; kdShow(t); })
+    .catch(function (e) { el.value = ''; toast(e.message, true); });
+};
+H.kdClear = function (d) { delete KD[d.t]; kdShow(d.t); };
+
+/* ---------- progress screen shown on top of the form while saving ---------- */
+function kpOpen(title, labels) {
+  var md = $('#modal .md'); if (!md) return;
+  md.style.position = 'relative';
+  var ov = document.createElement('div'); ov.id = 'kpOv';
+  ov.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;background:#fff;z-index:9;display:flex;flex-direction:column;justify-content:center;padding:24px;border-radius:inherit';
+  ov.innerHTML = '<h3 style="margin:0 0 4px">' + esc(title) + '</h3><div class="hint">Please keep this window open until it finishes.</div>' +
+    '<div style="height:12px;background:#eceff3;border-radius:6px;overflow:hidden;margin:16px 0 6px"><div id="kpB" style="height:100%;width:2%;background:linear-gradient(90deg,#165a8a,#3ddc84);transition:width .35s"></div></div>' +
+    '<div id="kpP" style="font-weight:700;color:var(--navy);margin-bottom:12px">0%</div>' +
+    labels.map(function (l, i) { return '<div style="display:flex;gap:10px;padding:5px 0;align-items:center"><span id="kps' + i + '" style="width:18px;text-align:center">&#9675;</span><span>' + esc(l) + '</span></div>'; }).join('');
+  md.appendChild(ov);
+  KP = { n: labels.length, done: 0, p: 2, t: setInterval(kpTick, 400) };
+  kpState(0, 'run');
+}
+function kpState(i, st) {
+  var e = document.getElementById('kps' + i); if (!e) return;
+  e.innerHTML = st === 'run' ? '<span class="spin"></span>' : st === 'done' ? '<b style="color:#1b8a4b">&#10003;</b>' : st === 'fail' ? '<b style="color:#c0392b">&#10007;</b>' : '&#9675;';
+}
+function kpPaint() {
+  var b = document.getElementById('kpB'), t = document.getElementById('kpP'); if (!b || !KP) return;
+  b.style.width = Math.round(KP.p) + '%'; t.textContent = Math.round(KP.p) + '%';
+}
+function kpTick() {   // creeps forward while the server works, never reaches the end by itself
+  if (!KP) return;
+  var ceil = Math.min(98, (KP.done + 1) / KP.n * 100 - 2);
+  if (KP.p < ceil) KP.p += (ceil - KP.p) * 0.07;
+  kpPaint();
+}
+function kpDone(i) { if (!KP) return; kpState(i, 'done'); KP.done++; KP.p = Math.max(KP.p, KP.done / KP.n * 100 - 1); kpPaint(); }
+function kpEnd() { if (!KP) return; clearInterval(KP.t); KP.p = 100; kpPaint(); }
+function kpClose() { if (KP) { clearInterval(KP.t); KP = null; } var o = document.getElementById('kpOv'); if (o) o.remove(); }
+
+/* finds the ID of the employee that was just created */
+function kfNewId(r, mobile) {
+  var id = r && (r.id || r.empId || r.employeeId || (r.employee && r.employee.id));
+  if (id) return Promise.resolve(String(id));
+  var m = String(mobile || '').replace(/\D/g, '').slice(-10);
+  if (!m) return Promise.resolve('');
+  return A('listEmployees').then(function (l) {
+    var c = l.filter(function (e) { return String(e.phone || '').replace(/\D/g, '').slice(-10) === m; });
+    return c.length ? c[c.length - 1].id : '';
+  });
+}
+
 H.kfEdit = function () { kfForm(S.kf, S.kf.id); };
 H.kfNew = function (d, b) {
   modalLoading('New employee'); b = null;
@@ -5465,8 +5623,40 @@ H.kfSave = function (d, b) {
   });
   if (missing) { toast(missing + ' is required.', true); return; }
   if (id && !Object.keys(vals).length) { toast('No changes to save.'); return; }
-  run(b, function () {
-    return A('keSaveProfile', { id: id, values: vals }).then(function (r) { closeModal(); toast(r.message); reload(); });
+  if (S.kfBusy) return;
+  S.kfBusy = true;
+  var docs = id ? [] : KD_TYPES.map(function (t) { return t[0]; }).filter(function (k) { return KD[k]; });
+  var mobile = '';
+  S.kf.groups.forEach(function (g) { g.fields.forEach(function (f) { if (!mobile && (f.label || f.h) === 'Mobile' && f.i !== undefined) mobile = kfRead(f) || ''; }); });
+  var labels = [id ? 'Saving changes' : 'Saving employee details'].concat(docs.map(function (k) { return 'Uploading ' + kdLabel(k); }));
+  kpOpen(id ? 'Saving changes' : 'Saving new employee', labels);
+  var saved = false, res = null;
+  A('keSaveProfile', { id: id, values: vals }).then(function (r) {
+    saved = true; res = r; kpDone(0);
+    if (!docs.length) return null;
+    return kfNewId(r, mobile).then(function (nid) {
+      if (!nid) throw new Error('The employee was saved, but the documents could not be linked. Open Details > Documents to upload them.');
+      var fails = [];
+      function up(k, idx) {
+        return A('empDocUpload', { empId: nid, type: k, file: KD[k], requestId: edReq() })
+          .then(function () { kpDone(idx); })
+          .catch(function (e) { if (e && e.code === 'AUTH') throw e; fails.push(kdLabel(k)); kpState(idx, 'fail'); });
+      }
+      return up(docs[0], 1).then(function () {      // first one alone (creates the Drive folders), the rest together
+        for (var i = 2; i <= docs.length; i++) kpState(i, 'run');
+        return Promise.all(docs.slice(1).map(function (k, j) { return up(k, j + 2); }));
+      }).then(function () {
+        if (fails.length) throw new Error('The employee was saved, but these documents failed: ' + fails.join(', ') + '. Open Details > Documents to upload them.');
+      });
+    });
+  }).then(function () {
+    kpEnd();
+    setTimeout(function () { S.kfBusy = false; KD = {}; kpClose(); closeModal(); toast(res.message); reload(); }, 500);
+  }).catch(function (e) {
+    S.kfBusy = false;
+    if (e && e.code === 'AUTH') { kpClose(); signOut(e.message); return; }
+    if (saved) { KD = {}; kpClose(); closeModal(); toast(e.message, true); reload(); return; }   // employee exists: never save twice
+    kpClose(); toast(e.message, true);                                                         // not saved: the form stays filled in
   });
 };
 
@@ -5540,7 +5730,7 @@ function edDraw() {
         '<div class="rl-b"><button class="btn sm" data-a="docView" data-id="' + esc(x.id) + '">View</button>' +
         (ED.owner ? '<button class="btn sm bad" data-a="docDel" data-id="' + esc(x.id) + '">Delete</button>' : '') + '</div></div>';
     }).join('') : '<div class="hint">Nothing uploaded yet.</div>';
-    h += '<input type="file" id="edf_' + k + '" class="pn-file" accept=".pdf,.jpg,.jpeg,.png,image/jpeg,image/png,application/pdf" data-ch="edPick" data-t="' + k + '">' +
+    h += '<input type="file" id="edf_' + k + '" class="pn-file" accept="' + (k === 'PHOTO' ? '.jpg,.jpeg,.png,image/jpeg,image/png' : '.pdf,.jpg,.jpeg,.png,image/jpeg,image/png,application/pdf') + '" data-ch="edPick" data-t="' + k + '">' +
       '<label class="btn sm ghost pn-lb" for="edf_' + k + '" style="margin-top:8px">+ Upload ' + esc(ED.types[k]) + '</label></div>';
   });
   modal('Documents - ' + ED.name, h, '<button class="btn gr" data-a="mclose">Close</button>');
@@ -5552,39 +5742,47 @@ H.docOpen = function (d) {
     edDraw();
   }).catch(function (e) { closeModal(); if (e.code === 'AUTH') signOut(e.message); else toast(e.message, true); });
 };
+/* turns a chosen file into { name, data(base64) }. Pictures are shrunk first, so uploads are quick. */
+function edPrepare(f, type) {
+  return new Promise(function (res, rej) {
+    var isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name), isImg = /^image\/(jpeg|png)$/.test(f.type);
+    if (!isPdf && !isImg) { rej(new Error('Only PDF, JPG or PNG files are allowed.')); return; }
+    if (type === 'PHOTO' && !isImg) { rej(new Error('The passport photo must be a JPG or PNG picture.')); return; }
+    if (f.size > 25 * 1024 * 1024) { rej(new Error('This file is too large.')); return; }
+    if (isPdf && f.size > ED_MAX) { rej(new Error('The PDF is larger than 5 MB.')); return; }
+    var rd = new FileReader();
+    rd.onerror = function () { rej(new Error('That file could not be read.')); };
+    rd.onload = function () {
+      if (isPdf) { res({ name: f.name, data: String(rd.result).split(',')[1] }); return; }
+      var im = new Image();
+      im.onerror = function () { rej(new Error('That photo could not be read.')); };
+      im.onload = function () {
+        var max = type === 'PHOTO' ? 900 : 1600, q = type === 'PHOTO' ? 0.85 : 0.78;
+        var k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k);
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        var cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(im, 0, 0, w, h);
+        var u = c.toDataURL('image/jpeg', q);
+        if (u.length > 6800000) { rej(new Error('The photo is too large. Please use a smaller one.')); return; }
+        res({ name: f.name.replace(/\.\w+$/, '') + '.jpg', data: u.split(',')[1] });
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+  });
+}
+function edReq() { return 'D' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
 CHG.edPick = function (el) {
   var f = el.files && el.files[0], type = el.getAttribute('data-t');
   if (!f || !ED || ED.busy) return;
-  var isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name), isImg = /^image\/(jpeg|png)$/.test(f.type);
-  if (!isPdf && !isImg) { toast('Only PDF, JPG or PNG files are allowed.', true); el.value = ''; return; }
-  if (f.size > 25 * 1024 * 1024) { toast('This file is too large.', true); el.value = ''; return; }
-  if (isPdf && f.size > ED_MAX) { toast('The PDF is larger than 5 MB.', true); el.value = ''; return; }
-  var rd = new FileReader();
-  rd.onerror = function () { toast('That file could not be read.', true); };
-  rd.onload = function () {
-    function send(b64, name) {
-      el.value = '';
-      ED.busy = true;
-      run(null, function () {
-        return A('empDocUpload', { empId: ED.id, type: type, file: { name: name, data: b64 }, requestId: 'D' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10) })
-          .then(function (r) { toast(r.message); return A('empDocList', { empId: ED.id }); })
-          .then(function (r) { ED.list = r.list; edDraw(); });
-      }).then(function () { if (ED) ED.busy = false; });
-    }
-    if (isPdf) { send(String(rd.result).split(',')[1], f.name); return; }
-    var im = new Image();            // photos are made smaller first, so the upload is quick and Drive space is saved
-    im.onerror = function () { toast('That photo could not be read.', true); };
-    im.onload = function () {
-      var k = Math.min(1, 1800 / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k);
-      var c = document.createElement('canvas'); c.width = w; c.height = h;
-      var cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(im, 0, 0, w, h);
-      var u = c.toDataURL('image/jpeg', 0.82);
-      if (u.length > 6800000) { toast('The photo is too large. Please use a smaller one.', true); return; }
-      send(u.split(',')[1], f.name.replace(/\.\w+$/, '') + '.jpg');
-    };
-    im.src = rd.result;
-  };
-  rd.readAsDataURL(f);
+  edPrepare(f, type).then(function (file) {
+    el.value = '';
+    ED.busy = true;
+    return run(null, function () {
+      return A('empDocUpload', { empId: ED.id, type: type, file: file, requestId: edReq() })
+        .then(function (r) { toast(r.message); return A('empDocList', { empId: ED.id }); })
+        .then(function (r) { ED.list = r.list; edDraw(); });
+    }, 'Uploading...').then(function () { if (ED) ED.busy = false; });
+  }).catch(function (e) { el.value = ''; toast(e.message, true); });
 };
 H.docView = function (d, b) {
   run(b, function () {
@@ -6558,17 +6756,41 @@ H.exForm = function (d) {
   var x = d.id ? S.exl.filter(function (y) { return y.id === d.id; })[0] : null;
   var t = new Date(), td = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2);
   S.exid = d.id || '';
+  S.exEmp = x ? x.empId : '';
   modal(x ? 'Edit extra work' : 'Add extra work',
-    fld('Employee', x ? '<input type="text" value="' + esc(x.name) + ' (' + esc(x.empId) + ')" disabled>' : '<select id="exE">' + empOpts('', 'Select employee', true) + '</select>') +
-    fld('Date', '<input type="date" id="exD" value="' + esc(x ? x.date : td) + '" max="' + td + '"' + (x ? ' disabled' : '') + '>') +
+    fld('Employee', x ? '<input type="text" value="' + esc(x.name) + ' (' + esc(x.empId) + ')" disabled>' : '<select id="exE" data-ch="exPick">' + empOpts('', 'Select employee', true) + '</select>') +
+    fld('Date', '<input type="date" id="exD" value="' + esc(x ? x.date : td) + '" max="' + td + '" data-ch="exPick"' + (x ? ' disabled' : '') + '>') +
+    fld('Amount type', '<select id="exM" data-ch="exPick">' + opts([['MANUAL', 'Manual (type the amount)'], ['FIXED', 'Fixed rate (1 day salary)']], 'MANUAL') + '</select>') +
     fld('Amount for this day (Rs)', '<input type="number" min="1" step="any" id="exA" value="' + esc(x ? x.amount : '') + '" inputmode="decimal">') +
+    '<div class="msg i" id="exI" style="display:none"></div>' +
     fld('Note (optional)', '<input type="text" id="exN" maxlength="300" value="' + esc(x ? x.note : '') + '" placeholder="e.g. Sunday stock work">'),
     '<button class="btn gr" data-a="mclose">Cancel</button><button class="btn ok" data-a="exSave">Save</button>');
 };
+var exSeq = 0;
+CHG.exPick = function () {
+  var a = $('#exA'), info = $('#exI'); if (!a || !info) return;
+  var fixed = v('exM') === 'FIXED', n = ++exSeq, was = a.readOnly;
+  a.readOnly = fixed;
+  a.style.background = fixed ? '#eef1f5' : '';
+  info.style.display = fixed ? '' : 'none';
+  if (!fixed) { if (was) a.focus(); return; }
+  a.value = '';
+  var emp = S.exEmp || v('exE'), date = v('exD');
+  if (!emp || !date) { info.textContent = 'Select the employee and date.'; return; }
+  info.innerHTML = '<span class="spin"></span> Calculating...';
+  A('extraRate', { empId: emp, date: date }).then(function (r) {
+    if (n !== exSeq || $('#exA') !== a) return;
+    a.value = r.rate; info.textContent = r.text;
+  }).catch(function (e) {
+    if (e.code === 'AUTH') { signOut(e.message); return; }
+    if (n !== exSeq || $('#exI') !== info) return;
+    info.textContent = e.message;
+  });
+};
 H.exSave = function (d, b) {
-  var p = { eid: S.exid, empId: v('exE'), date: v('exD'), amount: v('exA'), note: v('exN') };
+  var p = { eid: S.exid, empId: v('exE'), date: v('exD'), mode: v('exM'), amount: v('exA'), note: v('exN') };
   if (!p.eid && !p.empId) { toast('Please select the employee.', true); return; }
-  if (!(parseFloat(p.amount) > 0)) { toast('Please enter the amount.', true); return; }
+  if (!(parseFloat(p.amount) > 0)) { toast(p.mode === 'FIXED' ? 'The fixed rate is not available yet.' : 'Please enter the amount.', true); return; }
   run(b, function () { return A('extraSave', p).then(function (r) { closeModal(); toast(r.message); reload(); }); }, 'Saving...');
 };
 H.exVoid = function (d) {
@@ -6585,6 +6807,8 @@ H.exVoidDo = function (d, b) {
 window.klBack = function () {
   try {
     if (!S.role) return false;
+    if (KT.on) { ktFinish(false); return true; }
+    var kp = $('#ktour'); if (kp && kp.style.display !== 'none') { kp.style.display = 'none'; return true; }
     if ($('#modal .md.pol')) return true;
     if (S.mo) { closeModal(); return true; }
     var nav = $('#nav'); if (nav && nav.classList.contains('open')) { nav.classList.remove('open'); return true; }
@@ -6605,6 +6829,1606 @@ window.klBack = function () {
     return false;
   } catch (e) { return false; }
 };
+
+/* ======================= APP GUIDE ======================= */
+var KT_LANGS = [['hinglish', 'Hinglish'], ['hindi', 'हिंदी'], ['english', 'English']];
+var KT_VOICE = { hinglish: ['en-IN', 'hi-IN', 'en-GB', 'en'], hindi: ['hi-IN', 'hi'], english: ['en-IN', 'en-GB', 'en-US', 'en'] };
+var KT_SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
+
+var KT_SEL = {
+  home: [['.pbtn', 'home.punch'], ['#pkWork', 'home.timer']],
+  att: [['.pbtn', 'att.punch'], ['[data-a="lateAsk"]', 'att.late'], ['[data-a="calDay"]', 'att.cal']],
+  apply: [['#lt', 'apply.type'], ['input[name=dt]', 'apply.dur'], ['#fd', 'apply.date'], ['#rs', 'apply.reason'], ['#dc', 'apply.decl'], ['[data-a="submit"]', 'apply.submit']],
+  apps: [['[data-a="eCancel"]', 'apps.cancel']],
+  eslip: [['[data-a="eslipPdf"]', 'eslip.pdf']],
+  salpay: [['[data-a="spPaid"]', 'salpay.paid']],
+  field: [['[data-a="odoOpen"]', 'field.odo'], ['[data-a="fldSelfie"]', 'field.selfie']],
+  dash: [['.rt', 'dash.ticker']],
+  aapps: [['[data-a="aFilter"]', 'aapps.filter'], ['[data-a="approve"]', 'aapps.approve']],
+  manual: [['[data-a="mSave"]', 'manual.save']],
+  una: [['[data-a="unaForm"]', 'una.add']],
+  bal: [['[data-a="ledger"]', 'bal.ledger'], ['[data-a="adjForm"]', 'bal.adj']],
+  emps: [['[data-a="kfNew"]', 'emps.new'], ['[data-a="empCode"]', 'emps.code'], ['[data-a="binOpen"]', 'emps.bin']],
+  pay: [['[data-a="psView"]', 'pay.view'], ['[data-a="slipAcc"]', 'pay.access']],
+  sstmt: [['[data-a="ssPdf"]', 'sstmt.dl']],
+  adv: [['[data-a="advNew"]', 'adv.new']],
+  extra: [['[data-a="exForm"]', 'extra.add']],
+  bonus: [['[data-a="bonusCalc"]', 'bonus.calc']],
+  ahol: [['[data-a="holForm"]', 'ahol.add']],
+  set: [['[data-a="setSave"]', 'set.save']],
+  admins: [['[data-a="admForm"]', 'admins.add'], ['[data-a="admCode"]', 'admins.code']],
+  log: [['[data-a="lGo"]', 'log.find']],
+  pwd: [['[data-a="pwSave"]', 'pwd.save']],
+  'aatt:pend': [['[data-a="atApproveSel"]', 'aatt.pendBtn']],
+  'aatt:reg': [['[data-a="atRegFinal"]', 'aatt.final']]
+};
+var KT_LOGIN = [
+  { sel: '.lbox .tabs', key: 'lg.tabs' }, { sel: '#li', key: 'lg.id' }, { sel: '#lp', key: 'lg.pw' }, { sel: '#rm', key: 'lg.rm' },
+  { sel: '[data-a="signIn"]', key: 'lg.in' }, { sel: '[data-a="toForgot"]', key: 'lg.forgot', click: true },
+  { view: 'first', sel: '#fi', key: 'lg.fi' }, { view: 'first', sel: '[data-a="fSend"]', key: 'lg.send' },
+  { view: 'first', sel: '#fc', key: 'lg.code' }, { view: 'first', sel: '#fp1', key: 'lg.np' },
+  { view: 'first', sel: '[data-a="fSet"]', key: 'lg.set' }, { view: 'first', sel: '[data-a="toLogin"]', key: 'lg.back', click: true }
+];
+
+var KT_TX = {
+  hinglish: {
+    ui: { title: 'App Guide', sub: 'Step by step video guide, awaaz aur captions ke saath', lang: 'Bhasha (Language)', speed: 'Speed', voice: 'Awaaz (Voice)', on: 'On', off: 'Off', auto: 'Auto', section: 'Kya dekhna hai?', full: 'Poori guide', login: 'Sign in guide', start: '▶  Guide shuru karein', script: '⬇ Script (.txt)', srt: '⬇ Captions (.srt)', rec: '⏺ Video record karke download karein (.webm)', tip: 'Tip: guide ke beech screen pe tap karein to pause ho jaayega. Pause me aap khud try bhi kar sakte ho.', novoice: 'Is browser me is bhasha ki awaaz nahi mili. Captions chalenge. Awaaz ke liye Chrome me kholiye.', norec: 'Video recording sirf computer ke Chrome / Edge me chalti hai. Phone par phone ka screen recorder use karein.', recHow: 'Agli screen pe "This tab" chuniye aur "Share tab audio" on rakhiye. Phir guide apne aap chalegi aur end me video download ho jaayegi.', paused: '⏸ Paused, aap khud try kar sakte ho. ▶ dabaiye aage badhne ke liye.', policy: 'Pehle leave policy padh kar accept kijiye, phir guide chalaiye.', intro: 'Shuruaat', end: 'Khatam', saved: 'Video download ho gayi.' },
+    t: {
+      intro: 'Namaste! Is guide me hum app ka har hissa step by step dekhenge. Aap kabhi bhi pause kar sakte ho, speed badal sakte ho, ya neeche se koi bhi step chun sakte ho.',
+      introAdm: 'Namaste! Yeh Admin portal ki guide hai. Hum har section ek ek karke dekhenge. Aap kabhi bhi pause kar sakte ho, speed badal sakte ho, ya koi bhi step chun sakte ho.',
+      outro: 'Bas, guide poori hui! Kuch bhi dobara dekhna ho to upar Guide button dabaiye. Dhanyavaad!',
+      step: 'Step {n}', menu: 'Menu me "{x}" pe tap kijiye.', tab: 'Ab "{x}" tab kholte hain.', card: 'Yahan "{x}" wala hissa hai.', page: 'Yeh "{x}" page hai. Chaliye dekhte hain yahan kya kya hai.',
+      'lg.title': 'Sign in kaise karein', 'lg.intro': 'Chaliye dekhte hain portal me sign in kaise karte hain, aur pehli baar password kaise banate hain.',
+      'lg.tabs': 'Sabse pehle upar chuniye ki aap Employee ho ya Admin.', 'lg.id': 'Yahan apna registered email ya mobile number daaliye.', 'lg.pw': 'Phir apna password daaliye.',
+      'lg.rm': 'Yeh tick karne se agli baar aapki details apne aap bhar jaayengi.', 'lg.in': 'Ab Sign in dabaiye, bas ho gaya.',
+      'lg.forgot': 'Pehli baar login kar rahe ho, ya password bhool gaye? To yeh link dabaiye.', 'lg.fi': 'Yahan apna email ya mobile number daaliye.',
+      'lg.send': 'Email me a code dabaane se ek code aapke email pe aa jaata hai. Email nahi hai to Admin se setup code le lijiye.', 'lg.code': 'Woh code yahan daaliye.',
+      'lg.np': 'Ab naya password banaiye. Kam se kam aath akshar, letters aur numbers dono ke saath. Neeche dobara same password daal kar confirm kijiye.',
+      'lg.set': 'Set password dabaiye. Uske baad naye password se sign in kijiye.', 'lg.back': 'Wapas sign in screen pe jaane ke liye yeh link hai.', 'lg.outro': 'Bas itna hi! Ab aap sign in karke app use kar sakte ho.',
+      home: 'Yeh aapka Dashboard hai. Login karte hi sabse pehle yahi screen khulti hai.',
+      'home.punch': 'Yeh bada button Punch In aur Punch Out ke liye hai. Tap karte hi camera se selfie li jaati hai aur aapki location save hoti hai.',
+      'home.timer': 'Punch in ke baad yahan aapka working time chalta rehta hai.',
+      'home:at': 'Attendance tab me aaj ki punch details dikhti hain.', 'home:lv': 'Leave tab me aapka CL, SL aur Other leave ka hisaab dikhta hai.',
+      'home:cal': 'Calendar tab me poore mahine ki attendance rang ke saath dikhti hai. Kisi bhi din pe tap karke details dekh sakte ho.',
+      att: 'Attendance page pe aap roz attendance lagate ho aur poore mahine ka record dekh sakte ho.',
+      'att.punch': 'Office pahunch kar Punch In dabaiye. Location on rakhiye, warna punch save nahi hoga. Office ke bahar se punch karoge to Admin ko flag dikhega.',
+      'att.late': 'Late ho gaye aur free late punch khatam ho gaye, to yahan se Admin se permission maangiye.',
+      'att.cal': 'Calendar me kisi bhi din pe tap karke us din ki punch details dekh sakte ho.',
+      lvd: 'Leave Details me har mahine ka credit, use, lapse aur closing balance dikhta hai. CL har mahine ke end me lapse ho jaati hai, SL saal ke end tak chalti hai.',
+      apply: 'Leave lene ke liye yeh form bhariye.',
+      'apply.type': 'Pehle leave type chuniye: Casual, Sick ya Other.', 'apply.dur': 'Ek din ki leave hai ya zyada din ki, yeh select kijiye.',
+      'apply.date': 'Leave ki date daaliye.', 'apply.reason': 'Reason zaroor likhiye.', 'apply.decl': 'Declaration pe tick kijiye.',
+      'apply.submit': 'Last me Submit dabaiye. Application Admin ke paas approval ke liye chali jaayegi. Dhyan rahe, Casual leave ke liye pehle se notice dena zaroori hai.',
+      apps: 'My Applications me aapki saari leave applications ka status dikhta hai: Pending, Approved ya Rejected.',
+      'apps.cancel': 'Pending application ko aap yahan se khud cancel kar sakte ho.',
+      hol: 'Public Holidays me is saal ki saari chhuttiyan dikhti hain.',
+      eslip: 'Payslips me aap apni har mahine ki salary slip dekh sakte ho.', 'eslip.pdf': 'Yahan se payslip ki PDF download hoti hai.',
+      salpay: 'Salary Payments page accountant ke liye hai. Yahan se salary paid mark karte hain aur payment record karte hain.', 'salpay.paid': 'Is button se kisi employee ki salary paid mark hoti hai.',
+      field: 'Field page field staff ke liye hai. Trip shuru karte waqt odometer ki photo aur reading daaliye, har visit pe selfie lijiye aur visit form bhariye. Din ke end me odometer ki end reading daaliye.',
+      'field.odo': 'Yahan se odometer ki photo aur reading save hoti hai.', 'field.selfie': 'Customer ke paas pahunch kar yahan se selfie lijiye, phir visit form bhariye.',
+      dash: 'Yeh Admin Dashboard hai. Yahan ek nazar me pata chalta hai ki aaj kaun leave pe hai, kitni attendance pending hai, aur kitni leave applications approval ka wait kar rahi hain.',
+      'dash.ticker': 'Upar ki yeh patti batati hai ki aaj kaun kaun leave pe hai.',
+      'dash:at': 'Attendance tab me aaj ki attendance aur pending approvals hain.', 'dash:lv': 'Leave tab me pending leave applications aur leave report hai.',
+      aatt: 'Attendance section me saare employees ki attendance manage hoti hai.',
+      'aatt:day': 'Daily list me kisi bhi din ki attendance dikhti hai. Kisi row pe tap karke selfie, map aur distance dekh sakte ho.',
+      'aatt:pend': 'Pending approval me woh din hain jo aapke approval ka wait kar rahe hain. Jab tak approve nahi karoge, woh din Present nahi gina jaayega.',
+      'aatt.pendBtn': 'Tick karke saare selected din ek saath approve kar sakte ho.',
+      'aatt:flag': 'Flagged punches me woh punch hain jo office ke bahar se, ya kamzor GPS ke saath hue hain.',
+      'aatt:reg': 'Monthly register me poore mahine ka P, A, CL, SL ka chart hai.', 'aatt.final': 'Mahina final karne ke baad attendance aur payslip lock ho jaati hai.',
+      'aatt:late': 'Late requests me employees ki late punch permission aati hai. Yahan se allow ya reject kijiye.',
+      aapps: 'Applications me saari leave applications hain.', 'aapps.filter': 'Employee, status ya date se filter laga kar application dhoondhiye.',
+      'aapps.approve': 'Yahan se application Approve ya Reject hoti hai. Reject karte waqt reason likhna zaroori hai.',
+      manual: 'Manual Leave Entry se aap kisi employee ki leave khud daal sakte ho.', 'manual.save': 'Notice period ya balance kam ho to override tick karke reason likhiye, phir Save kijiye.',
+      una: 'Unauthorized Leave me bina bataye li gayi chhutti record hoti hai. System penalty suggest karta hai, lekin salary apne aap nahi katti.', 'una.add': 'Naya case yahan se record kijiye.',
+      bal: 'Balances and Ledger me har employee ka CL aur SL balance hai.', 'bal.ledger': 'Ledger me ek ek entry ki poori history milti hai.', 'bal.adj': 'Zarurat ho to yahan se balance adjust kar sakte ho. Reason likhna zaroori hai.',
+      emps: 'Employees me saare staff ki list hai.', 'emps.new': 'Naya employee yahan se add hota hai. Uski entry KE Employment sheet me bhi apne aap ban jaati hai.',
+      'emps.code': 'Employee ko pehli baar login karne ke liye yahan se setup code dete hain.', 'emps.bin': 'Delete kiye gaye employees Bin me tees din tak rehte hain. Tab tak unhe restore kar sakte ho.',
+      fvis: 'Field Visits me field staff ka saara kaam dikhta hai.',
+      'fvis:v': 'Visits me har customer visit ki details aur photos hain.', 'fvis:t': 'Trips me har din ka odometer aur kitne kilometer chale, woh dikhta hai.',
+      'fvis:r': 'Required fields me aap tay karte ho ki visit form me kaun se fields bharna zaroori hai.',
+      pay: 'Payslips me har mahine ki salary attendance se apne aap calculate hoti hai.', 'pay.view': 'Kisi bhi employee ki slip yahan se kholiye aur PDF banaiye.',
+      'pay.access': 'Yahan se tay karte ho ki kaun employee apni payslip dekh sakta hai.',
+      sstmt: 'Salary statement me poore mahine ki salary ek table me milti hai.', 'sstmt.dl': 'Isse CSV ya PDF me download kar sakte ho.',
+      adv: 'Advances me employee ko diya gaya advance aur uski monthly kist record hoti hai.', 'adv.new': 'Naya advance yahan se daaliye.',
+      extra: 'Extra work me kisi din ke extra kaam ka amount daal sakte ho. Yeh amount payslip me jud jaata hai.', 'extra.add': 'Nayi entry yahan se daaliye.',
+      bonus: 'Diwali Bonus me cutoff date tak lapse hui CL ke hisaab se bonus banta hai.', 'bonus.calc': 'Calculate eligibility dabaane par sabka bonus nikal aata hai.',
+      ahol: 'Public Holidays me saal ki chhuttiyan add aur edit karte hain.', 'ahol.add': 'Nayi holiday yahan se add kijiye.',
+      set: 'Settings me company ke saare rules hain: leave policy, notice period, attendance radius, penalty, payslip, sab kuch. Code badalne ki zarurat nahi.',
+      'set.save': 'Kuch bhi badalne ke baad Save all changes zaroor dabaiye.',
+      admins: 'Administrators me admin accounts manage hote hain.', 'admins.add': 'Naya admin yahan se add kijiye.', 'admins.code': 'Admin ko login code yahan se milta hai.',
+      log: 'System Log me har kaam ka record hai: kisne, kab, kya badla.', 'log.find': 'Search karke koi bhi entry dhoondh sakte ho.',
+      pwd: 'Change Password se aap apna password badal sakte ho.', 'pwd.save': 'Password badalne ke baad dobara sign in karna hota hai.'
+    }
+  },
+  hindi: {
+    ui: { title: 'ऐप गाइड', sub: 'स्टेप बाय स्टेप वीडियो गाइड, आवाज़ और कैप्शन के साथ', lang: 'भाषा', speed: 'स्पीड', voice: 'आवाज़', on: 'On', off: 'Off', auto: 'Auto', section: 'क्या देखना है?', full: 'पूरी गाइड', login: 'Sign in गाइड', start: '▶  गाइड शुरू करें', script: '⬇ स्क्रिप्ट (.txt)', srt: '⬇ कैप्शन (.srt)', rec: '⏺ वीडियो रिकॉर्ड करके डाउनलोड करें (.webm)', tip: 'Tip: गाइड के बीच स्क्रीन पर टैप करें तो पॉज़ हो जाएगा। पॉज़ में आप ख़ुद भी try कर सकते हैं।', novoice: 'इस browser में हिंदी आवाज़ नहीं मिली। कैप्शन चलेंगे। आवाज़ के लिए Chrome में खोलिए।', norec: 'वीडियो रिकॉर्डिंग सिर्फ़ कंप्यूटर के Chrome / Edge में चलती है। फ़ोन पर फ़ोन का screen recorder use करें।', recHow: 'अगली स्क्रीन पर "This tab" चुनिए और "Share tab audio" on रखिए। फिर गाइड अपने आप चलेगी और आख़िर में वीडियो डाउनलोड हो जाएगी।', paused: '⏸ पॉज़ है, आप ख़ुद try कर सकते हैं। आगे बढ़ने के लिए ▶ दबाइए।', policy: 'पहले leave policy पढ़कर accept कीजिए, फिर गाइड चलाइए।', intro: 'शुरुआत', end: 'ख़त्म', saved: 'वीडियो डाउनलोड हो गई।' },
+    t: {
+      intro: 'नमस्ते! इस गाइड में हम ऐप का हर हिस्सा स्टेप बाय स्टेप देखेंगे। आप कभी भी पॉज़ कर सकते हैं, स्पीड बदल सकते हैं, या नीचे से कोई भी स्टेप चुन सकते हैं।',
+      introAdm: 'नमस्ते! यह Admin पोर्टल की गाइड है। हम हर section एक एक करके देखेंगे। आप कभी भी पॉज़ कर सकते हैं, स्पीड बदल सकते हैं, या कोई भी स्टेप चुन सकते हैं।',
+      outro: 'बस, गाइड पूरी हुई! कुछ भी दोबारा देखना हो तो ऊपर Guide बटन दबाइए। धन्यवाद!',
+      step: 'स्टेप {n}', menu: 'मेन्यू में "{x}" पर टैप कीजिए।', tab: 'अब "{x}" टैब खोलते हैं।', card: 'यहाँ "{x}" वाला हिस्सा है।', page: 'यह "{x}" पेज है। चलिए देखते हैं यहाँ क्या क्या है।',
+      'lg.title': 'Sign in कैसे करें', 'lg.intro': 'चलिए देखते हैं पोर्टल में sign in कैसे करते हैं, और पहली बार password कैसे बनाते हैं।',
+      'lg.tabs': 'सबसे पहले ऊपर चुनिए कि आप Employee हैं या Admin।', 'lg.id': 'यहाँ अपना registered email या mobile number डालिए।', 'lg.pw': 'फिर अपना password डालिए।',
+      'lg.rm': 'यह टिक करने से अगली बार आपकी details अपने आप भर जाएँगी।', 'lg.in': 'अब Sign in दबाइए, बस हो गया।',
+      'lg.forgot': 'पहली बार login कर रहे हैं, या password भूल गए? तो यह लिंक दबाइए।', 'lg.fi': 'यहाँ अपना email या mobile number डालिए।',
+      'lg.send': 'Email me a code दबाने से एक code आपके email पर आ जाता है। Email नहीं है तो Admin से setup code ले लीजिए।', 'lg.code': 'वह code यहाँ डालिए।',
+      'lg.np': 'अब नया password बनाइए। कम से कम आठ अक्षर, letters और numbers दोनों के साथ। नीचे दोबारा वही password डालकर confirm कीजिए।',
+      'lg.set': 'Set password दबाइए। उसके बाद नए password से sign in कीजिए।', 'lg.back': 'वापस sign in स्क्रीन पर जाने के लिए यह लिंक है।', 'lg.outro': 'बस इतना ही! अब आप sign in करके ऐप use कर सकते हैं।',
+      home: 'यह आपका Dashboard है। Login करते ही सबसे पहले यही स्क्रीन खुलती है।',
+      'home.punch': 'यह बड़ा बटन Punch In और Punch Out के लिए है। टैप करते ही कैमरे से selfie ली जाती है और आपकी location सेव होती है।',
+      'home.timer': 'Punch in के बाद यहाँ आपका working time चलता रहता है।',
+      'home:at': 'Attendance टैब में आज की punch details दिखती हैं।', 'home:lv': 'Leave टैब में आपकी CL, SL और Other leave का हिसाब दिखता है।',
+      'home:cal': 'Calendar टैब में पूरे महीने की attendance रंगों के साथ दिखती है। किसी भी दिन पर टैप करके details देख सकते हैं।',
+      att: 'Attendance पेज पर आप रोज़ attendance लगाते हैं और पूरे महीने का record देख सकते हैं।',
+      'att.punch': 'ऑफ़िस पहुँचकर Punch In दबाइए। Location on रखिए, वरना punch सेव नहीं होगा। ऑफ़िस के बाहर से punch करेंगे तो Admin को flag दिखेगा।',
+      'att.late': 'Late हो गए और free late punch ख़त्म हो गए, तो यहाँ से Admin से permission माँगिए।',
+      'att.cal': 'Calendar में किसी भी दिन पर टैप करके उस दिन की punch details देख सकते हैं।',
+      lvd: 'Leave Details में हर महीने का credit, use, lapse और closing balance दिखता है। CL हर महीने के आख़िर में lapse हो जाती है, SL साल के आख़िर तक चलती है।',
+      apply: 'Leave लेने के लिए यह फ़ॉर्म भरिए।',
+      'apply.type': 'पहले leave type चुनिए: Casual, Sick या Other।', 'apply.dur': 'एक दिन की leave है या ज़्यादा दिन की, यह select कीजिए।',
+      'apply.date': 'Leave की date डालिए।', 'apply.reason': 'Reason ज़रूर लिखिए।', 'apply.decl': 'Declaration पर टिक कीजिए।',
+      'apply.submit': 'आख़िर में Submit दबाइए। Application Admin के पास approval के लिए चली जाएगी। ध्यान रहे, Casual leave के लिए पहले से notice देना ज़रूरी है।',
+      apps: 'My Applications में आपकी सारी leave applications का status दिखता है: Pending, Approved या Rejected।',
+      'apps.cancel': 'Pending application को आप यहाँ से ख़ुद cancel कर सकते हैं।',
+      hol: 'Public Holidays में इस साल की सारी छुट्टियाँ दिखती हैं।',
+      eslip: 'Payslips में आप अपनी हर महीने की salary slip देख सकते हैं।', 'eslip.pdf': 'यहाँ से payslip की PDF डाउनलोड होती है।',
+      salpay: 'Salary Payments पेज accountant के लिए है। यहाँ से salary paid mark करते हैं और payment record करते हैं।', 'salpay.paid': 'इस बटन से किसी employee की salary paid mark होती है।',
+      field: 'Field पेज field staff के लिए है। Trip शुरू करते समय odometer की photo और reading डालिए, हर visit पर selfie लीजिए और visit form भरिए। दिन के आख़िर में odometer की end reading डालिए।',
+      'field.odo': 'यहाँ से odometer की photo और reading सेव होती है।', 'field.selfie': 'Customer के पास पहुँचकर यहाँ से selfie लीजिए, फिर visit form भरिए।',
+      dash: 'यह Admin Dashboard है। यहाँ एक नज़र में पता चलता है कि आज कौन leave पर है, कितनी attendance pending है, और कितनी leave applications approval का wait कर रही हैं।',
+      'dash.ticker': 'ऊपर की यह पट्टी बताती है कि आज कौन कौन leave पर है।',
+      'dash:at': 'Attendance टैब में आज की attendance और pending approvals हैं।', 'dash:lv': 'Leave टैब में pending leave applications और leave report है।',
+      aatt: 'Attendance section में सारे employees की attendance manage होती है।',
+      'aatt:day': 'Daily list में किसी भी दिन की attendance दिखती है। किसी row पर टैप करके selfie, map और distance देख सकते हैं।',
+      'aatt:pend': 'Pending approval में वो दिन हैं जो आपके approval का wait कर रहे हैं। जब तक approve नहीं करेंगे, वो दिन Present नहीं गिना जाएगा।',
+      'aatt.pendBtn': 'टिक करके सारे selected दिन एक साथ approve कर सकते हैं।',
+      'aatt:flag': 'Flagged punches में वो punch हैं जो ऑफ़िस के बाहर से, या कमज़ोर GPS के साथ हुए हैं।',
+      'aatt:reg': 'Monthly register में पूरे महीने का P, A, CL, SL का chart है।', 'aatt.final': 'महीना final करने के बाद attendance और payslip lock हो जाती है।',
+      'aatt:late': 'Late requests में employees की late punch permission आती है। यहाँ से allow या reject कीजिए।',
+      aapps: 'Applications में सारी leave applications हैं।', 'aapps.filter': 'Employee, status या date से filter लगाकर application ढूँढिए।',
+      'aapps.approve': 'यहाँ से application Approve या Reject होती है। Reject करते समय reason लिखना ज़रूरी है।',
+      manual: 'Manual Leave Entry से आप किसी employee की leave ख़ुद डाल सकते हैं।', 'manual.save': 'Notice period या balance कम हो तो override टिक करके reason लिखिए, फिर Save कीजिए।',
+      una: 'Unauthorized Leave में बिना बताए ली गई छुट्टी record होती है। सिस्टम penalty suggest करता है, लेकिन salary अपने आप नहीं कटती।', 'una.add': 'नया case यहाँ से record कीजिए।',
+      bal: 'Balances and Ledger में हर employee का CL और SL balance है।', 'bal.ledger': 'Ledger में एक एक entry की पूरी history मिलती है।', 'bal.adj': 'ज़रूरत हो तो यहाँ से balance adjust कर सकते हैं। Reason लिखना ज़रूरी है।',
+      emps: 'Employees में सारे स्टाफ़ की लिस्ट है।', 'emps.new': 'नया employee यहाँ से add होता है। उसकी entry KE Employment sheet में भी अपने आप बन जाती है।',
+      'emps.code': 'Employee को पहली बार login करने के लिए यहाँ से setup code देते हैं।', 'emps.bin': 'Delete किए गए employees Bin में तीस दिन तक रहते हैं। तब तक उन्हें restore कर सकते हैं।',
+      fvis: 'Field Visits में field staff का सारा काम दिखता है।',
+      'fvis:v': 'Visits में हर customer visit की details और photos हैं।', 'fvis:t': 'Trips में हर दिन का odometer और कितने किलोमीटर चले, वो दिखता है।',
+      'fvis:r': 'Required fields में आप तय करते हैं कि visit form में कौन से fields भरना ज़रूरी है।',
+      pay: 'Payslips में हर महीने की salary attendance से अपने आप calculate होती है।', 'pay.view': 'किसी भी employee की slip यहाँ से खोलिए और PDF बनाइए।',
+      'pay.access': 'यहाँ से तय करते हैं कि कौन employee अपनी payslip देख सकता है।',
+      sstmt: 'Salary statement में पूरे महीने की salary एक table में मिलती है।', 'sstmt.dl': 'इसे CSV या PDF में डाउनलोड कर सकते हैं।',
+      adv: 'Advances में employee को दिया गया advance और उसकी monthly किस्त record होती है।', 'adv.new': 'नया advance यहाँ से डालिए।',
+      extra: 'Extra work में किसी दिन के extra काम का amount डाल सकते हैं। यह amount payslip में जुड़ जाता है।', 'extra.add': 'नई entry यहाँ से डालिए।',
+      bonus: 'Diwali Bonus में cutoff date तक lapse हुई CL के हिसाब से bonus बनता है।', 'bonus.calc': 'Calculate eligibility दबाने पर सबका bonus निकल आता है।',
+      ahol: 'Public Holidays में साल की छुट्टियाँ add और edit करते हैं।', 'ahol.add': 'नई holiday यहाँ से add कीजिए।',
+      set: 'Settings में कंपनी के सारे rules हैं: leave policy, notice period, attendance radius, penalty, payslip, सब कुछ। Code बदलने की ज़रूरत नहीं।',
+      'set.save': 'कुछ भी बदलने के बाद Save all changes ज़रूर दबाइए।',
+      admins: 'Administrators में admin accounts manage होते हैं।', 'admins.add': 'नया admin यहाँ से add कीजिए।', 'admins.code': 'Admin को login code यहाँ से मिलता है।',
+      log: 'System Log में हर काम का record है: किसने, कब, क्या बदला।', 'log.find': 'Search करके कोई भी entry ढूँढ सकते हैं।',
+      pwd: 'Change Password से आप अपना password बदल सकते हैं।', 'pwd.save': 'Password बदलने के बाद दोबारा sign in करना होता है।'
+    }
+  },
+  english: {
+    ui: { title: 'App Guide', sub: 'Step-by-step video guide with voice and captions', lang: 'Language', speed: 'Speed', voice: 'Voice', on: 'On', off: 'Off', auto: 'Auto', section: 'What do you want to see?', full: 'Full guide', login: 'Sign-in guide', start: '▶  Start the guide', script: '⬇ Script (.txt)', srt: '⬇ Captions (.srt)', rec: '⏺ Record as video and download (.webm)', tip: 'Tip: tap the screen during the guide to pause. While paused you can try things yourself.', novoice: 'No voice for this language was found in this browser. Captions will still play. Open the portal in Chrome for voice.', norec: 'Video recording works only in Chrome / Edge on a computer. On a phone, use the phone\'s screen recorder.', recHow: 'On the next screen choose "This tab" and keep "Share tab audio" on. The guide then plays by itself and the video downloads at the end.', paused: '⏸ Paused. You can try it yourself. Press ▶ to continue.', policy: 'Please read and accept the leave policy first, then start the guide.', intro: 'Intro', end: 'End', saved: 'Video downloaded.' },
+    t: {
+      intro: 'Hello! In this guide we will look at every part of the app, step by step. You can pause any time, change the speed, or pick any step from the bar below.',
+      introAdm: 'Hello! This is the guide to the Admin portal. We will go through every section one by one. You can pause any time, change the speed, or pick any step.',
+      outro: 'That is the end of the guide! To watch anything again, press the Guide button at the top. Thank you!',
+      step: 'Step {n}', menu: 'In the menu, tap "{x}".', tab: 'Now let us open the "{x}" tab.', card: 'This is the "{x}" section.', page: 'This is the "{x}" page. Let us see what is here.',
+      'lg.title': 'How to sign in', 'lg.intro': 'Let us see how to sign in to the portal, and how to set your password the first time.',
+      'lg.tabs': 'First, choose at the top whether you are an Employee or an Admin.', 'lg.id': 'Enter your registered email or mobile number here.', 'lg.pw': 'Then enter your password.',
+      'lg.rm': 'Tick this and your details will be filled in automatically next time.', 'lg.in': 'Now press Sign in, and you are done.',
+      'lg.forgot': 'Signing in for the first time, or forgot your password? Press this link.', 'lg.fi': 'Enter your email or mobile number here.',
+      'lg.send': 'Press Email me a code to get a code on your email. No email? Ask Admin for a setup code.', 'lg.code': 'Type that code here.',
+      'lg.np': 'Now create a new password. At least eight characters, with both letters and numbers. Type the same password again below to confirm.',
+      'lg.set': 'Press Set password. Then sign in with your new password.', 'lg.back': 'This link takes you back to the sign-in screen.', 'lg.outro': 'That is all! You can now sign in and use the app.',
+      home: 'This is your Dashboard. It is the first screen you see after signing in.',
+      'home.punch': 'This big button is for Punch In and Punch Out. When you tap it, a selfie is taken with the camera and your location is saved.',
+      'home.timer': 'After you punch in, your working time keeps running here.',
+      'home:at': 'The Attendance tab shows today\'s punch details.', 'home:lv': 'The Leave tab shows your CL, SL and Other leave.',
+      'home:cal': 'The Calendar tab shows the whole month\'s attendance in colours. Tap any day to see its details.',
+      att: 'On the Attendance page you mark attendance every day and see the record for the whole month.',
+      'att.punch': 'When you reach the office, press Punch In. Keep location on, otherwise the punch is not saved. A punch from outside the office is flagged for Admin.',
+      'att.late': 'If you are late and your free late punches are used up, ask Admin for permission here.',
+      'att.cal': 'Tap any day in the calendar to see that day\'s punch details.',
+      lvd: 'Leave Details shows the credit, use, lapse and closing balance for every month. CL lapses at the end of each month, SL carries on until the end of the year.',
+      apply: 'Fill in this form to apply for leave.',
+      'apply.type': 'First choose the leave type: Casual, Sick or Other.', 'apply.dur': 'Select whether it is a single day or multiple days.',
+      'apply.date': 'Enter the leave date.', 'apply.reason': 'Always write the reason.', 'apply.decl': 'Tick the declaration.',
+      'apply.submit': 'Finally press Submit. The application goes to Admin for approval. Remember, Casual leave needs advance notice.',
+      apps: 'My Applications shows the status of all your leave applications: Pending, Approved or Rejected.',
+      'apps.cancel': 'You can cancel a pending application yourself from here.',
+      hol: 'Public Holidays lists all of this year\'s holidays.',
+      eslip: 'In Payslips you can see your salary slip for every month.', 'eslip.pdf': 'Download the payslip as a PDF from here.',
+      salpay: 'The Salary Payments page is for the accountant. Salaries are marked paid and payments are recorded here.', 'salpay.paid': 'This button marks an employee\'s salary as paid.',
+      field: 'The Field page is for field staff. When you start a trip, add the odometer photo and reading, take a selfie at every visit and fill in the visit form. At the end of the day, add the odometer end reading.',
+      'field.odo': 'The odometer photo and reading are saved from here.', 'field.selfie': 'When you reach the customer, take a selfie here, then fill in the visit form.',
+      dash: 'This is the Admin Dashboard. At a glance you can see who is on leave today, how much attendance is pending, and how many leave applications are waiting for approval.',
+      'dash.ticker': 'This strip at the top shows who is on leave today.',
+      'dash:at': 'The Attendance tab has today\'s attendance and pending approvals.', 'dash:lv': 'The Leave tab has pending leave applications and the leave report.',
+      aatt: 'The Attendance section is where every employee\'s attendance is managed.',
+      'aatt:day': 'The Daily list shows attendance for any day. Tap a row to see the selfie, map and distance.',
+      'aatt:pend': 'Pending approval has the days waiting for your approval. Until you approve, a day is not counted as Present.',
+      'aatt.pendBtn': 'Tick several days and approve them all at once.',
+      'aatt:flag': 'Flagged punches are punches made outside the office, or with a weak GPS signal.',
+      'aatt:reg': 'The Monthly register is the full month\'s chart of P, A, CL and SL.', 'aatt.final': 'Once a month is finalized, attendance and payslips are locked.',
+      'aatt:late': 'Late requests are employees asking for late punch permission. Allow or reject them here.',
+      aapps: 'Applications has every leave application.', 'aapps.filter': 'Filter by employee, status or date to find an application.',
+      'aapps.approve': 'Approve or Reject an application here. A reason is required when rejecting.',
+      manual: 'With Manual Leave Entry you can enter leave for an employee yourself.', 'manual.save': 'If the notice period or balance is short, tick override and write a reason, then Save.',
+      una: 'Unauthorized Leave records leave taken without permission. The system suggests a penalty, but salary is never cut automatically.', 'una.add': 'Record a new case here.',
+      bal: 'Balances and Ledger has every employee\'s CL and SL balance.', 'bal.ledger': 'The ledger shows the full history, entry by entry.', 'bal.adj': 'Adjust a balance here when needed. A reason is required.',
+      emps: 'Employees is the list of all staff.', 'emps.new': 'Add a new employee here. Their row in the KE Employment sheet is created automatically too.',
+      'emps.code': 'Give an employee a setup code from here for their first sign-in.', 'emps.bin': 'Deleted employees stay in the Bin for thirty days and can be restored until then.',
+      fvis: 'Field Visits shows all the work done by field staff.',
+      'fvis:v': 'Visits has the details and photos of every customer visit.', 'fvis:t': 'Trips shows the odometer for each day and how many kilometres were driven.',
+      'fvis:r': 'In Required fields you decide which fields must be filled in the visit form.',
+      pay: 'In Payslips the salary for every month is calculated automatically from attendance.', 'pay.view': 'Open any employee\'s slip here and make a PDF.',
+      'pay.access': 'Choose here which employees can see their own payslip.',
+      sstmt: 'The Salary statement gives the whole month\'s salary in one table.', 'sstmt.dl': 'Download it as CSV or PDF.',
+      adv: 'Advances records money given to an employee and the monthly instalment.', 'adv.new': 'Add a new advance here.',
+      extra: 'In Extra work you can add an amount for extra work on a day. It is added to the payslip.', 'extra.add': 'Add a new entry here.',
+      bonus: 'The Diwali Bonus is worked out from CL that lapsed up to the cutoff date.', 'bonus.calc': 'Press Calculate eligibility to work out everyone\'s bonus.',
+      ahol: 'Add and edit the year\'s holidays in Public Holidays.', 'ahol.add': 'Add a new holiday here.',
+      set: 'Settings has all the company rules: leave policy, notice period, attendance radius, penalties, payslips and more. No code changes needed.',
+      'set.save': 'After changing anything, always press Save all changes.',
+      admins: 'Administrators is where admin accounts are managed.', 'admins.add': 'Add a new admin here.', 'admins.code': 'An admin gets their login code from here.',
+      log: 'The System Log records every action: who changed what, and when.', 'log.find': 'Search to find any entry.',
+      pwd: 'Change Password lets you change your password.', 'pwd.save': 'After changing the password you need to sign in again.'
+    }
+  }
+};
+
+var KT = { on: false, paused: false, i: 0, steps: [], pages: [], gen: 0, lang: 'hinglish', speed: 1, voice: true, cc: true, vname: '', log: [], logLang: '', t0: 0, rec: null, curTab: null, tgt: null, mode: '', fin: null, timer: 0 };
+try { var ktP = JSON.parse(localStorage.getItem('kt_pref') || 'null'); if (ktP) { if (KT_TX[ktP.lang]) KT.lang = ktP.lang; if (KT_SPEEDS.indexOf(ktP.speed) > -1) KT.speed = ktP.speed; KT.voice = ktP.voice !== false; KT.cc = ktP.cc !== false; KT.vname = ktP.vname || ''; } } catch (e) { }
+function ktSave() { try { localStorage.setItem('kt_pref', JSON.stringify({ lang: KT.lang, speed: KT.speed, voice: KT.voice, cc: KT.cc, vname: KT.vname })); } catch (e) { } }
+function ktSeen() { try { return !!localStorage.getItem('kt_seen_' + (S.role || 'x')); } catch (e) { return true; } }
+function ktT(key, vars) {
+  var L = KT_TX[KT.lang] || KT_TX.hinglish, s = L.t[key];
+  if (s == null) s = KT_TX.hinglish.t[key];
+  if (s == null) return '';
+  return String(s).replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] != null ? vars[k] : m; });
+}
+function ktU(key) { var L = KT_TX[KT.lang] || KT_TX.hinglish; return L.ui[key] != null ? L.ui[key] : (KT_TX.english.ui[key] || key); }
+function ktSleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+async function ktWait(fn, ms) {
+  var t = Date.now();
+  while (Date.now() - t < ms) { try { if (fn()) return true; } catch (e) { } await ktSleep(120); }
+  return false;
+}
+function ktVis(el) {
+  if (!el || !el.getBoundingClientRect || !document.body.contains(el) || el.closest('#ktour')) return false;
+  var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+  return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none';
+}
+function ktLabel(el) {
+  var c = el.cloneNode(true);
+  $$('i,.ar', c).forEach(function (x) { x.remove(); });
+  return c.textContent.replace(/^[^A-Za-z0-9\u0900-\u097F]+/, '').replace(/\s*\(\d+\)\s*$/, '').replace(/\s+/g, ' ').trim();
+}
+
+function ktDom() {
+  var r = $('#ktour'); if (r) return r;
+  r = document.createElement('div'); r.id = 'ktour'; r.style.display = 'none';
+  r.innerHTML = '<div class="kt-blk" data-k="blk"></div><div class="kt-dim"></div><div class="kt-spot"></div>' +
+    '<div class="kt-hand"><svg viewBox="0 0 48 48"><path fill="#fff" stroke="#1f2d3a" stroke-width="2.2" stroke-linejoin="round" d="M17 6.5c1.9 0 3.4 1.5 3.4 3.4v13.2l1.1-.2V20c0-1.9 1.5-3.4 3.4-3.4s3.4 1.5 3.4 3.4v3.1l.9-.1v-1.4c0-1.9 1.5-3.4 3.4-3.4s3.4 1.5 3.4 3.4v2.3l.6-.1c1.9 0 3.4 1.5 3.4 3.4v7.4C40 41 35.5 45 30 45h-5.2c-3.3 0-6.3-1.6-8.2-4.3L8.9 29.8c-1.1-1.5-.8-3.7.8-4.8 1.4-1 3.3-.8 4.5.4l2 2V9.9c0-1.9 1.5-3.4 3.4-3.4z" transform="translate(-3 0)"/></svg></div>' +
+    '<div class="kt-title"><small></small><b></b></div><div class="kt-cap"></div><div class="kt-pnote"></div><div class="kt-menu"></div>' +
+    '<div class="kt-bar"></div><div class="kt-pan" style="display:none"></div>';
+  document.body.appendChild(r);
+  r.addEventListener('click', ktClickUi);
+  r.addEventListener('change', ktChangeUi);
+  window.addEventListener('resize', ktPlace);
+  window.addEventListener('scroll', ktPlace, true);
+  return r;
+}
+function ktBarHtml() {
+  return '<button data-k="close" title="Close">&#10005;</button><button data-k="prev" title="Previous">&#9198;</button>' +
+    '<button data-k="play" class="pri" title="Play / Pause">' + (KT.paused ? '&#9654;' : '&#10074;&#10074;') + '</button>' +
+    '<button data-k="next" title="Next">&#9197;</button><span class="kt-ct" data-k="menu" style="cursor:pointer"></span>' +
+    '<select data-k="speed" title="' + esc(ktU('speed')) + '">' + KT_SPEEDS.map(function (s) { return '<option value="' + s + '"' + (s === KT.speed ? ' selected' : '') + '>' + s + 'x</option>'; }).join('') + '</select>' +
+    '<select data-k="lang" title="' + esc(ktU('lang')) + '">' + KT_LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === KT.lang ? ' selected' : '') + '>' + esc(l[1]) + '</option>'; }).join('') + '</select>' +
+    '<button data-k="cc" class="cc' + (KT.cc ? '' : ' off') + '" title="Captions">CC</button><span class="kt-rec"><i></i>REC</span>';
+}
+function ktBar() {
+  var r = ktDom(), b = $('.kt-bar', r);
+  b.innerHTML = ktBarHtml();
+  $('.kt-pnote', r).textContent = ktU('paused');
+  r.classList.toggle('kt-nocc', !KT.cc);
+  r.classList.toggle('kt-paused', !!KT.paused);
+  ktCounter();
+}
+function ktCurN() {
+  for (var j = Math.min(KT.i, KT.steps.length - 1); j >= 0; j--) { if (KT.steps[j] && KT.steps[j].n) return KT.steps[j].n; if (KT.steps[j] && KT.steps[j].end) return -1; }
+  return 0;
+}
+function ktCounter() {
+  var c = $('#ktour .kt-ct'); if (!c) return;
+  var n = ktCurN(), N = KT.pages.length;
+  c.innerHTML = (n === 0 ? esc(ktU('intro')) : n < 0 ? esc(ktU('end')) : n + '/' + N) + ' &#9662;';
+  var pb = $('#ktour [data-k="play"]'); if (pb) pb.innerHTML = KT.paused ? '&#9654;' : '&#10074;&#10074;';
+}
+function ktMenu(show) {
+  var m = $('#ktour .kt-menu'); if (!m) return;
+  if (!show) { m.classList.remove('on'); return; }
+  var n = ktCurN();
+  m.innerHTML = '<div class="h">' + esc(ktU('title')) + '</div><a data-k="jump" data-n="0"' + (n === 0 ? ' class="on"' : '') + '>' + esc(ktU('intro')) + '</a>' +
+    KT.pages.map(function (p, i) { return '<a data-k="jump" data-n="' + (i + 1) + '"' + (n === i + 1 ? ' class="on"' : '') + '>' + (i + 1) + '. ' + esc(p.label) + '</a>'; }).join('');
+  m.classList.add('on');
+}
+
+function ktPlace() {
+  if (!KT.on) return;
+  var r = $('#ktour'); if (!r) return;
+  var sp = $('.kt-spot', r), hd = $('.kt-hand', r), el = KT.tgt;
+  if (!el || !document.body.contains(el)) { sp.classList.remove('on'); hd.classList.remove('on'); return; }
+  var b = el.getBoundingClientRect(), pad = 6;
+  sp.style.left = (b.left - pad) + 'px'; sp.style.top = (b.top - pad) + 'px';
+  sp.style.width = (b.width + pad * 2) + 'px'; sp.style.height = (b.height + pad * 2) + 'px';
+  sp.classList.add('on');
+  hd.style.left = (b.left + Math.min(b.width * 0.55, b.width - 8)) + 'px';
+  hd.style.top = (b.top + b.height * 0.55) + 'px';
+  hd.classList.add('on');
+}
+function ktTarget(el) {
+  if (!el) return null;
+  if (el.type === 'radio') { var l = el.closest('label'); return (l && l.parentNode) || el; }
+  if (el.type === 'checkbox') return el.closest('label') || el;
+  if (el.type === 'date') return el.closest('.dw') || el;
+  return el;
+}
+async function ktFocus(el) {
+  el = ktTarget(el);
+  if (!el) { KT.tgt = null; ktPlace(); return; }
+  var b = el.getBoundingClientRect(), safeB = window.innerHeight - (window.innerWidth <= 760 ? 190 : 150);
+  if (b.top < 64 || b.bottom > safeB) { try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(); } await ktSleep(520); }
+  KT.tgt = el; ktPlace();
+  await ktSleep(450);
+}
+function ktUnfocus() { KT.tgt = null; ktPlace(); }
+async function ktTap(el) {
+  var hd = $('#ktour .kt-hand'), r = $('#ktour');
+  if (hd && r && el) {
+    var rp = document.createElement('div'); rp.className = 'kt-rip';
+    rp.style.left = (parseFloat(hd.style.left) || 0) + 'px'; rp.style.top = (parseFloat(hd.style.top) || 0) + 'px';
+    r.appendChild(rp); setTimeout(function () { rp.remove(); }, 800);
+  }
+  await ktSleep(Math.round(380 / KT.speed));
+  if (el && document.body.contains(el)) el.click();
+}
+
+function ktVoices() { try { return window.speechSynthesis ? speechSynthesis.getVoices() : []; } catch (e) { return []; } }
+function ktVoiceFits(v) {
+  var lg = String(v.lang || '').replace('_', '-').toLowerCase();
+  return (KT_VOICE[KT.lang] || ['en']).some(function (t) { t = t.toLowerCase(); return lg === t || lg.indexOf(t + '-') === 0 || (t.length === 2 && lg.indexOf(t) === 0); });
+}
+function ktPickVoice() {
+  var vs = ktVoices(); if (!vs.length) return null;
+  if (KT.vname) { var f = vs.filter(function (v) { return v.name === KT.vname; })[0]; if (f && ktVoiceFits(f)) return f; }
+  var pref = KT_VOICE[KT.lang] || ['en'];
+  for (var i = 0; i < pref.length; i++) {
+    var t = pref[i].toLowerCase();
+    var hit = vs.filter(function (v) { var lg = String(v.lang || '').replace('_', '-').toLowerCase(); return lg === t || (t.length === 2 && lg.indexOf(t) === 0); });
+    if (hit.length) return hit.filter(function (v) { return /google|natural|online/i.test(v.name); })[0] || hit[0];
+  }
+  return null;
+}
+function ktLangTag() { return (KT_VOICE[KT.lang] || ['en-IN'])[0]; }
+function ktStopSpeech() {
+  KT.gen++;
+  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) { }
+  try { var br = getBridge(); if (br && br.stopSpeak) br.stopSpeak(); } catch (e) { }
+  if (KT.fin) { var f = KT.fin; KT.fin = null; f(); }
+}
+function ktSpeakOne(text) {
+  return new Promise(function (res) {
+    var words = text.split(/\s+/).length, est = Math.max(1600, words * 430) / KT.speed, tm = 0, done = false;
+    function fin() { if (done) return; done = true; clearTimeout(tm); if (KT.fin === fin) KT.fin = null; res(); }
+    KT.fin = fin;
+    var v = KT.voice ? ktPickVoice() : null, br = getBridge();
+    if (KT.voice && !v && br && br.speak) {
+      try { br.speak(text, ktLangTag(), String(KT.speed)); } catch (e) { }
+      tm = setTimeout(fin, est + 400); return;
+    }
+    if (!v) { tm = setTimeout(fin, est + 250); return; }
+    try {
+      var u = new SpeechSynthesisUtterance(text);
+      u.voice = v; u.lang = v.lang; u.rate = KT.speed; u.pitch = 1;
+      u.onend = fin; u.onerror = fin;
+      tm = setTimeout(fin, est * 2.6 + 4000);
+      speechSynthesis.speak(u);
+    } catch (e) { tm = setTimeout(fin, est); }
+  });
+}
+async function ktSay(text, g) {
+  if (!text) return;
+  var cap = $('#ktour .kt-cap');
+  var parts = String(text).match(/[^.!?।]+[.!?।]*["”]?\s*/g) || [text];
+  for (var i = 0; i < parts.length; i++) {
+    var s = parts[i].trim(); if (!s) continue;
+    if (g !== KT.gen || !KT.on) return;
+    if (cap) { cap.textContent = s; cap.classList.add('on'); }
+    var st = Date.now() - KT.t0;
+    await ktSpeakOne(s);
+    if (g !== KT.gen || !KT.on) return;
+    KT.log.push({ s: st, e: Date.now() - KT.t0, t: s });
+    await ktSleep(Math.round(160 / KT.speed));
+  }
+}
+
+function ktNavPages() {
+  var out = [], seen = {};
+  $$('#nav a[data-p]').forEach(function (a) {
+    var p = a.getAttribute('data-p');
+    if (seen[p] || !PG[p] || a.style.display === 'none') return;
+    seen[p] = 1; out.push({ p: p, label: ktLabel(a) });
+  });
+  if (S.role === 'emp' && S.fieldOn && PG.field && !seen.field) out.push({ p: 'field', label: 'Field' });
+  return out;
+}
+function ktTabs() {
+  var out = [], seen = {};
+  $$('#main [data-a][data-t]').forEach(function (el) {
+    var a = el.getAttribute('data-a'), t = el.getAttribute('data-t'), k = a + '|' + t;
+    if (!/Tab$/.test(a) || seen[k] || !ktVis(el)) return;
+    seen[k] = 1; out.push({ a: a, t: t, label: ktLabel(el) });
+  });
+  return out;
+}
+function ktFindTab(tb) { return $$('#main [data-a="' + tb.a + '"][data-t="' + tb.t + '"]').filter(ktVis)[0] || null; }
+async function ktFind(st) {
+  var found = null;
+  await ktWait(function () {
+    found = $$(st.sel).filter(function (el) { return ktVis(ktTarget(el)) && (!st.match || el.textContent.trim() === st.match); })[0] || null;
+    return !!found;
+  }, st.wait || 2500);
+  return found;
+}
+function ktAttrSel(el) {
+  var n = el.getAttribute('data-tour'), q = function (s) { return String(s).replace(/["\\]/g, '\\$&'); };
+  return n ? '[data-tour="' + q(n) + '"]' : '[data-tour-say="' + q(el.getAttribute('data-tour-say')) + '"]';
+}
+function ktPointSteps(page, key, tab) {
+  var out = [];
+  (KT_SEL[key] || []).forEach(function (x) {
+    var el = $$(x[0]).filter(function (e) { return ktVis(ktTarget(e)); })[0];
+    if (el) out.push({ k: 'say', page: page, tab: tab, sel: x[0], key: x[1] });
+  });
+  $$('#main [data-tour],#main [data-tour-say]').forEach(function (el) {
+    if (!ktVis(el)) return;
+    if (!(el.getAttribute('data-tour-say-' + KT.lang) || el.getAttribute('data-tour-say'))) return;
+    out.push({ k: 'say', page: page, tab: tab, sel: ktAttrSel(el), attr: true });
+  });
+  return out;
+}
+function ktCardSteps(page) {
+  return $$('#main .card > h3').filter(ktVis).slice(0, 3).map(function (h) {
+    var x = h.textContent.replace(/\s+/g, ' ').trim();
+    return { k: 'say', page: page, sel: '#main .card > h3', match: h.textContent.trim(), key: 'card', vars: { x: x } };
+  }).filter(function (s) { return s.vars.x; });
+}
+function ktExpand(nav, at) {
+  var p = nav.p, add = [];
+  var h2 = $$('#main h2').filter(ktVis)[0];
+  add.push({ k: 'say', page: p, sel: h2 ? '#main h2' : '', key: p, fb: 'page', vars: { x: nav.label } });
+  var tabs = ktTabs(), pts = ktPointSteps(p, p, null);
+  if (!pts.length && !tabs.length) pts = ktCardSteps(p);
+  add = add.concat(pts);
+  tabs.forEach(function (tb) { add.push({ k: 'tab', page: p, a: tb.a, t: tb.t, label: tb.label }); });
+  KT.steps.splice.apply(KT.steps, [at, 0].concat(add));
+}
+function ktText(st, el) {
+  if (st.attr && el) return el.getAttribute('data-tour-say-' + KT.lang) || el.getAttribute('data-tour-say') || '';
+  return (st.key && ktT(st.key, st.vars)) || (st.fb && ktT(st.fb, st.vars)) || '';
+}
+
+function ktPlan(scope) {
+  var steps = [];
+  if (KT.mode === 'login') {
+    KT.pages = [{ p: 'login', label: ktT('lg.title') }];
+    steps.push({ k: 'title', n: 1, sub: ktU('title'), tkey: 'lg.title', key: 'lg.intro' });
+    KT_LOGIN.forEach(function (x) { steps.push({ k: 'say', n: 1, view: x.view || 'login', sel: x.sel, key: x.key, click: !!x.click }); });
+    steps.push({ k: 'title', end: true, sub: '✓', tkey: 'lg.title', key: 'lg.outro', view: 'login' });
+    return steps;
+  }
+  var all = ktNavPages();
+  KT.pages = all;
+  if (!scope) steps.push({ k: 'title', sub: ktU('title'), text: CO, key: S.role === 'emp' ? 'intro' : 'introAdm' });
+  all.forEach(function (pg, i) { if (!scope || scope === pg.p) steps.push({ k: 'page', p: pg.p, label: pg.label, n: i + 1 }); });
+  steps.push({ k: 'title', end: true, sub: '✓', text: ktU('title'), key: 'outro' });
+  return steps;
+}
+async function ktEnsure(st) {
+  if (KT.mode === 'login') {
+    var vw = st.view || 'login';
+    if (S.view !== vw) { S.view = vw; login(); await ktSleep(350); }
+    return;
+  }
+  if (st.page && S.page !== st.page) {
+    H.go({ p: st.page }); KT.curTab = null;
+    await ktWaitPage(st.page);
+  }
+  if (st.tab && KT.curTab !== st.tab.a + '|' + st.tab.t) {
+    var el = ktFindTab(st.tab);
+    if (el) { el.click(); await ktWaitRender(); }
+    KT.curTab = st.tab.a + '|' + st.tab.t;
+  }
+}
+async function ktWaitPage(p) {
+  await ktWait(function () { var m = $('#main'); return S.page === p && m && !$('#main .sk') && m.children.length > 0; }, 15000);
+  await ktSleep(400);
+}
+async function ktWaitRender() {
+  await ktSleep(300);
+  await ktWait(function () { return !$('#main .sk'); }, 12000);
+  await ktSleep(350);
+}
+function ktNavEl(p) {
+  var a = $('#nav a[data-p="' + p + '"]'); if (!a) return null;
+  var nav = $('#nav');
+  if (window.innerWidth <= 760 && nav && !nav.classList.contains('open')) nav.classList.add('open');
+  if (a.classList.contains('sub') && !a.classList.contains('show')) { S.navOpen = S.navOpen || {}; S.navOpen[a.getAttribute('data-g')] = true; navApply(false); }
+  return a;
+}
+
+async function ktStep(st, g) {
+  var r = $('#ktour'), cap = $('.kt-cap', r);
+  if (st.k === 'page') {
+    KT.steps.splice(KT.i, 1,
+      { k: 'title', p: st.p, n: st.n, label: st.label },
+      { k: 'nav', p: st.p, label: st.label, n: st.n });
+    return 'again';
+  }
+  if (st.k === 'title') {
+    if (KT.mode === 'login') await ktEnsure(st);
+    ktUnfocus(); if (cap) cap.classList.remove('on');
+    var tc = $('.kt-title', r), dim = $('.kt-dim', r);
+    var sub = st.p ? ktT('step', { n: st.n }) : st.sub, big = st.p ? st.label : (st.tkey ? ktT(st.tkey) : st.text);
+    $('small', tc).textContent = sub; $('b', tc).textContent = big;
+    dim.classList.add('on'); tc.classList.add('on');
+    await ktSleep(350);
+    await ktSay(st.p ? (sub + '. ' + big + '.') : ktT(st.key), g);
+    if (g !== KT.gen) return;
+    await ktSleep(Math.round(450 / KT.speed));
+    if (g !== KT.gen) return;
+    tc.classList.remove('on'); dim.classList.remove('on');
+    await ktSleep(250);
+    return;
+  }
+  if (st.k === 'nav') {
+    var el = ktNavEl(st.p);
+    if (el) { await ktSleep(260); await ktFocus(el); }
+    await ktSay(ktT('menu', { x: st.label }), g);
+    if (g !== KT.gen) return;
+    if (el) await ktTap(el);
+    if (S.page !== st.p) H.go({ p: st.p });
+    var nav = $('#nav'); if (nav) nav.classList.remove('open');
+    ktUnfocus();
+    await ktWaitPage(st.p);
+    if (g !== KT.gen) return;
+    KT.curTab = null;
+    if (!st.x) { st.x = 1; ktExpand(st, KT.i + 1); }
+    return;
+  }
+  if (st.k === 'tab') {
+    await ktEnsure({ page: st.page });
+    var te = ktFindTab(st);
+    if (te) await ktFocus(te); else ktUnfocus();
+    await ktSay(ktT(st.page + ':' + st.t) || ktT('tab', { x: st.label }), g);
+    if (g !== KT.gen) return;
+    if (te) await ktTap(te);
+    ktUnfocus();
+    await ktWaitRender();
+    if (g !== KT.gen) return;
+    KT.curTab = st.a + '|' + st.t;
+    if (!st.x) {
+      st.x = 1;
+      var pts = ktPointSteps(st.page, st.page + ':' + st.t, { a: st.a, t: st.t });
+      KT.steps.splice.apply(KT.steps, [KT.i + 1, 0].concat(pts));
+    }
+    return;
+  }
+  if (st.k === 'say') {
+    await ktEnsure(st);
+    var se = st.sel ? await ktFind(st) : null;
+    if (se) await ktFocus(se); else ktUnfocus();
+    await ktSay(ktText(st, se), g);
+    if (g !== KT.gen) return;
+    if (st.click && se) { await ktTap(se); await ktSleep(450); }
+    await ktSleep(Math.round(250 / KT.speed));
+  }
+}
+async function ktRun() {
+  var g = ++KT.gen;
+  ktCounter();
+  while (KT.on && !KT.paused && g === KT.gen && KT.i < KT.steps.length) {
+    var res;
+    try { res = await ktStep(KT.steps[KT.i], g); } catch (e) { try { console.warn('Guide step failed', e); } catch (x) { } }
+    if (!KT.on || KT.paused || g !== KT.gen) return;
+    if (res !== 'again') KT.i++;
+    ktCounter();
+  }
+  if (KT.on && g === KT.gen && KT.i >= KT.steps.length) ktFinish(true);
+}
+
+function ktStart(scope) {
+  if (S.mo) {
+    if ($('#modal .md.pol')) { toast(ktU('policy'), true); return false; }
+    closeModal();
+  }
+  var r = ktDom();
+  KT.mode = S.role ? 'app' : 'login';
+  KT.steps = ktPlan(scope); KT.i = 0; KT.on = true; KT.paused = false; KT.curTab = null;
+  KT.log = []; KT.logLang = KT.lang; KT.t0 = Date.now();
+  r.style.display = ''; $('.kt-pan', r).style.display = 'none';
+  $('.kt-bar', r).style.display = ''; $('.kt-blk', r).style.display = '';
+  ktBar();
+  clearInterval(KT.timer); KT.timer = setInterval(ktPlace, 250);
+  ktRun();
+  return true;
+}
+function ktFinish(done) {
+  var wasMode = KT.mode;
+  KT.on = false; KT.paused = false; ktStopSpeech(); clearInterval(KT.timer);
+  KT.tgt = null;
+  var r = $('#ktour');
+  if (r) {
+    r.style.display = 'none'; r.classList.remove('kt-paused');
+    ['.kt-spot', '.kt-hand', '.kt-title', '.kt-dim', '.kt-cap'].forEach(function (s) { var e = $(s, r); if (e) e.classList.remove('on'); });
+    ktMenu(false);
+  }
+  var nav = $('#nav'); if (nav) nav.classList.remove('open');
+  try { localStorage.setItem('kt_seen_' + (S.role || 'x'), '1'); } catch (e) { }
+  $$('.ktnew').forEach(function (b) { b.classList.remove('ktnew'); });
+  if (KT.rec) setTimeout(ktRecStop, 700);
+  if (wasMode === 'login' && !S.role) { S.view = 'login'; login(); }
+  else if (S.role && done) H.go({ p: S.role === 'emp' ? 'home' : 'dash' });
+}
+function ktPause() { if (!KT.on) return; KT.paused = true; ktStopSpeech(); ktUnfocus(); $('#ktour').classList.add('kt-paused'); ktCounter(); }
+function ktResume() { if (!KT.on) return; KT.paused = false; $('#ktour').classList.remove('kt-paused'); ktMenu(false); ktRun(); }
+function ktGoto(i) {
+  if (!KT.on) return;
+  ktStopSpeech(); ktMenu(false);
+  if (i >= KT.steps.length) { ktFinish(true); return; }
+  KT.i = Math.max(0, i); KT.paused = false; $('#ktour').classList.remove('kt-paused');
+  ['.kt-title', '.kt-dim'].forEach(function (s) { var e = $('#ktour ' + s); if (e) e.classList.remove('on'); });
+  ktRun();
+}
+function ktJump(n) {
+  if (n === 0) { ktGoto(0); return; }
+  for (var j = 0; j < KT.steps.length; j++) { var s = KT.steps[j]; if (s.n === n && (s.k === 'page' || s.k === 'title')) { ktGoto(j); return; } }
+}
+function ktClickUi(e) {
+  var b = e.target.closest('[data-k]');
+  e.stopPropagation();
+  if (!b) return;
+  var k = b.getAttribute('data-k');
+  if (b.tagName === 'SELECT') return;
+  if (k === 'blk') { if (!KT.on) return; if (KT.paused) ktResume(); else ktPause(); return; }
+  if (k === 'close') { ktFinish(false); return; }
+  if (k === 'play') { if (KT.paused) ktResume(); else ktPause(); return; }
+  if (k === 'next') { ktGoto(KT.i + 1); return; }
+  if (k === 'prev') {
+    var j = KT.i - 1; while (j > 0 && KT.steps[j] && KT.steps[j].k === 'nav') j--;
+    ktGoto(Math.max(0, j)); return;
+  }
+  if (k === 'menu') { var m = $('#ktour .kt-menu'); ktMenu(!(m && m.classList.contains('on'))); return; }
+  if (k === 'jump') { ktJump(Number(b.getAttribute('data-n'))); return; }
+  if (k === 'cc') { KT.cc = !KT.cc; ktSave(); b.classList.toggle('off', !KT.cc); $('#ktour').classList.toggle('kt-nocc', !KT.cc); return; }
+  if (k === 'pclose') { $('#ktour').style.display = 'none'; return; }
+  if (k === 'plang') { KT.lang = b.getAttribute('data-v'); KT.vname = ''; ktSave(); ktPanel(); return; }
+  if (k === 'pspeed') { KT.speed = Number(b.getAttribute('data-v')); ktSave(); ktPanel(); return; }
+  if (k === 'pvoice') { KT.voice = b.getAttribute('data-v') === '1'; ktSave(); ktPanel(); return; }
+  if (k === 'pgo') { ktStart(ktScope()); return; }
+  if (k === 'ptxt') { ktDownloadScript(); return; }
+  if (k === 'psrt') { ktDownloadSrt(); return; }
+  if (k === 'prec') { ktRecord(); return; }
+}
+function ktChangeUi(e) {
+  var b = e.target.closest('[data-k]'); if (!b) return;
+  e.stopPropagation();
+  var k = b.getAttribute('data-k');
+  if (k === 'speed') { KT.speed = Number(b.value); ktSave(); if (KT.on && !KT.paused) ktGoto(KT.i); return; }
+  if (k === 'lang') { KT.lang = b.value; KT.vname = ''; ktSave(); ktBar(); if (KT.on && !KT.paused) ktGoto(KT.i); return; }
+  if (k === 'pvname') { KT.vname = b.value; ktSave(); return; }
+}
+function ktScope() { var s = $('#ktour [data-k="pscope"]'); return s ? s.value : ''; }
+
+function ktPanel() {
+  var r = ktDom(), pan = $('.kt-pan', r);
+  var loginMode = !S.role, pages = loginMode ? [] : ktNavPages(), keep = ktScope();
+  var vs = ktVoices().filter(ktVoiceFits), hasVoice = !!ktPickVoice() || !!(getBridge() && getBridge().speak);
+  var seg = function (k, list, cur) { return '<div class="kt-seg">' + list.map(function (x) { return '<button data-k="' + k + '" data-v="' + x[0] + '"' + (String(x[0]) === String(cur) ? ' class="on"' : '') + '>' + esc(x[1]) + '</button>'; }).join('') + '</div>'; };
+  pan.innerHTML = '<div class="kt-card"><div class="kt-ch"><b>&#9654; ' + esc(ktU('title')) + '</b><small>' + esc(ktU('sub')) + '</small><button class="x" data-k="pclose">&times;</button></div><div class="kt-cb">' +
+    '<label class="l">' + esc(ktU('lang')) + '</label>' + seg('plang', KT_LANGS, KT.lang) +
+    '<label class="l">' + esc(ktU('speed')) + '</label>' + seg('pspeed', KT_SPEEDS.map(function (s) { return [s, s + 'x']; }), KT.speed) +
+    '<label class="l">' + esc(ktU('voice')) + '</label>' + seg('pvoice', [['1', ktU('on')], ['0', ktU('off')]], KT.voice ? '1' : '0') +
+    (KT.voice && vs.length > 1 ? '<select data-k="pvname" style="margin-top:8px"><option value="">' + esc(ktU('auto')) + '</option>' + vs.map(function (v) { return '<option value="' + esc(v.name) + '"' + (v.name === KT.vname ? ' selected' : '') + '>' + esc(v.name + ' (' + v.lang + ')') + '</option>'; }).join('') + '</select>' : '') +
+    '<div class="kt-warn" style="display:' + (KT.voice && !hasVoice ? 'block' : 'none') + '">' + esc(ktU('novoice')) + '</div>' +
+    '<label class="l">' + esc(ktU('section')) + '</label><select data-k="pscope">' + (loginMode ? '<option value="">' + esc(ktU('login')) + '</option>' :
+      '<option value="">' + esc(ktU('full')) + '</option>' + pages.map(function (p, i) { return '<option value="' + esc(p.p) + '"' + (keep === p.p ? ' selected' : '') + '>' + (i + 1) + '. ' + esc(p.label) + '</option>'; }).join('')) + '</select>' +
+    '<button class="kt-go" data-k="pgo">' + esc(ktU('start')) + '</button>' +
+    '<div class="kt-dl"><button data-k="ptxt">' + esc(ktU('script')) + '</button><button data-k="psrt">' + esc(ktU('srt')) + '</button><button class="w" data-k="prec">' + esc(ktU('rec')) + '</button></div>' +
+    '<div class="kt-note">' + esc(ktU('tip')) + '</div></div></div>';
+  r.style.display = ''; pan.style.display = '';
+  $('.kt-bar', r).style.display = 'none'; $('.kt-blk', r).style.display = 'none';
+}
+H.ktOpen = function () {
+  if (KT.on) return;
+  if (S.mo && $('#modal .md.pol')) { toast(ktU('policy'), true); return; }
+  ktPanel();
+};
+try { if (window.speechSynthesis && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', function () { var p = $('#ktour .kt-pan'); if (p && p.style.display !== 'none' && $('#ktour').style.display !== 'none') ktPanel(); }); } catch (e) { }
+
+function ktStaticLines() {
+  var L = [];
+  if (!S.role) {
+    L.push({ h: ktT('lg.title') }, { t: ktT('lg.intro') });
+    KT_LOGIN.forEach(function (x) { L.push({ t: ktT(x.key) }); });
+    L.push({ t: ktT('lg.outro') });
+    return L;
+  }
+  var keys = Object.keys(KT_TX.hinglish.t);
+  L.push({ h: ktU('title') + ' - ' + CO }, { t: ktT(S.role === 'emp' ? 'intro' : 'introAdm') });
+  ktNavPages().forEach(function (pg, i) {
+    L.push({ h: ktT('step', { n: i + 1 }) + ': ' + pg.label });
+    L.push({ t: ktT('menu', { x: pg.label }) });
+    L.push({ t: ktT(pg.p) || ktT('page', { x: pg.label }) });
+    (KT_SEL[pg.p] || []).forEach(function (x) { L.push({ t: ktT(x[1]) }); });
+    keys.forEach(function (k) {
+      if (k.indexOf(pg.p + ':') !== 0) return;
+      L.push({ t: ktT(k) });
+      (KT_SEL[k] || []).forEach(function (x) { L.push({ t: ktT(x[1]) }); });
+    });
+  });
+  L.push({ t: ktT('outro') });
+  return L.filter(function (x) { return x.h || x.t; });
+}
+function ktFile(name, mime, data) {
+  if (typeof data === 'string') { saveFile(name, String(mime).split(';')[0], btoa(unescape(encodeURIComponent('\ufeff' + data)))); return; }
+  var url = URL.createObjectURL(data), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+}
+function ktFileName(ext) { return (CO + ' App Guide - ' + KT.lang).replace(/[\\\/:*?"<>|]/g, '') + '.' + ext; }
+function ktDownloadScript() {
+  var out = ktStaticLines().map(function (x) { return x.h ? '\n=== ' + x.h + ' ===' : '- ' + x.t; }).join('\n');
+  ktFile(ktFileName('txt'), 'text/plain;charset=utf-8', out.trim() + '\n');
+}
+function ktSrtTime(ms) {
+  ms = Math.max(0, Math.round(ms));
+  var h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, s = Math.floor(ms / 1000) % 60, x = ms % 1000;
+  var p = function (n, w) { n = String(n); while (n.length < w) n = '0' + n; return n; };
+  return p(h, 2) + ':' + p(m, 2) + ':' + p(s, 2) + ',' + p(x, 3);
+}
+function ktDownloadSrt() {
+  var cues = [];
+  if (KT.log.length && KT.logLang === KT.lang) cues = KT.log.slice();
+  else {
+    var t = 1000;
+    ktStaticLines().forEach(function (x) {
+      var txt = x.h || x.t;
+      (String(txt).match(/[^.!?।]+[.!?।]*["”]?\s*/g) || [txt]).forEach(function (s) {
+        s = s.trim(); if (!s) return;
+        var d = Math.max(1600, s.split(/\s+/).length * 430) / KT.speed;
+        cues.push({ s: t, e: t + d, t: s }); t += d + 400;
+      });
+    });
+  }
+  var srt = cues.map(function (c, i) { return (i + 1) + '\n' + ktSrtTime(c.s) + ' --> ' + ktSrtTime(c.e) + '\n' + c.t + '\n'; }).join('\n');
+  ktFile(ktFileName('srt'), 'application/x-subrip;charset=utf-8', srt);
+}
+async function ktRecord() {
+  var md = navigator.mediaDevices;
+  if (!md || !md.getDisplayMedia || typeof MediaRecorder === 'undefined' || getBridge()) { toast(ktU('norec'), true); return; }
+  $('#ktour').style.display = 'none';
+  if (!(await ask(ktU('recHow'), '⏺ OK'))) { ktPanel(); return; }
+  var stream;
+  try { stream = await md.getDisplayMedia({ video: { frameRate: 30 }, audio: true, preferCurrentTab: true, selfBrowserSurface: 'include', surfaceSwitching: 'exclude' }); }
+  catch (e) { ktPanel(); return; }
+  var types = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'];
+  var mime = types.filter(function (t) { try { return MediaRecorder.isTypeSupported(t); } catch (e) { return false; } })[0] || '';
+  var rec; try { rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined); } catch (e) { stream.getTracks().forEach(function (t) { t.stop(); }); toast(ktU('norec'), true); return; }
+  var chunks = [];
+  rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) chunks.push(ev.data); };
+  rec.onstop = function () {
+    stream.getTracks().forEach(function (t) { t.stop(); });
+    var r0 = $('#ktour'); if (r0) r0.classList.remove('kt-recon');
+    if (chunks.length) { ktFile(ktFileName(/mp4/.test(rec.mimeType || mime) ? 'mp4' : 'webm'), rec.mimeType || 'video/webm', new Blob(chunks, { type: rec.mimeType || 'video/webm' })); toast(ktU('saved')); }
+    KT.rec = null;
+  };
+  stream.getVideoTracks().forEach(function (t) { t.addEventListener('ended', function () { ktRecStop(); }); });
+  KT.rec = rec;
+  await ktSleep(400);
+  rec.start(1000);
+  if (ktStart(ktScope())) { $('#ktour').classList.add('kt-recon'); KT.t0 = Date.now(); }
+  else ktRecStop();
+}
+function ktRecStop() { try { if (KT.rec && KT.rec.state !== 'inactive') KT.rec.stop(); } catch (e) { } }
+try { ktVoices(); } catch (e) { }
+/* ===================== GUIDE V2: automatic, deep, hide + MP4 ===================== */
+var KT_N = 0, KT_MAXO = 8;
+var KT_TILE = '.dk-g,.grid.g5,.bl-top,.ep-sg,.mw-sum,.at-tiles,.rgc-sum,.cal-sum,.lw-sum,.pc-pay,.ek-sum';
+var KT_TABG = '.subtabs,.dh-tabs,.et-tabs,.rg-vt';
+var KT_GRP = KT_TILE + ',' + KT_TABG + ',.cal-nav,.chips,.cal-g,.cols';
+var KT_LIST = '.bl-list,.pc-list,.bz-list,.lk-grid,.lw-grid,.ecs,.ek-list,.lg,.pl-list,.ol-list,.atl,.dh-sc,.rl,.lvg,.fs-steps,.ep-pn';
+var KT_CTL = 'input:not([type=hidden]):not([type=file]),select,textarea';
+var KT_BTN = '.btn[data-a],.ep-b[data-a],button.lnk[data-a],.qa[data-a],.pbtn[data-a],label.pn-lb';
+var KT_CARD = '.pc,.bc,.bz,.lk-c,.lw-card,.ec,.ek,.ep-r,.mw-r,.dr,.lv';
+/* buttons that only OPEN a window / form (safe: the guide never saves anything) */
+var KT_OPEN = { empForm: 1, kfNew: 1, kfView: 1, unaForm: 1, holForm: 1, exForm: 1, advNew: 1, spAdv2: 1, admForm: 1, ruleForm: 1, ledger: 1, atOpen: 1, open: 1, psView: 1, faOpen: 1, bonusEdit: 1, slipAcc: 1, accSet: 1, binOpen: 1, keOpen: 1 };
+var KT_MP4 = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4;codecs=h264,aac', 'video/mp4'];
+
+/* ---------- generic sentences (used for anything without hand-written text) ---------- */
+var KT_G = {
+  hinglish: {
+    page: 'Yeh "{x}" page hai. Chaliye dekhte hain yahan kya kya hai.', heading: 'Yeh "{x}" wala hissa hai.', win: 'Yeh "{x}" window khuli hai.',
+    f: { text: 'Yahan "{x}" likhiye.', num: 'Yahan "{x}" ka number daaliye.', date: 'Yahan "{x}" ki date chuniye. Tap karne par calendar khulta hai.', time: 'Yahan "{x}" ka time chuniye.', month: 'Yahan mahina chuniye.', select: 'Yahan list me se "{x}" chuniye.', area: 'Yahan "{x}" thoda detail me likhiye.', check: '"{x}" ko tick karne par yeh option on ho jaata hai. Dobara tap karoge to off.', radio: 'Yahan "{x}" ke options me se ek chuniye.', search: 'Yahan type karte hi list me turant dhoondh hota hai.', pw: 'Yahan "{x}" daaliye. Password kam se kam aath akshar ka ho, letters aur numbers ke saath.', toggle: 'Yeh switch "{x}" ko on ya off karta hai.' },
+    ex: 'Jaise: {x}.', opts: 'Options hain: {x}.', req: 'Yeh bharna zaroori hai.', dis: 'Yeh sirf dekhne ke liye hai, badal nahi sakte.',
+    tiles: 'Yahan summary numbers hain: {x}.', table: 'Is table ke columns hain: {x}. Har row ek record hota hai.',
+    register: 'Yeh monthly register hai: har row ek employee aur har column ek date. P matlab Present, A matlab Absent, CL aur SL matlab leave.',
+    cards: 'Yeh list ka ek example hai: {x}.', more: 'Baaki records bhi isi tarah dikhte hain. Kisi par tap karne se poori details khulti hain.',
+    picker: 'Yahan se mahina aur saal chuniye. Side ke teer wale buttons se pichla ya agla mahina khulta hai.',
+    chips: 'Yeh filter buttons hain: {x}. Kisi par tap karke list chhoti kar sakte ho.', tabs: 'Yahan switch buttons hain: {x}. Hum inhe ek ek karke kholte hain.', tabGo: 'Ab "{x}" wala tab kholte hain.',
+    cal: 'Yeh calendar hai. Har din ka rang uska status batata hai: hara Present, laal Absent, neela leave. Kisi din par tap karke uski details dekh sakte ho.',
+    chart: 'Yeh chart mahine ke hisaab se din dikhata hai. Alag rang alag leave type ke hain.', msg: 'Yahan ek zaroori note hai: {x}',
+    each: 'Aisa button har row ya card me milta hai.', opening: 'Chaliye ise kholkar andar dekhte hain. Hum kuch save nahi karenge.', closing: 'Ab is window ko band karte hain.',
+    v: {
+      save: '"{x}" dabane par jo bhi aapne bhara hai woh save ho jaata hai. Jaise: naye employee ka form bhar kar Save dabaya, to woh list me aa jaata hai.',
+      search: '"{x}" dabane par aapke chune hue filter ke hisaab se list badal jaati hai. Jaise: Status Pending chuna aur dabaya, to sirf pending applications dikhengi.',
+      reset: '"{x}" saare filter hata kar list pehle jaisi kar deta hai.',
+      approve: '"{x}" dabane par yeh kaam manzoor ya poora ho jaata hai. Jaise: kisi ki leave approve karne par uska balance apne aap kat jaata hai.',
+      reject: '"{x}" dabane par yeh entry ruk jaati hai ya cancel ho jaati hai. Aksar reason likhna zaroori hota hai, jaise "Staff kam hai".',
+      delete: '"{x}" dabane par entry hat jaati hai. Pehle confirmation poochha jaata hai, isliye galti se nahi hota.',
+      download: '"{x}" se file aapke phone ya computer me download ho jaati hai. Jaise: payslip ki PDF.',
+      print: '"{x}" se page ka print nikalta hai.', edit: '"{x}" se details badal sakte ho. Jaise: employee ka mobile number sudhaarna.',
+      view: '"{x}" dabane par poori details ek window me khulti hain.', add: '"{x}" se nayi entry add karte hain. Jaise: nayi holiday ya naya employee.',
+      close: '"{x}" se yeh window band hoti hai ya pichli screen par wapas jaate hain.', send: '"{x}" dabane par request ya code bhej diya jaata hai.',
+      up: '"{x}" se file chunte hain ya photo kheenchte hain.', go: '"{x}" par tap karne se woh page khulta hai.', def: 'Yeh "{x}" button hai. Ise dabane par yeh kaam hota hai.'
+    }
+  },
+  hindi: {
+    page: 'यह "{x}" पेज है। चलिए देखते हैं यहाँ क्या क्या है।', heading: 'यह "{x}" वाला हिस्सा है।', win: 'यह "{x}" विंडो खुली है।',
+    f: { text: 'यहाँ "{x}" लिखिए।', num: 'यहाँ "{x}" का नंबर डालिए।', date: 'यहाँ "{x}" की तारीख़ चुनिए। टैप करने पर कैलेंडर खुलता है।', time: 'यहाँ "{x}" का समय चुनिए।', month: 'यहाँ महीना चुनिए।', select: 'यहाँ लिस्ट में से "{x}" चुनिए।', area: 'यहाँ "{x}" थोड़ा विस्तार से लिखिए।', check: '"{x}" को टिक करने पर यह option on हो जाता है। दोबारा टैप करने पर off।', radio: 'यहाँ "{x}" के options में से एक चुनिए।', search: 'यहाँ टाइप करते ही लिस्ट में तुरंत खोज होती है।', pw: 'यहाँ "{x}" डालिए। पासवर्ड कम से कम आठ अक्षर का हो, letters और numbers के साथ।', toggle: 'यह स्विच "{x}" को on या off करता है।' },
+    ex: 'जैसे: {x}।', opts: 'Options हैं: {x}।', req: 'यह भरना ज़रूरी है।', dis: 'यह सिर्फ़ देखने के लिए है, बदल नहीं सकते।',
+    tiles: 'यहाँ summary नंबर हैं: {x}।', table: 'इस table के columns हैं: {x}। हर row एक record होती है।',
+    register: 'यह monthly register है: हर row एक employee और हर column एक तारीख़। P मतलब Present, A मतलब Absent, CL और SL मतलब leave।',
+    cards: 'यह लिस्ट का एक उदाहरण है: {x}।', more: 'बाक़ी records भी इसी तरह दिखते हैं। किसी पर टैप करने से पूरी details खुलती हैं।',
+    picker: 'यहाँ से महीना और साल चुनिए। साइड के तीर वाले बटन से पिछला या अगला महीना खुलता है।',
+    chips: 'ये filter बटन हैं: {x}। किसी पर टैप करके लिस्ट छोटी कर सकते हैं।', tabs: 'यहाँ switch बटन हैं: {x}। हम इन्हें एक एक करके खोलते हैं।', tabGo: 'अब "{x}" वाला टैब खोलते हैं।',
+    cal: 'यह कैलेंडर है। हर दिन का रंग उसका status बताता है: हरा Present, लाल Absent, नीला leave। किसी दिन पर टैप करके उसकी details देख सकते हैं।',
+    chart: 'यह chart महीने के हिसाब से दिन दिखाता है। अलग अलग रंग अलग leave type के हैं।', msg: 'यहाँ एक ज़रूरी नोट है: {x}',
+    each: 'ऐसा बटन हर row या card में मिलता है।', opening: 'चलिए इसे खोलकर अंदर देखते हैं। हम कुछ save नहीं करेंगे।', closing: 'अब इस विंडो को बंद करते हैं।',
+    v: {
+      save: '"{x}" दबाने पर जो भी आपने भरा है वह save हो जाता है। जैसे: नए employee का फ़ॉर्म भरकर Save दबाया, तो वह लिस्ट में आ जाता है।',
+      search: '"{x}" दबाने पर आपके चुने हुए filter के हिसाब से लिस्ट बदल जाती है। जैसे: Status Pending चुना और दबाया, तो सिर्फ़ pending applications दिखेंगी।',
+      reset: '"{x}" सारे filter हटाकर लिस्ट पहले जैसी कर देता है।',
+      approve: '"{x}" दबाने पर यह काम मंज़ूर या पूरा हो जाता है। जैसे: किसी की leave approve करने पर उसका balance अपने आप कट जाता है।',
+      reject: '"{x}" दबाने पर यह entry रुक जाती है या cancel हो जाती है। अक्सर reason लिखना ज़रूरी होता है, जैसे "स्टाफ़ कम है"।',
+      delete: '"{x}" दबाने पर entry हट जाती है। पहले confirmation पूछा जाता है, इसलिए ग़लती से नहीं होता।',
+      download: '"{x}" से file आपके फ़ोन या कंप्यूटर में download हो जाती है। जैसे: payslip की PDF।',
+      print: '"{x}" से पेज का print निकलता है।', edit: '"{x}" से details बदल सकते हैं। जैसे: employee का मोबाइल नंबर सुधारना।',
+      view: '"{x}" दबाने पर पूरी details एक विंडो में खुलती हैं।', add: '"{x}" से नई entry add करते हैं। जैसे: नई holiday या नया employee।',
+      close: '"{x}" से यह विंडो बंद होती है या पिछली स्क्रीन पर वापस जाते हैं।', send: '"{x}" दबाने पर request या code भेज दिया जाता है।',
+      up: '"{x}" से file चुनते हैं या फ़ोटो खींचते हैं।', go: '"{x}" पर टैप करने से वह पेज खुलता है।', def: 'यह "{x}" बटन है। इसे दबाने पर यह काम होता है।'
+    }
+  },
+  english: {
+    page: 'This is the "{x}" page. Let us see what is here.', heading: 'This is the "{x}" section.', win: 'The "{x}" window has opened.',
+    f: { text: 'Type the "{x}" here.', num: 'Enter the number for "{x}" here.', date: 'Pick the date for "{x}" here. Tap it and a calendar opens.', time: 'Pick the time for "{x}" here.', month: 'Pick the month here.', select: 'Choose "{x}" from the list here.', area: 'Write "{x}" here in a little detail.', check: 'Tick "{x}" to turn this option on. Tap again to turn it off.', radio: 'Choose one of the "{x}" options here.', search: 'Type here and the list filters instantly.', pw: 'Enter "{x}" here. A password needs at least eight characters, with letters and numbers.', toggle: 'This switch turns "{x}" on or off.' },
+    ex: 'For example: {x}.', opts: 'The options are: {x}.', req: 'This one is required.', dis: 'This is view only, you cannot change it.',
+    tiles: 'These summary numbers show: {x}.', table: 'This table has the columns: {x}. Each row is one record.',
+    register: 'This is the monthly register: one row per employee, one column per date. P is Present, A is Absent, CL and SL are leave.',
+    cards: 'This is one example from the list: {x}.', more: 'The other records look the same. Tap any of them to open its full details.',
+    picker: 'Choose the month and year here. The arrow buttons on the sides move to the previous or next month.',
+    chips: 'These are filter buttons: {x}. Tap one to narrow the list.', tabs: 'These are switch buttons: {x}. We will open them one by one.', tabGo: 'Now let us open the "{x}" tab.',
+    cal: 'This is the calendar. The colour of each day shows its status: green is Present, red is Absent, blue is leave. Tap a day to see its details.',
+    chart: 'This chart shows the days month by month. Each colour is a different leave type.', msg: 'Here is an important note: {x}',
+    each: 'Every row or card has a button like this.', opening: 'Let us open it and look inside. We will not save anything.', closing: 'Now we close this window.',
+    v: {
+      save: 'Press "{x}" and everything you filled in is saved. For example: fill in a new employee form, press Save, and the employee appears in the list.',
+      search: 'Press "{x}" and the list changes to match your filters. For example: choose Status Pending and only pending applications are shown.',
+      reset: '"{x}" clears all filters and brings the list back to normal.',
+      approve: 'Press "{x}" and this is accepted or completed. For example: approving someone\'s leave deducts it from their balance automatically.',
+      reject: 'Press "{x}" and this entry is stopped or cancelled. A reason is usually required, for example "Staff shortage".',
+      delete: 'Press "{x}" and the entry is removed. You are asked to confirm first, so it cannot happen by mistake.',
+      download: '"{x}" downloads a file to your phone or computer. For example: a payslip PDF.',
+      print: '"{x}" prints this page.', edit: '"{x}" lets you change the details. For example: correct an employee\'s mobile number.',
+      view: 'Press "{x}" and the full details open in a window.', add: '"{x}" adds a new entry. For example: a new holiday or a new employee.',
+      close: '"{x}" closes this window or goes back to the previous screen.', send: 'Press "{x}" and the request or code is sent.',
+      up: 'Use "{x}" to pick a file or take a photo.', go: 'Tap "{x}" to open that page.', def: 'This is the "{x}" button. Press it to do this action.'
+    }
+  }
+};
+KT_TX.hinglish.ui.rec = '⬇ Video download karein (MP4)';
+KT_TX.hindi.ui.rec = '⬇ वीडियो डाउनलोड करें (MP4)';
+KT_TX.english.ui.rec = '⬇ Download video (MP4)';
+KT_TX.hinglish.ui.mp4ok = 'Aapke browser me seedhi MP4 video banti hai.';
+KT_TX.hindi.ui.mp4ok = 'आपके browser में सीधी MP4 वीडियो बनती है।';
+KT_TX.english.ui.mp4ok = 'Your browser can save the video directly as MP4.';
+KT_TX.hinglish.ui.mp4no = 'Is browser me seedhi MP4 nahi banti, isliye WebM milegi. MP4 ke liye Chrome ya Edge 126+ (ya Safari) use karein.';
+KT_TX.hindi.ui.mp4no = 'इस browser में सीधी MP4 नहीं बनती, इसलिए WebM मिलेगी। MP4 के लिए Chrome या Edge 126+ (या Safari) use करें।';
+KT_TX.english.ui.mp4no = 'This browser cannot save MP4 directly, so you will get WebM. Use Chrome or Edge 126+ (or Safari) for MP4.';
+KT_TX.hinglish.ui.norec = 'Video download sirf computer ke Chrome / Edge / Safari me chalta hai. Android app me nahi chalta, wahan phone ka screen recorder use karein.';
+KT_TX.hindi.ui.norec = 'वीडियो डाउनलोड सिर्फ़ कंप्यूटर के Chrome / Edge / Safari में चलता है। Android ऐप में नहीं चलता, वहाँ फ़ोन का screen recorder use करें।';
+KT_TX.english.ui.norec = 'Video download works only in Chrome / Edge / Safari on a computer, not in the Android app. There, use the phone\'s screen recorder.';
+KT_TX.hinglish.ui.recHow = 'Agli screen pe "This tab" chuniye aur "Share tab audio" on rakhiye. Guide apne aap chalegi, player video me nahi dikhega, aur end me MP4 download ho jaayegi. Beech me rokna ho to Esc dabaiye.';
+KT_TX.hindi.ui.recHow = 'अगली स्क्रीन पर "This tab" चुनिए और "Share tab audio" on रखिए। गाइड अपने आप चलेगी, player वीडियो में नहीं दिखेगा, और आख़िर में MP4 डाउनलोड हो जाएगी। बीच में रोकना हो तो Esc दबाइए।';
+KT_TX.english.ui.recHow = 'On the next screen choose "This tab" and keep "Share tab audio" on. The guide plays by itself, the player is not shown in the video, and the MP4 downloads at the end. Press Esc to stop early.';
+
+/* ---------- small helpers ---------- */
+function ktGen() { return KT_G[KT.lang] || KT_G.hinglish; }
+function ktTxt(el) { return ((el && el.textContent) || '').replace(/\s+/g, ' ').trim(); }
+function ktF(s, x) { return String(s || '').replace(/\{x\}/g, function () { return x; }); }
+function ktLst(a) { a = a || []; return a.slice(0, 10).join(', ') + (a.length > 10 ? ' ...' : ''); }
+function ktTag(el) { var n = el.getAttribute('data-kt'); if (!n) { n = String(++KT_N); el.setAttribute('data-kt', n); } return n; }
+function ktKid(c) { var k = [].slice.call(c.children); return (k.length ? k.map(ktTxt).filter(Boolean).join(' ') : ktTxt(c)).slice(0, 60); }
+function ktIsOn(b) { return b.classList.contains('on') || (b.classList.contains('btn') && !b.classList.contains('ghost')); }
+function ktBtnLabel(el) {
+  var c = el.cloneNode(true);
+  $$('i,.spin,svg,.bdg', c).forEach(function (x) { x.remove(); });
+  var t = c.textContent.replace(/\s+/g, ' ').replace(/^[^A-Za-z0-9\u0900-\u097F+]+/, '').trim();
+  if (!t) t = el.getAttribute('aria-label') || el.getAttribute('title') || '';
+  return t.slice(0, 40);
+}
+function ktCtlLabel(el) {
+  var t = '', w = el.closest('.dw,.iw') || ((el.type === 'radio' || el.type === 'checkbox') && el.closest('label')) || el;
+  if (el.id) { var l = document.querySelector('label[for="' + el.id + '"]'); if (l) t = ktTxt(l); }
+  if (!t) { var p = w.previousElementSibling; if (p && p.matches && p.matches('label.l')) t = ktTxt(p); }
+  if (!t) { var lb = el.closest('label'); if (lb) t = ktTxt(lb); }
+  if (!t) t = el.getAttribute('aria-label') || el.getAttribute('placeholder') || el.getAttribute('title') || '';
+  return t;
+}
+function ktCur(el, ctx) {
+  var keys = (KT_SEL[ctx.page] || []).concat(ctx.tab ? (KT_SEL[ctx.page + ':' + (ctx.tab.t || ctx.tab.v)] || []) : []);
+  for (var i = 0; i < keys.length; i++) { try { if (el.matches(keys[i][0])) return keys[i][1]; } catch (e) { } }
+  return '';
+}
+function ktVerb(l, a) {
+  l = String(l || '').toLowerCase(); a = a || '';
+  if (a === 'go') return 'go';
+  if (/^(mclose|cNo|pclose)$/.test(a) || /^(close|back|cancel|no)$/.test(l)) return 'close';
+  if (/delete|remove|void/.test(l)) return 'delete';
+  if (/reject|cancel/.test(l)) return 'reject';
+  if (/approve|allow|done|paid|restore|finalize|reopen|use this/.test(l)) return 'approve';
+  if (/reset|clear/.test(l) || l === 'today') return 'reset';
+  if (/pdf|csv|download/.test(l)) return 'download';
+  if (/print/.test(l)) return 'print';
+  if (/save|submit|update|record|set password|confirm/.test(l)) return 'save';
+  if (/search|^apply$|filter|calculate|^show$|find/.test(l)) return 'search';
+  if (/edit|change|adjust|correct/.test(l)) return 'edit';
+  if (/^\+|add|new|give/.test(l)) return 'add';
+  if (/send|email|code|ask/.test(l)) return 'send';
+  if (/file|photo|upload|choose|take/.test(l)) return 'up';
+  if (/view|details|open|review|ledger|documents/.test(l)) return 'view';
+  return 'def';
+}
+function ktExample(s, ty) {
+  s = String(s || '').toLowerCase();
+  if (ty === 'date') { var n = new Date(); return ('0' + n.getDate()).slice(-2) + '/' + ('0' + (n.getMonth() + 1)).slice(-2) + '/' + n.getFullYear(); }
+  if (ty === 'time') return '10:30 AM';
+  if (ty === 'password') return '';
+  if (/mobile|phone/.test(s)) return '9876543210';
+  if (/email/.test(s)) return 'ramesh@example.com';
+  if (/km|odometer|reading/.test(s)) return '12450';
+  if (/amount|rs\b|salary|advance|bonus|penalty|order|instal/.test(s)) return '5000';
+  if (/code/.test(s)) return 'ABCD-EFGH';
+  if (/search|name or id/.test(s)) return 'Ramesh';
+  if (/remark/.test(s)) return 'Checked and approved';
+  if (/reason|why|justif|discussion|note/.test(s)) return 'Family function';
+  if (/department/.test(s)) return 'Sales';
+  if (/designation/.test(s)) return 'Executive';
+  if (/address/.test(s)) return 'Main Road, Bilaspur';
+  if (/name|customer|contact person/.test(s)) return 'Ramesh Kumar';
+  if (/year/.test(s)) return String(new Date().getFullYear());
+  if (/days?\b/.test(s) && ty === 'number') return '0.5';
+  if (ty === 'number') return '10';
+  return '';
+}
+
+/* ---------- read one element of the screen and describe it ---------- */
+function ktDesc(el, ctx, seen, taken) {
+  var tn = el.tagName, cl = el.classList, cls = '.' + [].slice.call(cl).join('.');
+  function once(k) { if (seen[k]) return false; seen[k] = 1; return true; }
+  if (tn === 'H2') return (ctx.sub || ctx.modal) ? null : (once('h2') ? { t: 'h2', label: ktTxt(el), cur: ctx.page } : null);
+  if (tn === 'H3' || cl.contains('dh-sub')) { var h = ktTxt(el).replace(/\d+$/, '').trim(); return h && once('h:' + h) ? { t: 'heading', label: h } : null; }
+  if (cl.contains('msg')) { var m = ktTxt(el); return m && m.length < 240 && once('m:' + m.slice(0, 40)) ? { t: 'msg', label: m } : null; }
+  if (el.matches(KT_TILE)) {
+    var kids = [].slice.call(el.children).map(ktKid).filter(Boolean); taken.push(el);
+    if (!kids.length) return null;
+    if (el.closest(KT_CARD) && !once('tl:' + cls)) return null;
+    return { t: 'tiles', list: kids, cls: cls };
+  }
+  if (el.matches(KT_TABG)) {
+    taken.push(el); if (ctx.sub) return null;
+    var tb = [].slice.call(el.children).filter(function (c) { return c.getAttribute('data-a'); });
+    return tb.length > 1 ? { t: 'tabs', list: tb.map(ktBtnLabel), cls: cls } : null;
+  }
+  if (cl.contains('cal-nav')) { taken.push(el); return once('pk') ? { t: 'picker', cls: cls } : null; }
+  if (cl.contains('chips')) { taken.push(el); var cp = [].slice.call(el.querySelectorAll('.chp')).map(ktBtnLabel); return cp.length ? { t: 'chips', list: cp, cls: cls } : null; }
+  if (cl.contains('cal-g')) { taken.push(el); return once('cal') ? { t: 'cal', cls: cls } : null; }
+  if (cl.contains('cols')) { taken.push(el); return once('cht') ? { t: 'chart', cls: cls } : null; }
+  if (el.matches(KT_LIST)) {
+    var s = cl.contains('ep-pn') ? el.querySelector('.ep-r') : [].slice.call(el.children).filter(function (c) { return ktTxt(c) && ktVis(c); })[0];
+    if (!s || !once('l:' + cls)) return null;
+    var d = { t: 'cards', sample: ktTxt(s).slice(0, 150), tgt: s, cls: cls };
+    if (!ctx.modal && ctx.opens < KT_MAXO) {
+      var op = [s].concat([].slice.call(s.querySelectorAll('[data-a]'))).filter(function (c) { var a = c.getAttribute('data-a'); return KT_OPEN[a] && !seen['o:' + a]; })[0];
+      if (op) { seen['o:' + op.getAttribute('data-a')] = 1; ctx.opens++; d.open = true; d.opTag = ktTag(op); }
+    }
+    return d;
+  }
+  if (tn === 'TABLE') {
+    if (cl.contains('rg')) return once('reg') ? { t: 'register', cls: '.rg' } : null;
+    var cols = [].slice.call(el.querySelectorAll('th')).map(ktTxt).filter(Boolean);
+    return cols.length && once('t:' + cols.join('|')) ? { t: 'table', list: cols, cls: 'table' } : null;
+  }
+  if (el.matches(KT_CTL)) {
+    if (cl.contains('pn-file') || el.closest('.mp')) return null;
+    var ty = tn === 'SELECT' ? 'select' : tn === 'TEXTAREA' ? 'area' : (el.type || 'text'), f = { t: 'field', id: el.id || '', cls: cls }, lab = '';
+    if (el.closest('.sw')) { var pb = el.closest('.pn-sw'); lab = ktTxt(pb && pb.querySelector('b')); f.c = 'toggle'; }
+    else if (ty === 'checkbox') { f.c = 'check'; lab = ktTxt(el.closest('label')) || ktCtlLabel(el); }
+    else if (ty === 'radio') {
+      if (!once('r:' + el.name)) return null;
+      f.c = 'radio'; lab = ktCtlLabel(el);
+      f.opts = $$('input[name="' + el.name + '"]').map(function (r) { return ktTxt(r.closest('label')); }).filter(Boolean);
+    } else {
+      f.c = ({ number: 'num', date: 'date', time: 'time', month: 'month', search: 'search', password: 'pw', select: 'select', area: 'area' })[ty] || 'text';
+      lab = ktCtlLabel(el);
+    }
+    f.req = /\*\s*$/.test(lab); f.label = lab.replace(/\s*\*\s*$/, '').trim().slice(0, 60);
+    if (!f.label) return null;
+    f.dis = !!el.disabled;
+    if (f.c === 'select') {
+      var os = [].slice.call(el.options).filter(function (o) { return !o.disabled && o.value !== '' && ktTxt(o); }).map(ktTxt);
+      f.opts = os.slice(0, 6); if (os.length > 6) f.opts.push('...');
+    }
+    f.ex = (/toggle|check|radio|select/.test(f.c) || f.dis) ? '' : ktExample(f.label + ' ' + (el.id || '') + ' ' + (el.getAttribute('placeholder') || ''), ty);
+    if (!/toggle|check|radio/.test(f.c)) { var hn = (el.closest('.dw') || el).nextElementSibling; if (hn && hn.classList.contains('hint')) f.hint = ktTxt(hn).slice(0, 200); }
+    if (!once('f:' + (el.id || el.name || cls) + ':' + f.label)) return null;
+    f.cur = ktCur(el, ctx);
+    return f;
+  }
+  if (el.matches(KT_BTN)) {
+    var a2 = el.getAttribute('data-a') || '';
+    if (/^(tg|fbt|mapView|atBig|calDay|aChip|atChip|fab)$/.test(a2) || el.disabled) return null;
+    var lb = ktBtnLabel(el); if (!lb && !a2) return null;
+    if (!once('b:' + a2 + ':' + lb)) return null;
+    var b = { t: 'btn', label: lb || a2, a: a2, v: ktVerb(lb, a2), cur: ktCur(el, ctx) };
+    b.each = a2 ? $$('[data-a="' + a2 + '"]', ctx.modal ? $('#modal') : $('#main')).length > 1 : false;
+    if (a2 && KT_OPEN[a2] && !ctx.modal && ctx.opens < KT_MAXO && !seen['o:' + a2]) { seen['o:' + a2] = 1; ctx.opens++; b.open = true; }
+    return b;
+  }
+  return null;
+}
+function ktScan(root, ctx) {
+  var out = [], taken = [], seen = {}, curP = ctx.page || S.page, max = ctx.modal ? 45 : 80;
+  ctx.opens = 0;
+  if (ctx.modal) {
+    var tt = $('.mh b', root);
+    if (tt) out.push({ k: 'auto', page: curP, inModal: true, tag: ktTag(tt), d: { t: 'win', label: ktTxt(tt) } });
+  }
+  var q = ['h2', 'h3', '.dh-sub', KT_GRP, KT_LIST, 'table', KT_CTL, KT_BTN, '.msg'].join(',');
+  $$(q, root).forEach(function (el) {
+    if (out.length >= max) return;
+    if (taken.some(function (t) { return t !== el && t.contains(el); })) return;
+    if (el.closest('#fab,#ktour')) return;
+    if (!ktVis(ktTarget(el))) return;
+    var d = ktDesc(el, ctx, seen, taken); if (!d) return;
+    var tg = d.tgt || el, op = d.opTag || '';
+    d.tgt = null; d.opTag = '';
+    out.push({ k: 'auto', page: curP, tab: ctx.tab || null, inModal: !!ctx.modal, tag: ktTag(tg), op: op, d: d });
+  });
+  if (ctx.top) {
+    var gs = $$(KT_TABG, root).filter(function (gp) { return ktVis(gp); });
+    var ti = -1; out.forEach(function (s, i) { if (ti < 0 && s.d && s.d.t === 'tabs') ti = i; });
+    if (ti >= 0 && gs[0]) {
+      var f0 = gs[0].querySelector('[data-a]'), key0 = f0 ? curP + ':' + (f0.getAttribute('data-t') || f0.getAttribute('data-v') || '') : '';
+      if (key0 && ktT(key0)) out.splice(ti + 1, 0, { k: 'auto', page: curP, tab: null, tag: '', d: { t: 'raw', cur: key0 } });
+    }
+    gs.forEach(function (gp) {
+      [].slice.call(gp.children).filter(function (c) { return c.getAttribute('data-a'); }).slice(1).forEach(function (b) {
+        var sig = { a: b.getAttribute('data-a'), t: b.getAttribute('data-t') || '', v: b.getAttribute('data-v') || '', label: ktBtnLabel(b) };
+        out.push({ k: 'tab', page: curP, tab: sig }, { k: 'scan', page: curP, tab: sig, sub: true });
+      });
+    });
+  }
+  return out;
+}
+function ktAutoFind(st) {
+  var el = st.tag ? document.querySelector('[data-kt="' + st.tag + '"]') : null;
+  if (el && document.body.contains(el)) return el;
+  var d = st.d, root = st.inModal ? $('#modal') : $('#main'); if (!root) return null;
+  try {
+    if (d.id) { el = root.querySelector('#' + d.id); if (el) return el; }
+    if (d.a) { var l = $$('[data-a="' + d.a + '"]', root); el = l.filter(function (e) { return ktBtnLabel(e) === d.label; })[0] || l[0]; if (el) return el; }
+    if (d.cls) { el = root.querySelector(d.cls); if (el) return el; }
+  } catch (e) { }
+  return null;
+}
+function ktAutoText(d) {
+  var G = ktGen(), x = d.label || '', p = [], cur = d.cur && ktT(d.cur);
+  switch (d.t) {
+    case 'raw': return ktT(d.cur);
+    case 'h2': return ktT(d.cur) || ktF(G.page, x);
+    case 'heading': return ktF(G.heading, x);
+    case 'win': return ktF(G.win, x);
+    case 'msg': return ktF(G.msg, x);
+    case 'tiles': return ktF(G.tiles, ktLst(d.list));
+    case 'table': return ktF(G.table, ktLst(d.list));
+    case 'register': return G.register;
+    case 'cards': p.push(ktF(G.cards, d.sample), G.more); if (d.open) p.push(G.opening); return p.join(' ');
+    case 'picker': return G.picker;
+    case 'chips': return ktF(G.chips, ktLst(d.list));
+    case 'tabs': return ktF(G.tabs, ktLst(d.list));
+    case 'cal': return G.cal;
+    case 'chart': return G.chart;
+    case 'field':
+      p.push(cur || ktF(G.f[d.c] || G.f.text, x));
+      if (d.req) p.push(G.req);
+      if (d.dis) p.push(G.dis);
+      if (d.opts && d.opts.length) p.push(ktF(G.opts, ktLst(d.opts)));
+      if (d.ex && !d.dis) p.push(ktF(G.ex, d.ex));
+      if (d.hint) p.push(d.hint);
+      return p.join(' ');
+    case 'btn':
+      p.push(cur || ktF(G.v[d.v] || G.v.def, x));
+      if (d.each) p.push(G.each);
+      if (d.open) p.push(G.opening);
+      return p.join(' ');
+  }
+  return '';
+}
+function ktFindTabSig(s) {
+  return $$('#main [data-a="' + s.a + '"]').filter(function (e) { return (e.getAttribute('data-t') || '') === s.t && (e.getAttribute('data-v') || '') === s.v && ktVis(e); })[0] || null;
+}
+async function ktPrep() {
+  var m = $('#main'); if (!m) return;
+  await ktWait(function () { return !$('.sk', m) && !$$('.ld', m).some(function (e) { return /Loading/i.test(e.textContent); }); }, 8000);
+  var n = 0;
+  $$('.fbt', m).forEach(function (b) { var bar = b.nextElementSibling; if (bar && !bar.classList.contains('show')) { b.click(); n++; } });
+  $$('.cs:not(.open) > .ch', m).forEach(function (h) { h.click(); n++; });
+  if (n) await ktSleep(400);
+}
+async function ktFirstTabs() {
+  for (var n = 0; n < 4; n++) {
+    var hit = null;
+    $$(KT_TABG, $('#main')).filter(ktVis).forEach(function (gp) { var f = gp.querySelector('[data-a]'); if (!hit && f && !ktIsOn(f)) hit = f; });
+    if (!hit) return;
+    hit.click(); await ktWaitRender();
+  }
+}
+async function ktEnsure(st) {
+  if (KT.mode === 'login') {
+    var vw = st.view || 'login';
+    if (S.view !== vw) { S.view = vw; login(); await ktSleep(350); }
+    return;
+  }
+  if (!st.inModal && $('#modal .md') && !$('#modal .md.pol')) { closeModal(); await ktSleep(250); }
+  if (st.page && S.page !== st.page) { H.go({ p: st.page }); KT.curTab = null; await ktWaitPage(st.page); }
+  if (st.tab) {
+    var sg = st.tab.a + '|' + st.tab.t + '|' + st.tab.v;
+    if (KT.curTab !== sg) { var te = ktFindTabSig(st.tab); if (te) { te.click(); await ktWaitRender(); } KT.curTab = sg; }
+  }
+}
+async function ktAutoStep(st, g) {
+  if (st.inModal && !$('#modal .md')) return;
+  if (!st.inModal) await ktEnsure(st);
+  var el = ktAutoFind(st);
+  if (el) await ktFocus(el); else ktUnfocus();
+  var ov = el && (el.getAttribute('data-tour-say-' + KT.lang) || el.getAttribute('data-tour-say'));
+  await ktSay(ov || ktAutoText(st.d), g);
+  if (g !== KT.gen) return;
+  if (st.d.open) {
+    var op = st.op ? document.querySelector('[data-kt="' + st.op + '"]') : el;
+    if (op && document.body.contains(op)) {
+      await ktTap(op); ktUnfocus();
+      var ok = await ktWait(function () { return $('#modal .md') && !S.ldm; }, 9000);
+      if (g !== KT.gen) return;
+      if (ok) {
+        await ktSleep(500);
+        var sub = ktScan($('#modal .md'), { modal: true, page: S.page });
+        KT.steps.splice.apply(KT.steps, [KT.i + 1, 0].concat(sub, [{ k: 'mclose' }]));
+      }
+    }
+  } else await ktSleep(Math.round(220 / KT.speed));
+}
+async function ktStep(st, g) {
+  var r = $('#ktour'), cap = $('.kt-cap', r), G = ktGen();
+  if (st.k === 'page') {
+    KT.steps.splice(KT.i, 1, { k: 'title', p: st.p, n: st.n, label: st.label }, { k: 'nav', p: st.p, label: st.label, n: st.n });
+    return 'again';
+  }
+  if (st.k === 'title') {
+    if (KT.mode === 'login') await ktEnsure(st);
+    ktUnfocus(); if (cap) cap.classList.remove('on');
+    var tc = $('.kt-title', r), dim = $('.kt-dim', r);
+    var sub = st.p ? ktT('step', { n: st.n }) : st.sub, big = st.p ? st.label : (st.tkey ? ktT(st.tkey) : st.text);
+    $('small', tc).textContent = sub; $('b', tc).textContent = big;
+    dim.classList.add('on'); tc.classList.add('on');
+    await ktSleep(350);
+    await ktSay(st.p ? (sub + '. ' + big + '.') : ktT(st.key), g);
+    if (g !== KT.gen) return;
+    await ktSleep(Math.round(450 / KT.speed));
+    if (g !== KT.gen) return;
+    tc.classList.remove('on'); dim.classList.remove('on');
+    await ktSleep(250);
+    return;
+  }
+  if (st.k === 'nav') {
+    if ($('#modal .md') && !$('#modal .md.pol')) closeModal();
+    var el = ktNavEl(st.p);
+    if (el) { await ktSleep(260); await ktFocus(el); }
+    await ktSay(ktT('menu', { x: st.label }), g);
+    if (g !== KT.gen) return;
+    if (el) await ktTap(el);
+    if (S.page !== st.p) H.go({ p: st.p });
+    var nav = $('#nav'); if (nav) nav.classList.remove('open');
+    ktUnfocus();
+    await ktWaitPage(st.p);
+    if (g !== KT.gen) return;
+    KT.curTab = null;
+    if (!st.x) { st.x = 1; KT.steps.splice(KT.i + 1, 0, { k: 'scan', page: st.p, top: true }); }
+    return;
+  }
+  if (st.k === 'scan') {
+    var ctx = { page: st.page || S.page, tab: st.tab || null, top: !!st.top, sub: !!st.sub, modal: false };
+    await ktEnsure({ page: ctx.page, tab: st.tab });
+    if (st.top) { await ktFirstTabs(); KT.curTab = null; }
+    await ktPrep();
+    if (g !== KT.gen || !$('#main')) return;
+    var out = ktScan($('#main'), ctx);
+    KT.steps.splice.apply(KT.steps, [KT.i + 1, 0].concat(out));
+    return;
+  }
+  if (st.k === 'tab') {
+    await ktEnsure({ page: st.page });
+    var te = ktFindTabSig(st.tab);
+    if (te) await ktFocus(te); else ktUnfocus();
+    await ktSay(ktT(st.page + ':' + (st.tab.t || st.tab.v)) || ktF(G.tabGo, st.tab.label), g);
+    if (g !== KT.gen) return;
+    if (te) await ktTap(te);
+    ktUnfocus(); await ktWaitRender();
+    if (g !== KT.gen) return;
+    KT.curTab = st.tab.a + '|' + st.tab.t + '|' + st.tab.v;
+    return;
+  }
+  if (st.k === 'auto') return ktAutoStep(st, g);
+  if (st.k === 'mclose') {
+    if (!$('#modal .md') || $('#modal .md.pol')) return;
+    ktUnfocus(); await ktSay(G.closing, g);
+    if (g !== KT.gen) return;
+    closeModal(); await ktSleep(350);
+    return;
+  }
+  if (st.k === 'say') {   /* sign-in guide */
+    await ktEnsure(st);
+    var se = st.sel ? await ktFind(st) : null;
+    if (se) await ktFocus(se); else ktUnfocus();
+    await ktSay(ktText(st, se), g);
+    if (g !== KT.gen) return;
+    if (st.click && se) { await ktTap(se); await ktSleep(450); }
+    await ktSleep(Math.round(250 / KT.speed));
+  }
+}
+
+/* ---------- player: hide / show ---------- */
+function ktDom() {
+  var r = $('#ktour'); if (r) return r;
+  r = document.createElement('div'); r.id = 'ktour'; r.style.display = 'none';
+  r.innerHTML = '<div class="kt-blk" data-k="blk"></div><div class="kt-dim"></div><div class="kt-spot"></div>' +
+    '<div class="kt-hand"><svg viewBox="0 0 48 48"><path fill="#fff" stroke="#1f2d3a" stroke-width="2.2" stroke-linejoin="round" d="M17 6.5c1.9 0 3.4 1.5 3.4 3.4v13.2l1.1-.2V20c0-1.9 1.5-3.4 3.4-3.4s3.4 1.5 3.4 3.4v3.1l.9-.1v-1.4c0-1.9 1.5-3.4 3.4-3.4s3.4 1.5 3.4 3.4v2.3l.6-.1c1.9 0 3.4 1.5 3.4 3.4v7.4C40 41 35.5 45 30 45h-5.2c-3.3 0-6.3-1.6-8.2-4.3L8.9 29.8c-1.1-1.5-.8-3.7.8-4.8 1.4-1 3.3-.8 4.5.4l2 2V9.9c0-1.9 1.5-3.4 3.4-3.4z" transform="translate(-3 0)"/></svg></div>' +
+    '<div class="kt-title"><small></small><b></b></div><div class="kt-cap"></div><div class="kt-pnote"></div><div class="kt-menu"></div>' +
+    '<div class="kt-bar"></div><div class="kt-mini"></div><div class="kt-pan" style="display:none"></div>';
+  document.body.appendChild(r);
+  r.addEventListener('click', ktClickUi);
+  r.addEventListener('change', ktChangeUi);
+  window.addEventListener('resize', ktPlace);
+  window.addEventListener('scroll', ktPlace, true);
+  return r;
+}
+function ktBarHtml() {
+  return '<button data-k="hide" title="Hide player">&#8964;</button><button data-k="close" title="Close">&#10005;</button><button data-k="prev" title="Previous">&#9198;</button>' +
+    '<button data-k="play" class="pri" title="Play / Pause">' + (KT.paused ? '&#9654;' : '&#10074;&#10074;') + '</button>' +
+    '<button data-k="next" title="Next">&#9197;</button><span class="kt-ct" data-k="menu" style="cursor:pointer"></span>' +
+    '<select data-k="speed" title="' + esc(ktU('speed')) + '">' + KT_SPEEDS.map(function (s) { return '<option value="' + s + '"' + (s === KT.speed ? ' selected' : '') + '>' + s + 'x</option>'; }).join('') + '</select>' +
+    '<select data-k="lang" title="' + esc(ktU('lang')) + '">' + KT_LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === KT.lang ? ' selected' : '') + '>' + esc(l[1]) + '</option>'; }).join('') + '</select>' +
+    '<button data-k="cc" class="cc' + (KT.cc ? '' : ' off') + '" title="Captions">CC</button><span class="kt-rec"><i></i>REC</span>';
+}
+function ktBar() {
+  var r = ktDom(), b = $('.kt-bar', r);
+  b.innerHTML = ktBarHtml();
+  $('.kt-mini', r).innerHTML = '<button data-k="play" class="pri" title="Play / Pause"></button><button data-k="show" title="Show player">&#8963;</button><button data-k="close" title="Close">&#10005;</button>';
+  $('.kt-pnote', r).textContent = ktU('paused');
+  r.classList.toggle('kt-nocc', !KT.cc);
+  r.classList.toggle('kt-paused', !!KT.paused);
+  r.classList.toggle('kt-min', !!KT.hid);
+  ktCounter();
+}
+function ktCounter() {
+  var n = ktCurN(), N = KT.pages.length;
+  $$('#ktour .kt-ct').forEach(function (c) { c.innerHTML = (n === 0 ? esc(ktU('intro')) : n < 0 ? esc(ktU('end')) : n + '/' + N) + ' &#9662;'; });
+  $$('#ktour [data-k="play"]').forEach(function (b) { b.innerHTML = KT.paused ? '&#9654;' : '&#10074;&#10074;'; });
+}
+function ktClickUi(e) {
+  var b = e.target.closest('[data-k]');
+  e.stopPropagation();
+  if (!b) return;
+  var k = b.getAttribute('data-k');
+  if (b.tagName === 'SELECT') return;
+  if (k === 'blk') { if (!KT.on) return; if (KT.paused) ktResume(); else ktPause(); return; }
+  if (k === 'hide') { KT.hid = true; ktMenu(false); $('#ktour').classList.add('kt-min'); return; }
+  if (k === 'show') { KT.hid = false; $('#ktour').classList.remove('kt-min'); return; }
+  if (k === 'close') { ktFinish(false); return; }
+  if (k === 'play') { if (KT.paused) ktResume(); else ktPause(); return; }
+  if (k === 'next') { ktGoto(KT.i + 1); return; }
+  if (k === 'prev') { var j = KT.i - 1; while (j > 0 && KT.steps[j] && KT.steps[j].k === 'nav') j--; ktGoto(Math.max(0, j)); return; }
+  if (k === 'menu') { var m = $('#ktour .kt-menu'); ktMenu(!(m && m.classList.contains('on'))); return; }
+  if (k === 'jump') { ktJump(Number(b.getAttribute('data-n'))); return; }
+  if (k === 'cc') { KT.cc = !KT.cc; ktSave(); b.classList.toggle('off', !KT.cc); $('#ktour').classList.toggle('kt-nocc', !KT.cc); return; }
+  if (k === 'pclose') { $('#ktour').style.display = 'none'; return; }
+  if (k === 'plang') { KT.lang = b.getAttribute('data-v'); KT.vname = ''; ktSave(); ktPanel(); return; }
+  if (k === 'pspeed') { KT.speed = Number(b.getAttribute('data-v')); ktSave(); ktPanel(); return; }
+  if (k === 'pvoice') { KT.voice = b.getAttribute('data-v') === '1'; ktSave(); ktPanel(); return; }
+  if (k === 'pgo') { ktStart(ktScope()); return; }
+  if (k === 'ptxt') { ktDownloadScript(); return; }
+  if (k === 'psrt') { ktDownloadSrt(); return; }
+  if (k === 'prec') { ktRecord(); return; }
+}
+var _ktFin = ktFinish;
+ktFinish = function (done) {
+  try { if (KT.on && $('#modal .md') && !$('#modal .md.pol')) closeModal(); } catch (e) { }
+  KT.hid = false;
+  var r = $('#ktour'); if (r) r.classList.remove('kt-min');
+  return _ktFin(done);
+};
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && KT.on) ktFinish(false); });
+
+/* ---------- panel + MP4 download ---------- */
+function ktMp4Ok() { try { return typeof MediaRecorder !== 'undefined' && KT_MP4.some(function (t) { return MediaRecorder.isTypeSupported(t); }); } catch (e) { return false; } }
+function ktPanel() {
+  var r = ktDom(), pan = $('.kt-pan', r);
+  KT.hid = false; r.classList.remove('kt-min', 'kt-clean');
+  var loginMode = !S.role, pages = loginMode ? [] : ktNavPages(), keep = ktScope();
+  var vs = ktVoices().filter(ktVoiceFits), hasVoice = !!ktPickVoice() || !!(getBridge() && getBridge().speak);
+  var seg = function (k, list, cur) { return '<div class="kt-seg">' + list.map(function (x) { return '<button data-k="' + k + '" data-v="' + x[0] + '"' + (String(x[0]) === String(cur) ? ' class="on"' : '') + '>' + esc(x[1]) + '</button>'; }).join('') + '</div>'; };
+  pan.innerHTML = '<div class="kt-card"><div class="kt-ch"><b>&#9654; ' + esc(ktU('title')) + '</b><small>' + esc(ktU('sub')) + '</small><button class="x" data-k="pclose">&times;</button></div><div class="kt-cb">' +
+    '<label class="l">' + esc(ktU('lang')) + '</label>' + seg('plang', KT_LANGS, KT.lang) +
+    '<label class="l">' + esc(ktU('speed')) + '</label>' + seg('pspeed', KT_SPEEDS.map(function (s) { return [s, s + 'x']; }), KT.speed) +
+    '<label class="l">' + esc(ktU('voice')) + '</label>' + seg('pvoice', [['1', ktU('on')], ['0', ktU('off')]], KT.voice ? '1' : '0') +
+    (KT.voice && vs.length > 1 ? '<select data-k="pvname" style="margin-top:8px"><option value="">' + esc(ktU('auto')) + '</option>' + vs.map(function (v) { return '<option value="' + esc(v.name) + '"' + (v.name === KT.vname ? ' selected' : '') + '>' + esc(v.name + ' (' + v.lang + ')') + '</option>'; }).join('') + '</select>' : '') +
+    '<div class="kt-warn" style="display:' + (KT.voice && !hasVoice ? 'block' : 'none') + '">' + esc(ktU('novoice')) + '</div>' +
+    '<label class="l">' + esc(ktU('section')) + '</label><select data-k="pscope">' + (loginMode ? '<option value="">' + esc(ktU('login')) + '</option>' :
+      '<option value="">' + esc(ktU('full')) + '</option>' + pages.map(function (p, i) { return '<option value="' + esc(p.p) + '"' + (keep === p.p ? ' selected' : '') + '>' + (i + 1) + '. ' + esc(p.label) + '</option>'; }).join('')) + '</select>' +
+    '<button class="kt-go" data-k="pgo">' + esc(ktU('start')) + '</button>' +
+    '<div class="kt-dl"><button class="w mp4" data-k="prec">' + esc(ktU('rec')) + '</button><button data-k="ptxt">' + esc(ktU('script')) + '</button><button data-k="psrt">' + esc(ktU('srt')) + '</button></div>' +
+    '<div class="kt-note">' + esc(ktMp4Ok() ? ktU('mp4ok') : ktU('mp4no')) + '</div>' +
+    '<div class="kt-note">' + esc(ktU('tip')) + '</div></div></div>';
+  r.style.display = ''; pan.style.display = '';
+  $('.kt-bar', r).style.display = 'none'; $('.kt-blk', r).style.display = 'none';
+}
+async function ktRecord() {
+  var md = navigator.mediaDevices;
+  if (!md || !md.getDisplayMedia || typeof MediaRecorder === 'undefined' || getBridge()) { toast(ktU('norec'), true); return; }
+  $('#ktour').style.display = 'none';
+  if (!(await ask(ktU('recHow'), 'OK'))) { ktPanel(); return; }
+  var stream;
+  try { stream = await md.getDisplayMedia({ video: { frameRate: 30 }, audio: true, preferCurrentTab: true, selfBrowserSurface: 'include', surfaceSwitching: 'exclude' }); }
+  catch (e) { ktPanel(); return; }
+  var all = KT_MP4.concat(['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']);
+  var mime = all.filter(function (t) { try { return MediaRecorder.isTypeSupported(t); } catch (e) { return false; } })[0] || '';
+  var rec;
+  try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 2500000 } : undefined); }
+  catch (e) { stream.getTracks().forEach(function (t) { t.stop(); }); toast(ktU('norec'), true); return; }
+  var chunks = [];
+  rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) chunks.push(ev.data); };
+  rec.onstop = function () {
+    stream.getTracks().forEach(function (t) { t.stop(); });
+    var r0 = $('#ktour'); if (r0) r0.classList.remove('kt-recon', 'kt-clean');
+    var mt = rec.mimeType || mime || 'video/webm', ext = /mp4/.test(mt) ? 'mp4' : 'webm';
+    if (chunks.length) {
+      ktFile(ktFileName(ext), mt, new Blob(chunks, { type: mt }));
+      if (ext === 'mp4') toast(ktU('saved')); else toast(ktU('mp4no'), true);
+    }
+    KT.rec = null;
+  };
+  stream.getVideoTracks().forEach(function (t) { t.addEventListener('ended', function () { ktRecStop(); }); });
+  KT.rec = rec;
+  await ktSleep(400);
+  rec.start(1000);
+  $('#ktour').classList.add('kt-clean');   /* player is hidden in the video */
+  if (ktStart(ktScope())) { $('#ktour').classList.add('kt-recon'); KT.t0 = Date.now(); }
+  else ktRecStop();
+}
+function ktDownloadScript() {
+  var out;
+  if (KT.log.length && KT.logLang === KT.lang) out = KT.log.map(function (c) { return '- ' + c.t; }).join('\n');
+  else out = ktStaticLines().map(function (x) { return x.h ? '\n=== ' + x.h + ' ===' : '- ' + x.t; }).join('\n');
+  ktFile(ktFileName('txt'), 'text/plain;charset=utf-8', out.trim() + '\n');
+}
+/* ===================== END GUIDE V2 ===================== */
+/* ===================== GUIDE V3: VLC-style player, one-tap MP4, English UI ===================== */
+(function () {
+  /* 1. English interface text (narration languages stay as they are) */
+  var UI = {
+    title: 'App Guide', sub: 'Step-by-step video guide with voice and captions',
+    lang: 'Language', speed: 'Speed', voice: 'Voice', on: 'On', off: 'Off', auto: 'Auto',
+    section: 'What do you want to see?', full: 'Full guide', login: 'Sign-in guide',
+    start: '\u25B6  Start guide', script: '\u2B07 Script (.txt)', srt: '\u2B07 Captions (.srt)',
+    rec: '\u2B07 Download video (MP4)',
+    tip: 'Tip: tap the screen during the guide to pause. While paused you can try things yourself.',
+    novoice: 'No voice for this language was found in this browser. Captions will still play. Open the portal in Chrome for voice.',
+    norec: 'Video download works only in Chrome, Edge or Safari on a computer. In the Android app, use your phone\'s screen recorder.',
+    recHow: '', paused: '\u23F8 Paused. You can try it yourself. Press \u25B6 to continue.',
+    policy: 'Please read and accept the leave policy first, then start the guide.',
+    intro: 'Intro', end: 'End', saved: 'Video downloaded.',
+    mp4ok: 'One tap: allow "This tab" in the browser prompt. The guide then runs by itself and the MP4 downloads when it ends. Tip: choose 2x speed to finish sooner.',
+    mp4no: 'This browser cannot save MP4 directly, so you will get WebM. Use Chrome or Edge 126+ (or Safari) for MP4.'
+  };
+  ['hinglish', 'hindi', 'english'].forEach(function (k) { KT_TX[k].ui = Object.assign({}, UI); });
+  KT_LANGS = [['english', 'English'], ['hinglish', 'Hinglish'], ['hindi', 'Hindi']];
+  try { if (!localStorage.getItem('kt_pref')) KT.lang = 'english'; } catch (e) { }
+
+  /* 2. VLC-style bar */
+  ktBarHtml = function () {
+    var sp = KT_SPEEDS.map(function (s) { return '<option value="' + s + '"' + (s === KT.speed ? ' selected' : '') + '>' + s + 'x</option>'; }).join('');
+    var lg = KT_LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === KT.lang ? ' selected' : '') + '>' + esc(l[1]) + '</option>'; }).join('');
+    return '<div class="vl-seek" data-k="seek" title="Seek"><i class="vl-fill"></i></div>' +
+      '<div class="vl-row"><div class="vl-t">' +
+      '<button data-k="prev" title="Previous">&#9198;</button>' +
+      '<button data-k="play" class="pri" title="Play / Pause">' + (KT.paused ? '&#9654;' : '&#10074;&#10074;') + '</button>' +
+      '<button data-k="next" title="Next">&#9197;</button>' +
+      '<span class="kt-ct" data-k="menu" title="Steps"></span></div>' +
+      '<div class="vl-o"><select data-k="speed" title="Speed">' + sp + '</select><select data-k="lang" title="Language">' + lg + '</select>' +
+      '<button data-k="cc" class="cc' + (KT.cc ? '' : ' off') + '" title="Captions">CC</button>' +
+      '<span class="kt-rec"><i></i>REC</span>' +
+      '<button data-k="hide" title="Hide player">&#8964;</button><button data-k="close" title="Stop">&#9209;</button></div></div>';
+  };
+  var _cnt = ktCounter;
+  ktCounter = function () {
+    _cnt();
+    var f = $('#ktour .vl-fill'); if (!f) return;
+    var n = ktCurN(), N = KT.pages.length || 1, p = n < 0 ? 100 : n === 0 ? 2 : (n / N) * 100;
+    f.style.width = Math.max(2, Math.min(100, p)) + '%';
+  };
+  var _clk = ktClickUi;
+  ktClickUi = function (e) {
+    var s = e.target.closest && e.target.closest('[data-k="seek"]');
+    if (s) {
+      e.stopPropagation();
+      var r = s.getBoundingClientRect(), N = KT.pages.length;
+      ktJump(Math.max(0, Math.min(N, Math.round(((e.clientX - r.left) / r.width) * N))));
+      return;
+    }
+    return _clk(e);
+  };
+
+  /* 3. One-tap MP4 download (no popup, player hidden in the video, saves itself at the end) */
+  ktRecord = async function () {
+    var md = navigator.mediaDevices;
+    if (!md || !md.getDisplayMedia || typeof MediaRecorder === 'undefined' || getBridge()) { toast(ktU('norec'), true); return; }
+    var scope = ktScope();
+    $('#ktour').style.display = 'none';
+    var stream;
+    try { stream = await md.getDisplayMedia({ video: { frameRate: 30 }, audio: true, preferCurrentTab: true, selfBrowserSurface: 'include', surfaceSwitching: 'exclude' }); }
+    catch (e) { ktPanel(); return; }
+    var all = KT_MP4.concat(['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']);
+    var mime = all.filter(function (t) { try { return MediaRecorder.isTypeSupported(t); } catch (e) { return false; } })[0] || '';
+    var rec;
+    try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 2500000 } : undefined); }
+    catch (e) { stream.getTracks().forEach(function (t) { t.stop(); }); toast(ktU('norec'), true); return; }
+    var chunks = [];
+    rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) chunks.push(ev.data); };
+    rec.onstop = function () {
+      stream.getTracks().forEach(function (t) { t.stop(); });
+      var r0 = $('#ktour'); if (r0) r0.classList.remove('kt-recon', 'kt-clean');
+      var mt = rec.mimeType || mime || 'video/webm', ext = /mp4/.test(mt) ? 'mp4' : 'webm';
+      if (chunks.length) {
+        ktFile(ktFileName(ext), mt, new Blob(chunks, { type: mt }));
+        toast(ext === 'mp4' ? ktU('saved') : ktU('mp4no'), ext !== 'mp4');
+      }
+      KT.rec = null;
+    };
+    stream.getVideoTracks().forEach(function (t) { t.addEventListener('ended', function () { ktRecStop(); }); });
+    KT.rec = rec;
+    await ktSleep(350);
+    rec.start(1000);
+    $('#ktour').classList.add('kt-clean');
+    if (ktStart(scope)) { $('#ktour').classList.add('kt-recon'); KT.t0 = Date.now(); }
+    else ktRecStop();
+  };
+
+  /* 4. Styling */
+  var st = document.createElement('style');
+  st.textContent =
+    '#ktour .kt-bar{left:0;right:0;bottom:0;transform:none;max-width:none;width:100%;display:block;padding:0;border-radius:0;background:linear-gradient(180deg,#2b2b2b,#161616);color:#fff;box-shadow:0 -6px 24px rgba(0,0,0,.5);gap:0}' +
+    '#ktour .vl-seek{position:relative;height:14px;cursor:pointer;background:#3a3a3a;margin:0}' +
+    '#ktour .vl-seek::before{content:"";position:absolute;left:0;right:0;top:5px;height:4px;background:#555}' +
+    '#ktour .vl-fill{position:absolute;left:0;top:5px;height:4px;width:2%;background:linear-gradient(90deg,#ff8800,#ffb347);transition:width .3s}' +
+    '#ktour .vl-fill::after{content:"";position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:#ff8800;box-shadow:0 0 0 2px #fff3}' +
+    '#ktour .vl-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px calc(8px + env(safe-area-inset-bottom));flex-wrap:wrap}' +
+    '#ktour .vl-t,#ktour .vl-o{display:flex;align-items:center;gap:6px}' +
+    '#ktour .kt-bar button,#ktour .kt-bar select{height:36px;min-width:36px;border:0;background:#3b3b3b;color:#fff;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer;padding:0 10px}' +
+    '#ktour .kt-bar button:hover,#ktour .kt-bar select:hover{background:#4a4a4a}' +
+    '#ktour .kt-bar button.pri{background:#ff8800;color:#1a1000;min-width:46px;border-radius:50%;height:42px;width:42px;padding:0}' +
+    '#ktour .kt-bar button.cc.off{opacity:.45}' +
+    '#ktour .kt-bar select{font-size:13px;padding:0 6px}' +
+    '#ktour .kt-bar .kt-ct{color:#ddd;font-size:13px;padding:0 8px;min-width:64px}' +
+    '#ktour .kt-cap{bottom:96px}' +
+    '#ktour .kt-menu{bottom:100px;background:#222;color:#fff}' +
+    '#ktour .kt-menu a{color:#ddd}#ktour .kt-menu a:hover,#ktour .kt-menu a.on{background:#ff8800;color:#1a1000}#ktour .kt-menu .h{color:#999}' +
+    '#ktour .kt-mini{background:#222}#ktour .kt-mini button{background:#3b3b3b;color:#fff;border:0}#ktour .kt-mini button.pri{background:#ff8800;color:#1a1000}' +
+    '@media(max-width:760px){' +
+    '#ktour .kt-bar{left:8px;right:8px;width:auto;bottom:calc(86px + env(safe-area-inset-bottom));border-radius:14px;overflow:hidden}' +
+    '#ktour .vl-row{padding:6px 10px 8px;gap:6px}' +
+    '#ktour .vl-t{flex:1}#ktour .vl-o{width:100%;justify-content:space-between}' +
+    '#ktour .vl-o select{flex:1;min-width:0}' +
+    '#ktour .kt-cap{bottom:calc(210px + env(safe-area-inset-bottom));font-size:15px}' +
+    '#ktour .kt-menu{bottom:calc(205px + env(safe-area-inset-bottom))}' +
+    '#ktour .kt-pan{align-items:flex-end;padding:0}' +
+    '#ktour .kt-card{max-width:none;border-radius:22px 22px 0 0;max-height:90vh}' +
+    '#ktour .kt-seg button{min-width:44px}' +
+    '}';
+  document.head.appendChild(st);
+})();
+/* ===================== END GUIDE V3 ===================== */
+
+/* ===================== GUIDE V3.1: caption placement + compact mobile bar ===================== */
+(function () {
+  /* clean caption text: spaces between elements, no raw dumps */
+  ktTxt = function (el) {
+    var t = (el && (el.innerText != null ? el.innerText : el.textContent)) || '';
+    return t.replace(/\s+/g, ' ').trim();
+  };
+  KT_G.english.cards = 'This is one item from the list.';
+  KT_G.hinglish.cards = 'Yeh list ka ek item hai.';
+  KT_G.hindi.cards = 'यह लिस्ट का एक item है।';
+
+  /* caption always sits just above the player bar */
+  function vlCap() {
+    var r = $('#ktour'), c = $('#ktour .kt-cap'), b = $('#ktour .kt-bar');
+    if (!r || !c || !b) return;
+    var phone = window.innerWidth <= 760;
+    if (b.offsetHeight > 0 && getComputedStyle(b).display !== 'none') {
+      c.style.bottom = Math.round(window.innerHeight - b.getBoundingClientRect().top + 8) + 'px';
+    } else {
+      c.style.bottom = (phone ? (r.classList.contains('kt-clean') ? 100 : 150) : 24) + 'px';
+    }
+  }
+  var _pl = ktPlace;
+  ktPlace = function () { _pl(); vlCap(); };
+
+  var st = document.createElement('style');
+  st.textContent =
+    /* subtitle-style caption */
+    '#ktour .kt-cap{background:rgba(10,10,10,.72);border-radius:12px;padding:7px 14px;font-size:14.5px;font-weight:500;line-height:1.4;text-shadow:0 1px 2px #000;text-align:center}' +
+    '@media(max-width:760px){#ktour .kt-cap{left:10px!important;right:10px!important;transform:none!important;max-width:none!important;width:auto}}' +
+    '@media(min-width:761px){#ktour .kt-cap{font-size:17px}}' +
+    /* compact player on phone (beats the app\'s 50px form controls) */
+    '@media(max-width:760px){' +
+    '#ktour .kt-bar{left:8px;right:8px;bottom:calc(84px + env(safe-area-inset-bottom));border-radius:16px}' +
+    '#ktour .kt-bar select{min-height:34px!important;height:34px!important;border-radius:8px!important;padding:0 8px!important;font-size:13px!important;background:#3b3b3b!important;color:#fff!important;border:0!important}' +
+    '#ktour .kt-bar button{min-height:0!important;height:34px!important;min-width:34px!important;border-radius:8px}' +
+    '#ktour .kt-bar button.pri{height:40px!important;width:40px!important;border-radius:50%}' +
+    '#ktour .vl-row{padding:4px 8px 6px;gap:4px}' +
+    '#ktour .vl-o{gap:6px}' +
+    '#ktour .kt-bar .kt-ct{min-width:0;font-size:12px;padding:0 6px}' +
+    '}';
+  document.head.appendChild(st);
+})();
+/* ===================== END GUIDE V3.1 ===================== */
+
+/* ===== GUIDE V3.2: remove MP4 download button ===== */
+(function () {
+  var st = document.createElement('style');
+  st.textContent =
+    '#ktour .kt-dl button.mp4{display:none!important}' +
+    '#ktour .kt-dl + .kt-note{display:none!important}';
+  document.head.appendChild(st);
+  ktRecord = function () { };
+})();
+/* ===== END GUIDE V3.2 ===== */
+
 /* ---------- boot ---------- */
 setTimeout(function () {   // decorative font loads after the page is already visible
   try { var fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap'; document.head.appendChild(fl); } catch (e) { }
