@@ -35,10 +35,45 @@ function adminExtraList_(ctx, p) {
   return plain_(Object.assign(nav, { enabled: extraOn_(), list: rows.map(extraOut_), total: total }));
 }
 
-/** Create: { empId, date, amount, note }.  Edit: { eid, amount, note } (employee and date stay fixed). */
+/** One day's pay: payslip salary of that month / Settings > Payslip Day Basis. */
+function extraRate_(ctx, empId, d) {
+  const list = adminPayslipList_(ctx, { month: iso_(d).slice(0, 7) });
+  const row = ((list && list.rows) || []).filter(r => String(r.empId) === String(empId))[0];
+  const salary = row ? Number(row.salary) || 0 : 0;
+  if (!(salary > 0)) {
+    fail_(list && list.salErr ? 'Salary could not be read: ' + list.salErr : 'No salary found for this employee. Choose Manual and type the amount.');
+  }
+  const base = S_('PAYSLIP_DAY_BASIS') === 'MONTH_DAYS' ? new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate() : 30;
+  const rate = r2_(salary / base);
+  return { rate: rate, text: 'Salary Rs ' + salary + ' / ' + base + ' days = Rs ' + rate.toFixed(2) };
+}
+
+function adminExtraRate_(ctx, p) {
+  extraNeed_(ctx);
+  const id = String(p.empId || '').trim(), d = parseYmd_(p.date);
+  if (!id || !getEmpById_(id)) fail_('Please choose the employee.');
+  if (!d) fail_('Please choose the date.');
+  return extraRate_(ctx, id, d);
+}
+
+/** Create: { empId, date, mode, amount, note }.  Edit: { eid, mode, amount, note } (employee and date stay fixed). */
 function adminExtraSave_(ctx, p) {
   extraNeed_(ctx);
-  const amount = r2_(Number(p.amount));
+  let amount = r2_(Number(p.amount)), rateText = '';
+  if (p.mode === 'FIXED') {   // the server calculates the amount itself
+    let id = String(p.empId || '').trim(), d = parseYmd_(p.date);
+    if (p.eid) {
+      const old = readWhere_('EXW', 'Extra ID', String(p.eid))[0];
+      if (!old) fail_('Entry not found.');
+      id = String(old['Employee ID']);
+      d = old['Date'];
+    }
+    if (!id) fail_('Please choose an Active employee.');
+    if (!(d instanceof Date)) fail_('Please choose the date.');
+    const r = extraRate_(ctx, id, d);
+    amount = r.rate;
+    rateText = 'Fixed rate: ' + r.text;
+  }
   if (!(amount > 0) || amount > 1000000) fail_('Enter the extra work amount for the day (more than 0).');
   const note = String(p.note || '').trim().slice(0, 300);
   let msg = '';
@@ -49,7 +84,7 @@ function adminExtraSave_(ctx, p) {
       if (String(cur['Voided']) === 'Yes') fail_('This entry is voided.');
       attAssertOpen_(iso_(cur['Date']));
       updateObj_('EXW', cur._row, { 'Amount': amount, 'Note': note });
-      log_(ctx, 'EXTRA_WORK_EDITED', 'PAYSLIP', String(cur['Extra ID']), 'Rs ' + cur['Amount'], 'Rs ' + amount, note, 'SUCCESS');
+      log_(ctx, 'EXTRA_WORK_EDITED', 'PAYSLIP', String(cur['Extra ID']), 'Rs ' + cur['Amount'], 'Rs ' + amount, [rateText, note].filter(Boolean).join(' | '), 'SUCCESS');
       msg = 'Entry updated.';
       return;
     }
@@ -66,7 +101,7 @@ function adminExtraSave_(ctx, p) {
     const xid = uid_('EW'), now = new Date();
     appendMany_('EXW', [{ 'Extra ID': xid, 'Date': d, 'Employee ID': id, 'Employee Name': e['Employee Name'], 'Amount': amount,
       'Note': note, 'Recorded By': String(ctx.email || ''), 'Created At': now }]);
-    log_(ctx, 'EXTRA_WORK_RECORDED', 'PAYSLIP', xid, '', 'Rs ' + amount + ' on ' + ymd, id + (note ? ' - ' + note : ''), 'SUCCESS');
+    log_(ctx, 'EXTRA_WORK_RECORDED', 'PAYSLIP', xid, '', 'Rs ' + amount + ' on ' + ymd, [id, rateText, note].filter(Boolean).join(' | '), 'SUCCESS');
     msg = 'Extra work of Rs ' + inr_(amount) + ' saved for ' + e['Employee Name'] + ' (' + dmy_(d) + ').';
   });
   ledgerQueue_();
