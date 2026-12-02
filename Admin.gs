@@ -1,7 +1,7 @@
 /**
  * FILE 4 of 5: Admin.gs
  * Admin API (every function here is reachable only through apiAdmin, which checks the session on every call).
- * Dashboard, applications, approval, manual leave, employees, balances, unauthorized leave, Diwali bonus, holidays,
+ * Dashboard, applications, approval, manual leave, employees, balances, unauthorized leave, festival bonus, holidays,
  * settings, admins, system log.
  */
 
@@ -51,10 +51,10 @@ function adminDashboard_(ctx, p) {
   const t = today_(), tIso = iso_(t);
   const onLeave = allApps.filter(a => a['Status'] === 'APPROVED' && iso_(a['From Date']) <= tIso && tIso <= iso_(a['To Date']))
     .map(a => ({ id: a['Employee ID'], name: a['Employee Name'], type: a['Leave Type'] }));
-  let diwali = null;
+  let festival = null;
   const cutoff = parseYmd_(S_('BONUS_CUTOFF_DATE'));
-  if (cutoff) { const m = lapsedBeforeCutoff_(led, SN_('BONUS_YEAR'), cutoff); diwali = r2_(Object.keys(m).reduce((s, k) => s + m[k], 0)); }
-    // ---- employee cards: used / CL lapsed (till Diwali cutoff) / balances ----
+  if (cutoff) { const m = lapsedBeforeCutoff_(led, SN_('BONUS_YEAR'), cutoff); festival = r2_(Object.keys(m).reduce((s, k) => s + m[k], 0)); }
+    // ---- employee cards: used / CL lapsed (till festival bonus cutoff) / balances ----
   const cardStatus = p.status || 'APPROVED';
   const dFrom = p.fromDate || '', dTo = p.toDate || '';
   const usedBy = {};
@@ -90,7 +90,7 @@ function adminDashboard_(ctx, p) {
     year: y, years: Object.keys(years).map(Number).sort(),
     cards: {
       employees: emps.filter(e => e['Status'] === 'Active').length, applications: apps.length, pending: status.PENDING, approved: status.APPROVED,
-      rejected: status.REJECTED, clUsed: r2_(clUsed), slUsed: r2_(slUsed), onLeave: onLeave.length, diwaliCl: diwali,
+      rejected: status.REJECTED, clUsed: r2_(clUsed), slUsed: r2_(slUsed), onLeave: onLeave.length, festivalCl: festival,
       unauthorized: readAll_('UNA').filter(u => u['Incident Date'] instanceof Date && u['Incident Date'].getFullYear() === y).length
     },
     status: status, monthly: monthly, typeDist: typeDist, empCards: empCards, cutoffSet: !!cutoff,
@@ -400,7 +400,7 @@ function adminDeleteUnauthorized_(ctx, p) {
   });
   return { message: msg };
 }
-/* ================= DIWALI BONUS ================= */
+/* ================= FESTIVAL BONUS ================= */
 function bonusAllowed_(ctx) {
   return ctx.adminRole === 'OWNER' || SB_('BONUS_ADMIN_VIEW');
 }
@@ -423,7 +423,7 @@ function bonusOut_(b) {
 
 
 function adminBonusSave_(ctx, p) {
-    if (!bonusAllowed_(ctx)) fail_('Diwali Bonus details are restricted to the Owner admin.');
+    if (!bonusAllowed_(ctx)) fail_('Festival Bonus details are restricted to the Owner admin.');
   withLock_(() => {
     const y = Number(p.year);
     const b = readAll_('BON').filter(r => Number(r['Bonus Year']) === y && String(r['Employee ID']) === String(p.employeeId))[0];
@@ -473,7 +473,7 @@ function adminGetSettings_(ctx) {
   const cur = settingsMap_();
   return plain_({
     canEditAccess: ctx.adminRole === 'OWNER',
-    items: defaultSettings_().filter(d => d[3] !== 'hidden').map(d => ({ group: d[0], key: d[1], value: cur[d[1]] === undefined ? d[2] : cur[d[1]], type: d[3], desc: d[4], locked: (d[0] === 'Admin Access' || d[0] === 'KE Employment' || d[1] === 'BONUS_ADMIN_VIEW' || d[1] === 'PAYSLIP_ADMIN_VIEW') && ctx.adminRole !== 'OWNER' }))
+    items: defaultSettings_().filter(d => d[3] !== 'hidden').map(d => ({ group: d[0], key: d[1], value: cur[d[1]] === undefined ? d[2] : cur[d[1]], type: d[3], desc: d[4], locked: (d[0] === 'Admin Access' || d[1] === 'TIMEZONE' || d[1] === 'BONUS_ADMIN_VIEW' || d[1] === 'PAYSLIP_ADMIN_VIEW') && ctx.adminRole !== 'OWNER' }))
   });
 }
 function normSetting_(d, raw) {
@@ -492,9 +492,21 @@ function normSetting_(d, raw) {
   }
   if (type === 'bool') { v = v.toUpperCase(); if (v !== 'TRUE' && v !== 'FALSE') fail_('"' + key + '" must be Yes/No.'); return v; }
   if (type.indexOf('select:') === 0) { if (type.slice(7).split('|').indexOf(v) < 0) fail_('Invalid choice for "' + key + '".'); return v; }
+  if (type === 'multiday') {
+    const names = v.split(',').map(x => x.trim()).filter(x => x);
+    if (!names.length) fail_('Choose at least one weekly off day.');
+    if (!names.every(x => DOW_.indexOf(x) > -1)) fail_('Invalid day for "' + key + '".');
+    return DOW_.filter(x => names.indexOf(x) > -1).join(',');
+  }
   if (type === 'date') { if (v !== '' && !parseYmd_(v)) fail_('"' + key + '" must be a valid date.'); return v; }
   if (type === 'time') { if (!/^([01]?\d|2[0-3]):[0-5]\d$/.test(v)) fail_('Time must be HH:mm (24-hour).'); return v.length === 4 ? '0' + v : v; }
+  if (key === 'TIMEZONE') {
+    try { Utilities.formatDate(new Date(), v, 'yyyy'); } catch (e) { fail_('"' + v + '" is not a valid time zone name. Example: Asia/Kolkata.'); }
+    return v;
+  }
+  if (key === 'EMP_ID_PREFIX') { v = v.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (!v) fail_('The Employee ID prefix needs letters or numbers.'); return v; }
   if (type === 'emails') {
+    if (v === '' && key === 'ADMIN_NOTIFICATION_EMAIL') return '';
     const l = v.split(/[,;]/).map(s => s.trim()).filter(x => x);
     if (!l.length || !l.every(isEmail_)) fail_('Enter one or more valid email addresses separated by commas.');
     return l.join(', ');
@@ -514,7 +526,7 @@ function adminSaveSettings_(ctx, p) {
     const d = defs[k];
     if (!d) fail_('Unknown setting.');
     if (d[3] === 'readonly' || d[3] === 'hidden') fail_('"' + k + '" cannot be changed.');
-    if ((d[0] === 'Admin Access' || d[0] === 'KE Employment') && ctx.adminRole !== 'OWNER') fail_('Only the Owner admin can change this setting.');
+    if ((d[0] === 'Admin Access' || k === 'TIMEZONE') && ctx.adminRole !== 'OWNER') fail_('Only the Owner admin can change this setting.');
         if ((k === 'BONUS_ADMIN_VIEW' || k === 'PAYSLIP_ADMIN_VIEW') && ctx.adminRole !== 'OWNER') fail_('Only the Owner admin can change this setting.');
     clean[k] = normSetting_(d, ch[k]);
   });
@@ -532,6 +544,10 @@ function adminSaveSettings_(ctx, p) {
     });
     resetSettingsCache_();
   });
+  if (changed.indexOf('TIMEZONE') > -1) {
+    try { ss_().setSpreadsheetTimeZone(clean['TIMEZONE']); } catch (e) { /* the project time zone must also be changed in Apps Script settings */ }
+    _FASTTZ = null; clearSpeedCache_();
+  }
   if (changed.indexOf('DAILY_REMINDER_ENABLED') > -1 || changed.indexOf('DAILY_REMINDER_HOUR') > -1) createTriggers_();
   return { message: changed.length ? changed.length + ' setting(s) saved.' : 'No changes were made.', changed: changed };
 }
@@ -633,10 +649,12 @@ function purgeRows_(key, col, value) {
 }
 
 
+/** Editor-only: restarts Employee ID numbering. Works only when there are no employees at all. */
 function resetEmployeeIdCounter() {
   assertOwnerRun_();
   if (readAll_('EMP').length > 0) throw new Error('Employees still exist. Delete them first.');
-  PropertiesService.getScriptProperties().deleteProperty('MAXID_EMP');
+  const props = PropertiesService.getScriptProperties();
+  Object.keys(props.getProperties()).forEach(k => { if (k === 'MAXID_EMP' || k.indexOf('EMPSEQ_') === 0) props.deleteProperty(k); });
 }
 function adminDeleteAdmin_(ctx, p) {
   needOwner_(ctx);
