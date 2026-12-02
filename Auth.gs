@@ -1,4 +1,4 @@
- /**
+/**
  * FILE 2 of 5: Auth.gs   (v2 - password login for Admin AND Employee, NO email needed)
  *
  * HOW LOGIN WORKS NOW
@@ -222,7 +222,7 @@ function issueSetupCode_(id, minutes) {
 function sendSecMail_(to, name, subject, htmlLines) {
   try {
     if (!isEmail_(to)) return false;
-    const co = S_('COMPANY_NAME') || 'Kisan Enterprises';
+    const co = S_('COMPANY_NAME') || 'EMS';
     const body = '<div style="font-family:Arial,sans-serif;font-size:14px;color:#1f2d3a;max-width:520px">' +
       '<p>Hello ' + esc_(name) + ',</p>' + htmlLines.map(l => '<p>' + l + '</p>').join('') +
       '<p style="color:#667788;font-size:12px">' + esc_(co) + ' - Employee Management Portal. This is an automatic message, please do not reply.</p></div>';
