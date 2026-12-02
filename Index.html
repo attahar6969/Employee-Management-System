@@ -4,7 +4,7 @@
 <base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kisan Enterprises - Employee Management</title>
+<title><?= company ?> - Employee Management</title>
 <style>
 :root{--navy:#0f3d5e;--navy2:#165a8a;--bg:#f2f5f9;--line:#dbe3ec;--txt:#1f2d3a;--mut:#667788;--ok:#1b8a4b;--okb:#e4f5ea;--warn:#a86a00;--warnb:#fff3d6;--bad:#c0392b;--badb:#fdeaea;--gry:#6b7785;--gryb:#eceff3}
 *{box-sizing:border-box}
@@ -206,11 +206,11 @@ th.num{text-align:right}
 td.num,th.num{white-space:nowrap;padding-right:14px}
 .md .mw{margin-bottom:14px}
 .md td{vertical-align:middle}
-/* centered data tables (Balances & Diwali Bonus) */
+/* centered data tables (Balances & Festival Bonus) */
 @media(min-width:761px){
   .cn th,.cn td{vertical-align:middle;text-align:center}
   .cn th:first-child,.cn td:first-child{text-align:left}
-  .cn.bn th:nth-child(8),.cn.bn td:nth-child(8){text-align:left}   /* Remarks in Diwali table */
+  .cn.bn th:nth-child(8),.cn.bn td:nth-child(8){text-align:left}   /* Remarks in Festival bonus table */
   .cn td{padding-top:12px;padding-bottom:12px}
   .cn td.num,.cn th.num{text-align:center;padding-right:10px}
   .cn .btn.sm{min-width:84px}
@@ -364,6 +364,11 @@ tr.flr td:first-child{box-shadow:inset 4px 0 0 #c0392b}
 .pn-fb{text-align:center;color:#fff;padding:16px}.pn-fb .hint{color:#cfe0ef}.pn-fi{font-size:40px}
 .pn-con{font-size:12px;color:var(--mut);background:var(--bg);border-radius:8px;padding:9px 12px;margin-top:4px}
 .pn-file{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.edp{background:#eef5fb;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 12px}
+.edp-t{display:flex;justify-content:space-between;font-size:13px;color:var(--navy);margin-bottom:6px}
+.edp-bar{height:8px;background:#dbe3ec;border-radius:6px;overflow:hidden}
+.edp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--navy2),#e0a100);border-radius:6px;transition:width .3s ease}
+.edp.ok .edp-bar i{background:var(--ok)}
 .pn-lb{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-align:center}
 .md.pn .mf{flex-wrap:wrap}.md.pn .mf .btn{min-height:48px}.md.pn .pn-main{flex:1 1 100%;order:-1}
 @media(max-width:760px){.md.pn{display:flex;flex-direction:column;height:100vh;height:100dvh}.md.pn .mb{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}.md.pn .mf{padding-bottom:calc(12px + env(safe-area-inset-bottom))}.md.pn .mf .btn{flex:1}}
@@ -1193,7 +1198,7 @@ nav#nav a.sub.show{display:flex;align-items:center}
 .pc-go{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--navy2)}
 .pc-w{margin-top:8px;font-size:11.5px;color:var(--warn);background:var(--warnb);border-radius:8px;padding:4px 9px}
 @media(max-width:760px){.pc-top{flex-direction:column;align-items:stretch}.pc-top .cal-nav{justify-content:space-between}}
-/* ===== DIWALI BONUS (bz) ===== */
+/* ===== FESTIVAL BONUS (bz) ===== */
 .bar input[type=number],.bar select{min-height:42px}
 .bz-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}
 .bz{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0}
@@ -2577,9 +2582,29 @@ body:has(.ov) #fldFab{display:none}
 #ktour.kt-min .kt-mini{display:flex}
 #ktour.kt-clean .kt-bar,#ktour.kt-clean .kt-mini,#ktour.kt-clean .kt-menu,#ktour.kt-clean .kt-pnote{display:none!important}
 #ktour .kt-dl button.mp4{background:#1b8a4b;color:#fff;border-color:#1b8a4b;height:48px;font-size:15px}
+/* ===== DEMO LOGIN BOX ===== */
+.demo{margin-top:16px;border:1px dashed #9cc4e4;background:#f3f8fd;border-radius:12px;padding:12px}
+.demo-h{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--navy);margin-bottom:8px}
+.demo-r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.demo-r:first-of-type{border-top:0}
+.demo-r b{display:block;color:var(--navy);font-size:13px}
+.demo-r span{display:block;font-size:12.5px;color:var(--mut);word-break:break-all;user-select:text;-webkit-user-select:text}
+.demo-r .btn{flex-shrink:0}
+@media(max-width:760px){
+  body .demo{background:rgba(255,255,255,.08);border-color:rgba(240,207,122,.55)}
+  body .demo-h{color:#f0cf7a}
+  body .demo-r{border-top-color:rgba(255,255,255,.14)}
+  body .demo-r b{color:#fff}
+  body .demo-r span{color:#b8cbdd}
+}
+/* ===== PASSPORT PHOTO AVATARS ===== */
+.hasph{padding:0!important;overflow:hidden}
+.hasph img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;border-radius:inherit}
+.sav{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;overflow:hidden;flex-shrink:0;border:2px solid rgba(255,255,255,.6)}
+.sav img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 </style>
 </head>
-<body data-company="Kisan Enterprises">
+<body data-company="<?= company ?>" data-tz="<?= tz ?>">
 <div id="prog"></div>
 <div id="boot">Loading...</div>
 <div id="app"></div>
@@ -2588,10 +2613,11 @@ body:has(.ov) #fldFab{display:none}
 <script>
 (function () {
 'use strict';
-var CO = document.body.getAttribute('data-company') || 'Kisan Enterprises';
+var CO = document.body.getAttribute('data-company') || 'Employee Management';
+var TZ = document.body.getAttribute('data-tz') || 'Asia/Kolkata';   // company time zone from Settings
 (function () {
   if (typeof google !== 'undefined' && google.script && google.script.run) return;
-  var API_URL = 'https://script.google.com/macros/s/AKfycbw6l03eEOZ6QAVVHHdjry5RfTTpk47gnmqZnsXhJe1ik3pL1q8GQX9gUfl6oTF-4SByLw/exec';
+  var API_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';   // only used by the Android app (APK) build: paste the /exec URL of your own deployment here
   function go(kind, action, token, payload, h) {
     fetch(API_URL, { method: 'POST', body: JSON.stringify({ kind: kind, action: action, token: token, payload: payload }) })
       .then(function (r) { return r.json(); })
@@ -2681,7 +2707,7 @@ new MutationObserver(function () {
   if (moT) return;
   moT = requestAnimationFrame(function () {
     moT = 0;
-    ['main', 'modal'].forEach(function (id) { var r = document.getElementById(id); if (r) { labelCells(r); foldBars(r); liveSearch(r); dateFmt(r); } });
+    ['main', 'modal'].forEach(function (id) { var r = document.getElementById(id); if (r) { labelCells(r); foldBars(r); liveSearch(r); dateFmt(r); avApply(r); } });
   });
 }).observe(document.body, { childList: true, subtree: true });
 function fld(label, html, hint) { return '<label class="l">' + label + '</label>' + html + (hint ? '<div class="hint">' + hint + '</div>' : ''); }
@@ -2763,7 +2789,7 @@ function attRestore() {
 var FAST = {};
 var RD = { 'emp|home': 1, 'emp|applications': 1, 'emp|holidays': 1, 'emp|myLeaves': 1, 'adm|dashboard': 1, 'adm|listEmployees': 1, 'adm|listApplications': 1, 'adm|balanceSummary': 1, 'adm|listUnauthorized': 1, 'adm|bonusList': 1, 'adm|listHolidays': 1, 'adm|listAdmins': 1, 'adm|attList': 1, 'adm|attPending': 1, 'adm|attRegister': 1, 'adm|payslipList': 1, 'adm|salaryStatement': 1, 'adm|salaryDues': 1, 'emp|payslip': 1, 'emp|wageTracker': 1, 'emp|payAccList': 1, 'emp|attMonth': 1,  'adm|attFlags': 1 };
 var SOFT = { 'emp|home': 1, 'emp|applications': 1, 'adm|dashboard': 1, 'adm|listEmployees': 1, 'adm|listApplications': 1, 'adm|balanceSummary': 1, 'adm|attList': 1, 'adm|attPending': 1, 'adm|attRegister': 1, 'adm|attFlags': 1, 'adm|payslipList': 1, 'adm|salaryStatement': 1, 'adm|salaryDues': 1, 'emp|payslip': 1, 'emp|wageTracker': 1, 'emp|payAccList': 1, 'emp|attMonth': 1 };
-var RO = { 'adm|attDetail': 1, 'adm|salaryStatementPdf': 1, 'adm|payslip': 1, 'adm|payslipPdf': 1, 'adm|payslipAccess': 1, 'adm|payAccGet': 1, 'emp|payslipPdf': 1, 'adm|attPhoto': 1, 'emp|attToday': 1, 'emp|attPhoto': 1, 'emp|attCheck': 1, 'emp|fldToday': 1, 'emp|fldPhoto': 1, 'emp|fldSelfie': 1, 'emp|fldFormInfo': 1, 'emp|fldVisitSave': 1, 'emp|fldOdo': 1, 'emp|preview': 1, 'emp|notifyAdmin': 1, 'emp|ackPolicy': 1, 'emp|logout': 1, 'adm|logout': 1, 'adm|me': 1, 'adm|getApplication': 1, 'adm|getDocument': 1, 'adm|ledger': 1, 'adm|keList': 1, 'adm|keProfile': 1, 'adm|binList': 1, 'adm|listLog': 1, 'adm|bonusRules': 1, 'adm|keMigrationPreview': 1, 'adm|suggestPenalty': 1, 'adm|notifyEmployee': 1, 'adm|advList': 1, 'emp|payAccAdvList': 1, 'adm|fldVisits': 1, 'adm|fldVisit': 1, 'adm|fldPhoto': 1, 'adm|fldTrips': 1, 'adm|fldReqGet': 1, 'adm|lateList': 1, 'adm|extraList': 1, 'adm|extraRate': 1, 'adm|empDocList': 1, 'adm|empDocGet': 1, 'adm|empDocUpload': 1, 'adm|empDocDelete': 1 };
+var RO = { 'adm|attDetail': 1, 'adm|salaryStatementPdf': 1, 'adm|payslip': 1, 'adm|payslipPdf': 1, 'adm|payslipAccess': 1, 'adm|payAccGet': 1, 'emp|payslipPdf': 1, 'adm|attPhoto': 1, 'emp|attToday': 1, 'emp|attPhoto': 1, 'emp|attCheck': 1, 'emp|fldToday': 1, 'emp|fldPhoto': 1, 'emp|fldSelfie': 1, 'emp|fldFormInfo': 1, 'emp|fldVisitSave': 1, 'emp|fldOdo': 1, 'emp|preview': 1, 'emp|notifyAdmin': 1, 'emp|ackPolicy': 1, 'emp|logout': 1, 'adm|logout': 1, 'adm|me': 1, 'adm|getApplication': 1, 'adm|getDocument': 1, 'adm|ledger': 1, 'adm|keProfile': 1, 'adm|binList': 1, 'adm|listLog': 1, 'adm|bonusRules': 1, 'adm|suggestPenalty': 1, 'adm|notifyEmployee': 1, 'adm|advList': 1, 'emp|payAccAdvList': 1, 'adm|fldVisits': 1, 'adm|fldVisit': 1, 'adm|fldPhoto': 1, 'adm|fldTrips': 1, 'adm|fldReqGet': 1, 'adm|lateList': 1, 'adm|extraList': 1, 'adm|extraRate': 1, 'adm|empDocList': 1, 'adm|empDocGet': 1, 'adm|empDocUpload': 1, 'adm|empDocDelete': 1 };
 
 function ckey(k, p) {
   var q = {}, cy = new Date().getFullYear();
@@ -2804,10 +2830,9 @@ function call(kind, action, payload) {
     return d;
   });
 }
-var EMPMUT = { 'adm|saveEmployee': 1, 'adm|deleteEmployee': 1, 'adm|keImport': 1, 'adm|keSaveProfile': 1,
-  'adm|binRestore': 1, 'adm|binDelete': 1, 'adm|binPurgeNow': 1, 'adm|keMigrationApply': 1, 'adm|keSync': 1 };
+var EMPMUT = { 'adm|saveEmployee': 1, 'adm|deleteEmployee': 1, 'adm|keSaveProfile': 1,
+  'adm|binRestore': 1, 'adm|binDelete': 1, 'adm|binPurgeNow': 1 };
 function mutated(k, d) {
-  if (k === 'adm|keSync' && d && !d.changed) return;
   GEN++;
   Object.keys(RC).forEach(function (x) { RC[x].t = 0; });
   if (EMPMUT[k]) {   // refresh the employee dropdown list in the background
@@ -3466,7 +3491,7 @@ function pkTick() {
   if (inM !== null) {
     if (outM !== null) secs = (outM - inM) * 60;            // stopped: fixed value
     else {                                                   // running
-      var p = new Date(Date.now() + (AT.off || 0)).toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false }).split(':');
+      var p = new Date(Date.now() + (AT.off || 0)).toLocaleTimeString('en-GB', { timeZone: TZ, hour12: false }).split(':');
       secs = (Number(p[0]) * 3600 + Number(p[1]) * 60 + Number(p[2])) - inM * 60;
     }
   }
@@ -3583,7 +3608,8 @@ function signOut(msg) {
   S.token = null; S.fieldOn = false; FLD.actor = ''; FLD.picked = false; S.role = null; S.user = null; S.emps = []; S.df = {}; S.af = {}; S.page = null; S.allowed = null; AT.data = null; AT.cal = null; AT.uid = ''; AT.ph = {}; CAL.data = null; CAL.sel = ''; CAL.uid = ''; loggingOut = false; RC = {}; GEN++; S.warmed = false;
   try { localStorage.removeItem('kl'); } catch (e) { }
   try { sessionStorage.removeItem('kl'); } catch (e) { }
-  try { localStorage.removeItem('klc'); localStorage.removeItem('kla2'); } catch (e) { }
+  try { localStorage.removeItem('klc'); localStorage.removeItem('kla2'); localStorage.removeItem('klav'); } catch (e) { }
+  AV.by = {}; AV.n = 0; AV.self = ''; AV.sigs = {};
   closeModal(); S.view = 'login'; S.otp = false; login(msg);
 }
 var loggingOut = false;
@@ -3599,7 +3625,7 @@ H.logout = function (d, b) {
 function begin(role, r) {
   S.hist = [];
   RC = {}; GEN++; S.warmed = false;
-  S.role = role; S.token = r.token; S.user = role === 'emp' ? r.user : r.admin; S.cfg = r.config || {}; save(); pcLoad(); attRestore(); shell();
+  S.role = role; S.token = r.token; S.user = role === 'emp' ? r.user : r.admin; S.cfg = r.config || {}; save(); pcLoad(); attRestore(); avRestore(); shell(); avLoad();
   if (role === 'adm') A('listEmployees').then(function (l) { S.emps = l; }).catch(function () { });
   H.go({ p: role === 'emp' ? 'home' : 'dash' });
 }
@@ -3636,6 +3662,82 @@ function savedPw(role) {
   } catch (e) { return ''; }
 }
 function encPw(p) { return btoa(unescape(encodeURIComponent(p))); }
+var AV = { by: {}, self: '', n: 0, sigs: {} };
+var AVSEL = '.av,.lk-av,.bc-av,.ep-mo,.lw-av,.ol-av,.pl-av,.rt-av';
+function avKey(s) { return String(s || '').replace(/\s*[\u26A0\uFE0F]+\s*$/, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+function avSet(list) {
+  var by = {}, dup = {};
+  (list || []).forEach(function (x) {
+    var k = avKey(x.name); if (!k || !x.uri) return;
+    if (by[k]) dup[k] = 1;
+    by[k] = x.uri;
+  });
+  Object.keys(dup).forEach(function (k) { delete by[k]; });   // two employees with the same name: keep initials
+  AV.by = by; AV.n = Object.keys(by).length;
+  AV.self = (S.role === 'emp' && list && list.length) ? list[0].uri : '';
+}
+function avSelf() {
+  return '<span class="sav">' + (AV.self ? '<img alt="" src="' + AV.self + '">' : esc(ini_(S.user && S.user.name))) + '</span>';
+}
+function avApply(root) {
+  if (AV.n) {
+    $$(AVSEL, root || document).forEach(function (el) {
+      if (el.getAttribute('data-av') || el.closest('#ktour')) return;
+      var p = el.parentNode, b = p && p.querySelector('b');
+      if (!b || b.contains(el)) return;
+      var u = AV.by[avKey(b.textContent)];
+      if (!u) return;
+      el.setAttribute('data-av', '1'); el.classList.add('hasph');
+      el.innerHTML = '<img alt="" src="' + u + '">';
+    });
+  }
+  if (AV.self) $$('.sav').forEach(function (el) {
+    if (el.getAttribute('data-av')) return;
+    el.setAttribute('data-av', '1'); el.innerHTML = '<img alt="" src="' + AV.self + '">';
+  });
+}
+function avRestore() {
+  try {
+    var st = JSON.parse(localStorage.getItem('klav') || 'null');
+    if (st && st.u === S.role + ':' + (S.user && S.user.id)) avSet(st.l);
+  } catch (e) { }
+}
+function avLoad() {
+  if (!S.role) return;
+  var role = S.role;
+  raw(role === 'adm' ? 'adm' : 'emp', role === 'adm' ? 'avatars' : 'myAvatar', {}).then(function (r) {
+    if (S.role !== role) return;
+    avSet(r && r.list);
+    try { localStorage.setItem('klav', JSON.stringify({ u: role + ':' + (S.user && S.user.id), l: (r && r.list) || [] })); } catch (e) { }
+    avApply(document);
+  }).catch(function (e) { if (e && e.code === 'AUTH') signOut(e.message); });
+}
+function avWatch() {   // reload the photos when a passport photo is uploaded or deleted
+  if (!ED) return;
+  var sig = ED.list.filter(function (x) { return x.type === 'PHOTO'; }).map(function (x) { return x.id; }).join(',');
+  if (AV.sigs[ED.id] !== undefined && AV.sigs[ED.id] !== sig) avLoad();
+  AV.sigs[ED.id] = sig;
+}
+var DEMO = {
+  emp: { id: 'attaharfaizan@gmail.com', pw: 'abcd12345', label: 'Employee' },
+  adm: { id: 'alexpadillagc29@gmail.com', pw: 'abcd12345', label: 'Admin' }
+};
+function demoHtml() {
+  return '<div class="demo"><div class="demo-h">Try the demo</div>' +
+    ['emp', 'adm'].map(function (k) {
+      var x = DEMO[k];
+      return '<div class="demo-r"><div><b>' + x.label + ' portal</b><span>' + esc(x.id) + '</span><span>Password: ' + esc(x.pw) + '</span></div>' +
+        '<button type="button" class="btn sm" data-a="demoFill" data-r="' + k + '">Use</button></div>';
+    }).join('') + '</div>';
+}
+H.demoFill = function (d) {
+  var x = DEMO[d.r]; if (!x) return;
+  S.tab = d.r; S.view = 'login'; login();
+  var i = $('#li'), p = $('#lp'), rm = $('#rm');
+  if (i) i.value = x.id;
+  if (p) p.value = x.pw;
+  if (rm) rm.checked = false;
+};
 function login(msg) {
   $('#toast').innerHTML = '';
   $('#boot').style.display = 'none';
@@ -3655,7 +3757,7 @@ function login(msg) {
       fld('Password', '<input type="password" id="lp" name="password" autocomplete="current-password" value="' + esc(spw) + '">') +
       '<label class="hb" style="margin:10px 0 0"><input type="checkbox" id="rm"' + (sid ? ' checked' : '') + '> <span>Remember my login info</span></label>' +
       '<div id="lm"></div><p><button class="btn" type="submit" data-a="signIn" style="width:100%">Sign in</button></p>' +
-      '<p><button class="lnk" type="button" data-a="toForgot">Forgot password? / First-time sign in</button></p></form>';
+      '<p><button class="lnk" type="button" data-a="toForgot">Forgot password? / First-time sign in</button></p></form>' + demoHtml();
   }
   $('#app').innerHTML = '<div class="login"><div class="lbrand"><div class="lgo">' + logoHtml() + '</div><div class="lbt"><h1>' + esc(CO) + '</h1><p>Employee Management Portal. Mark your attendance and manage your leave, all in one place.</p></div></div><div class="lform"><div class="lbox">' + b + '<p style="text-align:center;margin:14px 0 0"><button class="lnk" type="button" data-a="ktOpen">&#9654; Sign-in guide</button></p></div></div></div>';
   $$('.login .lbox input:not([type=checkbox])').forEach(function (el) {
@@ -3668,7 +3770,7 @@ function login(msg) {
 }
 function loadMode(cb) {
   if (S.emode) { cb(); return; }
-  P('getPublicInfo').then(function (r) { S.emode = (r && r.empMode) || 'EMAIL_OTP'; }).catch(function () { S.emode = 'EMAIL_OTP'; }).then(cb);
+  P('getPublicInfo').then(function (r) { S.emode = (r && r.empMode) || 'EMAIL_OTP'; if (r && r.company) CO = r.company; if (r && r.tz) TZ = r.tz; }).catch(function () { S.emode = 'EMAIL_OTP'; }).then(cb);
 }
 function setLm(t, c, id) {
   var e = $('#' + (id || 'lm'));
@@ -3737,7 +3839,7 @@ function navApply(force) {
 }
 H.navgrp = function (d) { S.navOpen = S.navOpen || {}; S.navOpen[d.g] = !S.navOpen[d.g]; navApply(false); };
 var AN = [['dash', 'Dashboard', '&#9632;'], ['aatt', 'Attendance', '&#10003;'], ['leave', 'Leave', '&#9998;', [['aapps', 'Applications'], ['manual', 'Manual Leave Entry'], ['una', 'Unauthorized Leave'], ['bal', 'Balances & Ledger']]], ['emps', 'Employees', '&#9787;'], ['fvis', 'Field Visits', '&#9873;'], ['payg', 'Payments', '&#8377;', [['pay', 'Payslips'], ['sstmt', 'Salary statement'], ['adv', 'Advances'], ['extra', 'Extra work']]],
-  ['bonus', 'Diwali Bonus', '&#9733;'], ['ahol', 'Public Holidays', '&#9728;'], ['|'], ['set', 'Settings', '&#9881;'], ['admins', 'Administrators', '&#9823;'], ['log', 'System Log', '&#9783;'], ['pwd', 'Change Password', '&#9919;']];
+  ['bonus', 'Festival Bonus', '&#9733;'], ['ahol', 'Public Holidays', '&#9728;'], ['|'], ['set', 'Settings', '&#9881;'], ['admins', 'Administrators', '&#9823;'], ['log', 'System Log', '&#9783;'], ['pwd', 'Change Password', '&#9919;']];
 var BI = {
   pay: '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/><path d="M9 16h2.5a2 2 0 0 0 0-4"/></svg>',
   home: '<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10.5V20h14v-9.5"/><path d="M10 20v-5h4v5"/></svg>',
@@ -3952,7 +4054,7 @@ function vibePop(list, type) {
           cf += '<span class="vp-cf" style="left:' + (8 + k * 15) + '%;animation-delay:' + (k * 0.12) + 's">' + c + '</span>';
         });
       }
-      d.innerHTML = '<div class="vf-t">KISAN<br>EMPLOYEE</div><div class="vf-m"><b>' + tt + '</b><span>' + esc(gz) + '</span></div><div class="vf-e"><span>' + ic + '</span></div><div class="vf-s"></div><button class="vf-x" aria-label="Close">&times;</button><i class="vf-bar"></i>';
+      d.innerHTML = '<div class="vf-t">' + esc(String(CO).split(' ')[0].toUpperCase()) + '<br>EMPLOYEE</div><div class="vf-m"><b>' + tt + '</b><span>' + esc(gz) + '</span></div><div class="vf-e"><span>' + ic + '</span></div><div class="vf-s"></div><button class="vf-x" aria-label="Close">&times;</button><i class="vf-bar"></i>';
       d.onclick = function () { d.remove(); };
       document.body.appendChild(d);
       setTimeout(function () { d.classList.add('out'); setTimeout(function () { d.remove(); }, 300); }, 7000);
@@ -4010,7 +4112,7 @@ function attCardHtml(d) {
   }
   return '<div class="card at pk">' +
     '<div class="pk-hero"><div class="pk-glow"></div>' +
-    '<div class="pk-top"><div><div class="pk-gr">' + gr + (first ? ', ' + esc(first) : '') + '</div><small>' + esc(d.dateText) + '</small></div>' +
+    '<div class="pk-top"><div style="display:flex;align-items:center;gap:10px">' + avSelf() + '<div><div class="pk-gr">' + gr + (first ? ', ' + esc(first) : '') + '</div><small>' + esc(d.dateText) + '</small></div></div>' +
     '<span class="pk-live"><i></i>LIVE</span></div>' +
     '<div class="pk-mid"><div class="pk-c">' + timerHtml + '<span class="pk-state">' + state + '</span></div>' + btn + '</div></div>' +
     '<div class="pk-tiles">' + tile('in', 'Punch in', t.inTime, t.inDist, t.inFlag, t.hasInPhoto, 'Not yet') +
@@ -4128,7 +4230,7 @@ CHG.pnOdo = function (el) {
 };
 H.atPunch = function (d) {
   if (d.t !== 'OUT' && AT.data && AT.data.late && AT.data.late.on) {
-    var L = AT.data.late, tp = new Date(Date.now() + (AT.off || 0)).toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false }).split(':');
+    var L = AT.data.late, tp = new Date(Date.now() + (AT.off || 0)).toLocaleTimeString('en-GB', { timeZone: TZ, hour12: false }).split(':');
     if (Number(tp[0]) * 60 + Number(tp[1]) > L.cutoffMin && L.freeLeft <= 0 && L.perm !== 'ALLOWED') {
       if (L.perm === 'PENDING') { toast('Your request is with Admin. Checking for their reply...'); attLoad(true); return; }
       lateAskOpen(); return;
@@ -4146,7 +4248,7 @@ H.atPunch = function (d) {
 };
 function pnTick() {
   var e = $('#pnClock'); if (!e) return;
-  try { e.textContent = new Date(Date.now() + AT.off).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }); }
+  try { e.textContent = new Date(Date.now() + AT.off).toLocaleTimeString('en-IN', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }); }
   catch (x) { e.textContent = new Date(Date.now() + AT.off).toLocaleTimeString(); }
 }
 function pnCleanup() {
@@ -4375,7 +4477,7 @@ p.lat = L.lat; p.lng = L.lng; p.accuracy = L.acc;
   try {
     var EL = AT.data && AT.data.late;
     if (p.type === 'IN' && EL && EL.on && EL.cutoffMin != null) {
-      var tq = new Date(Date.now() + (AT.off || 0)).toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false }).split(':');
+      var tq = new Date(Date.now() + (AT.off || 0)).toLocaleTimeString('en-GB', { timeZone: TZ, hour12: false }).split(':');
       early = Number(tq[0]) * 60 + Number(tq[1]) <= EL.cutoffMin;
     }
   } catch (e) { }
@@ -4671,14 +4773,14 @@ function empCards(list, typeF, cutoffSet, year) {
     if (e.allowed.indexOf(k) < 0 && !used) return '<span class="lk-p na"><em>' + tabName[k] + '</em>N/A</span>';
     var h = '<span class="lk-p ' + k + '"><em>' + tabName[k] + '</em>' + kv('Used', used, used ? 'u' : '');
     if (k === 'CL') {
-      h += kv('Lapsed', e.clLapsed == null ? '&ndash;' : e.clLapsed, e.clLapsed ? 'lp' : '', e.clLapsed == null ? 'Set the Diwali cutoff date in Settings' : '') + kv('Bal ' + mName, e.clBalance, 'ok');
+      h += kv('Lapsed', e.clLapsed == null ? '&ndash;' : e.clLapsed, e.clLapsed ? 'lp' : '', e.clLapsed == null ? 'Set the bonus cutoff date in Settings' : '') + kv('Bal ' + mName, e.clBalance, 'ok');
     } else if (k === 'SL') {
       h += kv('Left', e.slRemaining, 'ok');
     }
     return h + '</span>';
   }
 
-  var note = cutoffSet ? '' : '<div class="msg w">CL Lapsed needs the Diwali cutoff date. Set it in Settings &gt; Diwali Bonus.</div>';
+  var note = cutoffSet ? '' : '<div class="msg w">CL Lapsed needs the bonus cutoff date. Set it in Settings &gt; Festival Bonus.</div>';
   var chips = '<div class="lw-sum"><span class="lw-chip"><b>' + list.length + '</b> employees</span>' +
     show.map(function (k) { return '<span class="lw-chip ' + k + '"><i></i><b>' + r2_(tot[k]) + '</b> ' + chipName[k] + '</span>'; }).join('') + '</div>';
 
@@ -4715,7 +4817,7 @@ function empCardsV1(list, typeF, cutoffSet, year) {
     if (off) return '<div class="lw-t na"><div class="lw-t-h">' + tabName[k] + '</div><span>Not assigned</span></div>';
     var meta = '';
     if (k === 'CL') {
-      meta = row('Lapsed', e.clLapsed == null ? '&ndash;' : e.clLapsed, e.clLapsed ? 'lp' : '', e.clLapsed == null ? 'Set the Diwali cutoff date in Settings' : '') +
+      meta = row('Lapsed', e.clLapsed == null ? '&ndash;' : e.clLapsed, e.clLapsed ? 'lp' : '', e.clLapsed == null ? 'Set the bonus cutoff date in Settings' : '') +
              row('Bal ' + mName, e.clBalance, 'ok');
     } else if (k === 'SL') {
       meta = row('Remaining', e.slRemaining, 'ok');
@@ -4725,7 +4827,7 @@ function empCardsV1(list, typeF, cutoffSet, year) {
       (meta ? '<div class="lw-t-m">' + meta + '</div>' : '') + '</div>';
   }
 
-  var note = cutoffSet ? '' : '<div class="msg w">CL Lapsed needs the Diwali cutoff date. Set it in Settings &gt; Diwali Bonus.</div>';
+  var note = cutoffSet ? '' : '<div class="msg w">CL Lapsed needs the bonus cutoff date. Set it in Settings &gt; Festival Bonus.</div>';
   var chips = '<div class="lw-sum"><span class="lw-chip"><b>' + list.length + '</b> employees</span>' +
     show.map(function (k) { return '<span class="lw-chip ' + k + '"><i></i><b>' + r2_(tot[k]) + '</b> ' + chipName[k] + '</span>'; }).join('') + '</div>';
 
@@ -4762,7 +4864,7 @@ function empCardsOld0(list, typeF, cutoffSet, year) {
   function na(code, cls) {
     return '<div class="ek-g ' + cls + ' na"><div class="ek-l">' + code + '</div><div class="ek-na">N/A</div></div>';
   }
-  var note = cutoffSet ? '' : '<div class="msg w">CL Lapsed needs the Diwali cutoff date. Set it in Settings &gt; Diwali Bonus.</div>';
+  var note = cutoffSet ? '' : '<div class="msg w">CL Lapsed needs the bonus cutoff date. Set it in Settings &gt; Festival Bonus.</div>';
   var sum = '<div class="ek-sum"><span class="ek-sc"><b>' + list.length + '</b> employees</span>' + show.map(function (k) {
     return '<span class="ek-sc t-' + k + '"><i></i><b>' + r2_(tot[k]) + '</b> ' + names[k] + '</span>';
   }).join('') + '</div>';
@@ -4774,7 +4876,7 @@ function empCardsOld0(list, typeF, cutoffSet, year) {
       if (k === 'CL') {
         groups += off ? na('CL', 'cl') : grp('CL', 'cl',
           cell('Used', e.clUsed, e.clUsed ? 'u' : '') +
-          cell('Lapsed', e.clLapsed == null ? '&ndash;' : e.clLapsed, e.clLapsed ? 'lp' : '', e.clLapsed == null ? 'Set the Diwali cutoff date in Settings' : '') +
+          cell('Lapsed', e.clLapsed == null ? '&ndash;' : e.clLapsed, e.clLapsed ? 'lp' : '', e.clLapsed == null ? 'Set the bonus cutoff date in Settings' : '') +
           cell('Bal ' + mName, e.clBalance, 'bl'));
       } else if (k === 'SL') {
         groups += off ? na('SL', 'sl') : grp('SL', 'sl',
@@ -4807,7 +4909,7 @@ function empCardsOld(list, typeF, cutoffSet, year) {
   function na(code, cls) {
     return '<div class="ek-g ' + cls + ' na"><div class="ek-l">' + code + '</div><div class="ek-na">N/A</div></div>';
   }
-  var note = cutoffSet ? '' : '<div class="msg w">CL Lapsed needs the Diwali cutoff date. Set it in Settings &gt; Diwali Bonus.</div>';
+  var note = cutoffSet ? '' : '<div class="msg w">CL Lapsed needs the bonus cutoff date. Set it in Settings &gt; Festival Bonus.</div>';
   var sum = '<div class="ek-sum"><span class="ek-sc"><b>' + list.length + '</b> employees</span>' + show.map(function (k) {
     return '<span class="ek-sc t-' + k + '"><i></i><b>' + r2_(tot[k]) + '</b> ' + names[k] + '</span>';
   }).join('') + '</div>';
@@ -4819,7 +4921,7 @@ function empCardsOld(list, typeF, cutoffSet, year) {
       if (k === 'CL') {
         groups += off ? na('CL', 'cl') : grp('CL', 'cl',
           cell('Used', e.clUsed, e.clUsed ? 'u' : '') +
-          cell('Lapsed', e.clLapsed == null ? '&ndash;' : e.clLapsed, e.clLapsed ? 'lp' : '', e.clLapsed == null ? 'Set the Diwali cutoff date in Settings' : '') +
+          cell('Lapsed', e.clLapsed == null ? '&ndash;' : e.clLapsed, e.clLapsed ? 'lp' : '', e.clLapsed == null ? 'Set the bonus cutoff date in Settings' : '') +
           cell('Bal ' + mName, e.clBalance, 'bl'));
       } else if (k === 'SL') {
         groups += off ? na('SL', 'sl') : grp('SL', 'sl',
@@ -4843,7 +4945,7 @@ function empCardsOld(list, typeF, cutoffSet, year) {
   function tile(label, val, cls, sub) { return '<div class="ec-x ' + (cls || '') + '"><span>' + label + '</span><b>' + val + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; }
   function sec(title, inner) { return '<div class="ec-s">' + title + '</div>' + inner; }
   var na = '<div class="ec-na">Not applicable</div>';
-  var note = cutoffSet ? '' : '<div class="msg w">CL Lapsed needs the Diwali cutoff date. Set it in Settings &gt; Diwali Bonus.</div>';
+  var note = cutoffSet ? '' : '<div class="msg w">CL Lapsed needs the bonus cutoff date. Set it in Settings &gt; Festival Bonus.</div>';
   return note + '<div class="ecs">' + list.map(function (e) {
     var used = { CL: e.clUsed, SL: e.slUsed, OTHER: e.otherUsed }, total = 0, html = '', bar = '';
     show.forEach(function (k) { total += used[k]; });
@@ -4944,7 +5046,7 @@ var onl = d.onLeaveList.length
     var cols = d.monthly.map(function (m, mi) { var t = m.CL + m.SL + m.OTHER; return '<div class="c' + (mi === curM ? ' now' : '') + '" title="' + m.m + ': CL ' + m.CL + ', SL ' + m.SL + ', Other ' + m.OTHER + '"><span class="v">' + (t || '') + '</span><div class="stk2">' + (t ? ['OTHER', 'SL', 'CL'].map(function (k) { return m[k] ? '<i class="c' + k + '" style="height:' + (m[k] / mx * 100) + 'px"></i>' : ''; }).join('') : '<i class="e"></i>') + '</div><span class="mn">' + m.m + '</span></div>'; }).join('');
     var filters = '<div class="bar"><div>' + fld('Year', '<select id="fy">' + opts(d.years.map(function (y) { return [y, y]; }), d.year) + '</select>') + '</div><div>' + fld('Employee', '<select id="fe">' + empOpts(f.employeeId, 'All') + '</select>') + '</div><div>' + fld('Leave type', '<select id="ft">' + typeOpts(f.leaveType, 'All') + '</select>') + '</div><div>' + fld('Status', '<select id="fs">' + opts([['PENDING', 'Pending'], ['APPROVED', 'Approved'], ['REJECTED', 'Rejected'], ['CANCELLED', 'Cancelled']], f.status, 'All') + '</select>') + '</div><div>' + fld('From date', '<input type="date" id="ff" value="' + esc(f.fromDate || '') + '">') + '</div><div>' + fld('To date', '<input type="date" id="fx" value="' + esc(f.toDate || '') + '">') + '</div><div><button class="btn" data-a="dFilter">Apply</button> <button class="btn gr" data-a="dClear">Reset</button></div></div>';
     var report = filters +
-      '<div class="dk-g"><div class="dk"><b>' + c.applications + '</b><span>Applications</span></div><div class="dk g"><b>' + c.approved + '</b><span>Approved</span></div><div class="dk r"><b>' + c.rejected + '</b><span>Rejected</span></div><div class="dk"><b>' + c.clUsed + '</b><span>CL used (days)</span></div><div class="dk"><b>' + c.slUsed + '</b><span>SL used (days)</span></div><div class="dk a"><b>' + (c.diwaliCl === null ? '-' : c.diwaliCl) + '</b><span>Diwali eligible CL</span></div><div class="dk r"><b>' + c.unauthorized + '</b><span>Unauthorized</span></div></div>' +
+      '<div class="dk-g"><div class="dk"><b>' + c.applications + '</b><span>Applications</span></div><div class="dk g"><b>' + c.approved + '</b><span>Approved</span></div><div class="dk r"><b>' + c.rejected + '</b><span>Rejected</span></div><div class="dk"><b>' + c.clUsed + '</b><span>CL used (days)</span></div><div class="dk"><b>' + c.slUsed + '</b><span>SL used (days)</span></div><div class="dk a"><b>' + (c.festivalCl === null ? '-' : c.festivalCl) + '</b><span>Festival eligible CL</span></div><div class="dk r"><b>' + c.unauthorized + '</b><span>Unauthorized</span></div></div>' +
       '<div class="grid g3"><div class="card"><h3>Application status</h3>' + bars(d.status) + '</div><div class="card"><h3>Days by type</h3>' + bars(d.typeDist, LT) + '</div><div class="card"><h3>Monthly leave days</h3><div class="cols">' + cols + '</div><div class="leg"><i class="cCL"></i>CL<i class="cSL"></i>SL<i class="cOTHER"></i>Other</div></div></div>' +
       '<h3 style="margin-top:14px">Employee-wise ' + (f.status ? f.status.toLowerCase() : 'approved') + ' leave (days)</h3>' + empCards(d.empCards, f.leaveType, true, d.year);
     /* ---------- running banner ---------- */
@@ -5357,8 +5459,6 @@ PG.manual = function () {
 H.mSave = function (d, b) { var p = readLeave('m'); p.employeeId = v('mem'); p.remarks = v('mrm'); run(b, function () { return A('manualLeave', p).then(function (r) { toast(r.message); if (r.notify) bg('adm', 'notifyEmployee', r.notify); if (S.page === 'manual') PG.manual().then(function () { }); }); }); };
 
 /* ======================= ADMIN: employees ======================= */
-var lastKeSync = 0;
-
 function epNum(allowed, key, val) {
   var full = key === 'CL' ? 'Casual leave' : 'Sick leave';
   var on = allowed.indexOf(key) > -1;
@@ -5384,7 +5484,7 @@ function empRender(l) {
       '<button class="ep-b p" data-a="empForm" data-id="' + esc(e.id) + '">Edit</button>' +
       (own ? '<button class="ep-b d" data-a="empDel" data-id="' + esc(e.id) + '" data-n="' + esc(e.name) + '">Delete</button>' : '') + '</div></div>';
   }).join('') : '<div class="ld">No employees found.</div>';
-  main('<h2>Employees</h2><div class="emp-act"><button class="btn" data-a="kfNew">+ New employee</button><button class="btn" data-a="keOpen">+ Add existing KE employee</button>' +
+  main('<h2>Employees</h2><div class="emp-act"><button class="btn" data-a="kfNew">+ New employee</button>' +
     (own ? '<button class="btn gr bin-ic" data-a="binOpen" title="Bin" aria-label="Bin"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg></button>' : '') + '</div>' +
     '<div class="ep-sg"><div class="ep-st"><span>Employees</span><b>' + l.length + '</b></div><div class="ep-st"><span>Active</span><b>' + act + '</b></div><div class="ep-st"><span>Inactive</span><b>' + (l.length - act) + '</b></div><div class="ep-st"><span>With casual leave</span><b>' + withCL + '</b></div></div>' +
     '<div class="pn-sw"><div><b>Include inactive employees</b><small>ON = inactive employees are shown in the list (' + (l.length - act) + ' inactive). OFF = only active employees are shown.</small></div><label class="sw"><input type="checkbox" data-ch="empInact"' + (S.empInact ? ' checked' : '') + '><i></i></label></div>' +
@@ -5395,57 +5495,29 @@ CHG.empInact = function (el) { S.empInact = el.checked; empRender(S.emps); };
 PG.emps = function () {
   return A('listEmployees').then(function (l) {
     empRender(l);
-    if (Date.now() - lastKeSync > 120000) {
-      lastKeSync = Date.now();
-      A('keSync').then(function (r) {
-        if (r.changed && S.page === 'emps') A('listEmployees').then(function (l2) { if (S.page === 'emps') empRender(l2); });
-      }).catch(function () { });
-    }
   });
 };
 H.empForm = function (d) {
   var e = d.id ? S.emps.filter(function (x) { return x.id === d.id; })[0] : {}; S.editId = d.id || '';
-  modal(d.id ? 'Edit employee ' + d.id : 'Add employee', '<div class="row"><div>' + fld('Full name', '<input type="text" id="en" value="' + esc(e.name) + '">') + '</div><div>' + fld('Status', '<select id="es">' + opts([['Active', 'Active'], ['Inactive', 'Inactive']], e.status || 'Active') + '</select>') + '</div></div><div class="row"><div>' + fld('Inactive from (date)', '<input type="date" id="eif" value="' + esc(e.inactiveFrom || '') + '">', 'Only for Inactive employees. Payslip salary is counted up to and including this date. Blank = today.') + '</div></div><div class="row"><div>' + fld('Email', '<input type="text" id="ee" value="' + esc(e.email) + '">') + '</div><div>' + fld('Mobile (10 digits)', '<input type="text" id="ep" value="' + esc(e.phone) + '">') + '</div></div><div class="row"><div>' + fld('Department', '<input type="text" id="ed" value="' + esc(e.department) + '">') + '</div><div>' + fld('Designation', '<input type="text" id="eg" value="' + esc(e.designation) + '">') + '</div></div>' + fld('Joining date', '<input type="date" id="ej" value="' + esc(e.joining) + '">', 'Employees log in with the email or mobile number saved here.') + fld('Leave types this employee can use', ['CL', 'SL', 'OTHER'].map(function (k) {
+  modal(d.id ? 'Edit employee ' + d.id : 'Add employee', '<div class="row"><div>' + fld('Full name', '<input type="text" id="en" value="' + esc(e.name) + '">') + '</div><div>' + fld('Status', '<select id="es">' + opts([['Active', 'Active'], ['Inactive', 'Inactive']], e.status || 'Active') + '</select>') + '</div></div><div class="row"><div>' + fld('Inactive from (date)', '<input type="date" id="eif" value="' + esc(e.inactiveFrom || '') + '">', 'Only for Inactive employees. Payslip salary is counted up to and including this date. Blank = today.') + '</div><div>' + fld('Active from (date)', '<input type="date" id="eaf" value="' + esc(e.activeFrom || '') + '">', 'Only when an Inactive employee is made Active again. The days in between are not paid. Blank = today.') + '</div></div><div class="row"><div>' + fld('Email', '<input type="text" id="ee" value="' + esc(e.email) + '">') + '</div><div>' + fld('Mobile (10 digits)', '<input type="text" id="ep" value="' + esc(e.phone) + '">') + '</div></div><div class="row"><div>' + fld('Department', '<input type="text" id="ed" value="' + esc(e.department) + '">') + '</div><div>' + fld('Designation', '<input type="text" id="eg" value="' + esc(e.designation) + '">') + '</div></div>' + fld('Joining date', '<input type="date" id="ej" value="' + esc(e.joining) + '">', 'Employees log in with the email or mobile number saved here.') + fld('Leave types this employee can use', ['CL', 'SL', 'OTHER'].map(function (k) {
     return '<label class="hb"><input type="checkbox" id="al_' + k + '"' + ((e.allowed || ['CL', 'SL', 'OTHER']).indexOf(k) > -1 ? ' checked' : '') + '> ' + LT[k] + '</label>';
   }).join('')) + fld('Attendance', '<label class="hb"><input type="checkbox" id="epo"' + (e.punchInOnly ? ' checked' : '') + '> Punch-in only (no punch-out needed)</label>', 'Use for staff who only punch in, for example field staff.') + fld('Field Staff', '<label class="hb"><input type="checkbox" id="efs"' + (e.fieldStaff ? ' checked' : '') + '> Field Staff (shows the Field button in the Employee Portal)</label>', 'Only Admin can assign this. Other employees never see the button.'), '<button class="btn gr" data-a="mclose">Cancel</button>' + (d.id ? '<button class="btn gr" data-a="empCode" data-id="' + esc(d.id) + '">Login code</button>' : '') + '<button class="btn" data-a="empSave">Save</button>');
 };
 H.empSave = function (d, b) {
   var al = ['CL', 'SL', 'OTHER'].filter(function (k) { return v('al_' + k); });
   run(b, function () {
-    return A('saveEmployee', { id: S.editId, name: v('en'), status: v('es'), email: v('ee'), phone: v('ep'), department: v('ed'), designation: v('eg'), joiningDate: v('ej'), allowed: al, punchInOnly: !!v('epo'), fieldStaff: !!v('efs'), inactiveFrom: v('eif') }).then(function (r) {
-      patchEmp(S.editId, { name: v('en'), status: v('es'), email: v('ee'), phone: v('ep'), department: v('ed'), designation: v('eg'), joining: v('ej'), allowed: al, punchInOnly: !!v('epo'), fieldStaff: !!v('efs'), inactiveFrom: v('eif') });
+    return A('saveEmployee', { id: S.editId, name: v('en'), status: v('es'), email: v('ee'), phone: v('ep'), department: v('ed'), designation: v('eg'), joiningDate: v('ej'), allowed: al, punchInOnly: !!v('epo'), fieldStaff: !!v('efs'), inactiveFrom: v('eif'), activeFrom: v('eaf') }).then(function (r) {
+      patchEmp(S.editId, { name: v('en'), status: v('es'), email: v('ee'), phone: v('ep'), department: v('ed'), designation: v('eg'), joining: v('ej'), allowed: al, punchInOnly: !!v('epo'), fieldStaff: !!v('efs'), inactiveFrom: v('eif'), activeFrom: v('eaf') });
       closeModal(); toast(r.message); reload();
     });
   });
 };
 H.empDel = function (d, b) {
-  ask('Move ' + d.n + ' (' + d.id + ') to the Bin? They will be blocked from logging in, and their record in the KE Employment sheet will be marked Inactive. You can restore them within 30 days; after that all their LMS records are permanently deleted.', 'Yes, move to Bin', 'bad').then(function (y) {
+  ask('Move ' + d.n + ' (' + d.id + ') to the Bin? They will be blocked from logging in. You can restore them from the Bin within the retention period (Settings > Employees > BIN_DAYS, 30 days by default); after that all their records are permanently deleted.', 'Yes, move to Bin', 'bad').then(function (y) {
     if (y) run(b, function () { return A('deleteEmployee', { id: d.id }).then(function (r) { toast(r.message); reload(); }); });
   });
 };
-var KS = { IN_LMS: 'Already in LMS', ID_DIFFERS: 'In LMS with another ID', BIN: 'In Bin', DELETED_BEFORE: 'Deleted earlier', INACTIVE: 'Inactive in KE', EXCEPTION: 'Exception', NEW: 'New' };
-H.keOpen = function (d, b) {
-  modalLoading('Add employee from KE Employment'); b = null;
-  run(b, function () {
-    return A('keList').then(function (r) {
-      var rows = r.list.map(function (x) {
-        var can = x.state === 'NEW';
-        return '<tr><td>' + (can ? '<input type="checkbox" class="kck" value="' + esc(x.id) + '">' : '') + '</td><td>' + esc(x.id) + '</td><td>' + esc(x.name) + '</td><td>' + esc(x.mobile) + '</td><td>' + esc(x.dept) + '</td><td>' + esc(x.desig) + '</td><td>' + fd(x.joining) + '</td><td>' + esc(KS[x.state] || x.state) + '</td></tr>';
-      });
-      modal('Add employee from KE Employment', '<div class="msg i">Tick the people to add. They keep their KE Employment ID. Only name, email, mobile, department, designation and joining date are copied.</div>' + tbl(['', 'KE ID', 'Name', 'Mobile', 'Department', 'Designation', 'Joined', 'Status'], rows, 'The KE Employment sheet has no employees.'),
-        '<button class="btn gr" data-a="mclose">Close</button><button class="btn" data-a="keDo">Add selected</button>');
-      document.querySelector('.md').style.maxWidth = '980px';
-    });
-  });
-};
-H.keDo = function (d, b) {
-  var ids = $$('.kck:checked').map(function (e) { return e.value; });
-  if (!ids.length) { toast('Please tick at least one employee.', true); return; }
-  run(b, function () { return A('keImport', { ids: ids }).then(function (r) { closeModal(); toast(r.message); reload(); }); });
-};
-H.keSync = function (d, b) { run(b, function () { return A('keSync').then(function (r) { toast(r.message); reload(); }); }); };
-
-/* ---------- FULL KE PROFILE ---------- */
+/* ---------- FULL EMPLOYEE PROFILE ---------- */
 var ISO_RE = /^\d{4}-\d{2}-\d{2}$/;
 function kfVal(f) {
   if (f.restricted) return '<span class="mut">Restricted (Owner only)</span>';
@@ -5468,7 +5540,7 @@ H.kfView = function (d, b) {
   });
 };
 
-/* one input for one field of the KE form */
+/* one input for one field of the employee form */
 function kfField(f, i) {
   var id = 'kf' + i, val = f.v, h, isNew = !S.kf.id;
   var lab = esc(f.label || f.h) + (f.req ? ' <span style="color:#c0392b">*</span>' : '');
@@ -5524,7 +5596,7 @@ function kfForm(r, id) {
   }).join('');
   KD = {}; if (!id) body += kfDocsHtml();
   modal(id ? 'Edit details - ' + id : 'New employee',
-    '<div class="msg i">' + (id ? 'Changes are saved to the KE Employment sheet and the LMS.' : 'The employee is added to the KE Employment sheet and the LMS with the next KE ID. Fields marked * are required. The Review Date is set automatically (joining date + 1 year).') + '</div>' + body,
+    '<div class="msg i">' + (id ? 'Changes are saved to the employee file and the employee list.' : 'The employee is added with the next Employee ID. Fields marked * are required. The Review Date is set automatically (joining date + 1 year).') + '</div>' + body,
     '<button class="btn gr" data-a="mclose">Cancel</button><button class="btn" data-a="kfSave">Save</button>');
   document.querySelector('.md').style.maxWidth = '860px';
 }
@@ -5559,14 +5631,15 @@ H.kdClear = function (d) { delete KD[d.t]; kdShow(d.t); };
 /* ---------- progress screen shown on top of the form while saving ---------- */
 function kpOpen(title, labels) {
   var md = $('#modal .md'); if (!md) return;
-  md.style.position = 'relative';
   var ov = document.createElement('div'); ov.id = 'kpOv';
-  ov.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;background:#fff;z-index:9;display:flex;flex-direction:column;justify-content:center;padding:24px;border-radius:inherit';
-  ov.innerHTML = '<h3 style="margin:0 0 4px">' + esc(title) + '</h3><div class="hint">Please keep this window open until it finishes.</div>' +
+  ov.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(10,25,40,.55);z-index:98;display:flex;align-items:center;justify-content:center;padding:16px';
+  ov.innerHTML = '<div style="background:#fff;border-radius:12px;width:100%;max-width:420px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,.3)">' +
+    '<h3 style="margin:0 0 4px">' + esc(title) + '</h3><div class="hint">Please keep this window open until it finishes.</div>' +
     '<div style="height:12px;background:#eceff3;border-radius:6px;overflow:hidden;margin:16px 0 6px"><div id="kpB" style="height:100%;width:2%;background:linear-gradient(90deg,#165a8a,#3ddc84);transition:width .35s"></div></div>' +
     '<div id="kpP" style="font-weight:700;color:var(--navy);margin-bottom:12px">0%</div>' +
-    labels.map(function (l, i) { return '<div style="display:flex;gap:10px;padding:5px 0;align-items:center"><span id="kps' + i + '" style="width:18px;text-align:center">&#9675;</span><span>' + esc(l) + '</span></div>'; }).join('');
-  md.appendChild(ov);
+    labels.map(function (l, i) { return '<div style="display:flex;gap:10px;padding:5px 0;align-items:center"><span id="kps' + i + '" style="width:18px;text-align:center">&#9675;</span><span>' + esc(l) + '</span></div>'; }).join('') +
+    '</div>';
+  document.body.appendChild(ov);
   KP = { n: labels.length, done: 0, p: 2, t: setInterval(kpTick, 400) };
   kpState(0, 'run');
 }
@@ -5651,7 +5724,7 @@ H.kfSave = function (d, b) {
     });
   }).then(function () {
     kpEnd();
-    setTimeout(function () { S.kfBusy = false; KD = {}; kpClose(); closeModal(); toast(res.message); reload(); }, 500);
+    setTimeout(function () { S.kfBusy = false; KD = {}; kpClose(); closeModal(); toast(res.message); avLoad(); reload(); }, 500);
   }).catch(function (e) {
     S.kfBusy = false;
     if (e && e.code === 'AUTH') { kpClose(); signOut(e.message); return; }
@@ -5664,9 +5737,9 @@ H.binOpen = function (d, b) {
   modalLoading('Deleted employees (Bin)'); b = null;
   run(b, function () {
     return A('binList').then(function (r) {
-      modal('Deleted employees (Bin)', '<div class="msg i">Deleted employees are kept for ' + r.days + ' days, then permanently removed from the LMS. The KE Employment sheet is never deleted from.</div>' +
-        tbl(['<input type="checkbox" data-ch="binAll">', 'ID', 'Name', 'Deleted', 'By', 'Days left', 'KE sheet', ''], r.list.map(function (x) {
-          return '<tr><td><input type="checkbox" class="bck" value="' + esc(x.id) + '"></td><td>' + esc(x.id) + '</td><td>' + esc(x.name) + '</td><td>' + esc(x.at) + '</td><td>' + esc(x.by) + '</td><td class="num">' + x.left + '</td><td>' + esc(x.sync) + '</td><td><button class="btn sm ok" data-a="binRestore" data-id="' + esc(x.id) + '">Restore</button></td></tr>';
+      modal('Deleted employees (Bin)', '<div class="msg i">Deleted employees are kept for ' + r.days + ' days, then permanently removed.</div>' +
+        tbl(['<input type="checkbox" data-ch="binAll">', 'ID', 'Name', 'Deleted', 'By', 'Days left', ''], r.list.map(function (x) {
+          return '<tr><td><input type="checkbox" class="bck" value="' + esc(x.id) + '"></td><td>' + esc(x.id) + '</td><td>' + esc(x.name) + '</td><td>' + esc(x.at) + '</td><td>' + esc(x.by) + '</td><td class="num">' + x.left + '</td><td><button class="btn sm ok" data-a="binRestore" data-id="' + esc(x.id) + '">Restore</button></td></tr>';
         }), 'The Bin is empty.'), '<button class="btn gr" data-a="mclose">Close</button><button class="btn bad" data-a="binDelSel">Delete selected</button><button class="btn bad" data-a="binDelAll">Delete all</button><button class="btn gr" data-a="binPurge">Remove expired now</button>');
     });
   });
@@ -5689,38 +5762,24 @@ CHG.binAll = function (el) { $$('.bck').forEach(function (c) { c.checked = el.ch
 H.binDelSel = function (d, b) {
   var ids = $$('.bck:checked').map(function (c) { return c.value; });
   if (!ids.length) { toast('Please tick at least one employee.', true); return; }
-  ask('Permanently delete ' + ids.length + ' selected employee(s) and all their LMS records? This cannot be undone.', 'Yes, delete', 'bad').then(function (y) {
+  ask('Permanently delete ' + ids.length + ' selected employee(s) and all their records? This cannot be undone.', 'Yes, delete', 'bad').then(function (y) {
     if (!y) return;
     binBusy('Deleting ' + ids.length + ' employee(s)...');
     run(null, function () { return A('binDelete', { ids: ids }).then(function (r) { toast(r.message); H.binOpen({}, null); }); });
   });
 };
 H.binDelAll = function (d, b) {
-  ask('Permanently delete EVERY employee in the Bin and all their LMS records? This cannot be undone.', 'Yes, delete all', 'bad').then(function (y) {
+  ask('Permanently delete EVERY employee in the Bin and all their records? This cannot be undone.', 'Yes, delete all', 'bad').then(function (y) {
     if (!y) return;
     binBusy('Deleting all employees in the Bin...');
     run(null, function () { return A('binDelete', { all: true }).then(function (r) { toast(r.message); H.binOpen({}, null); }); });
-  });
-};
-H.migOpen = function (d, b) {
-  run(b, function () {
-    return A('keMigrationPreview').then(function (r) {
-      var body = '<div class="msg w">Review the changes. Every leave application, ledger entry, bonus and penalty record moves to the new ID. A backup copy of the LMS file is made first.</div>' +
-        tbl(['Name in LMS', 'Name in KE sheet', 'Current ID', 'New ID'], r.plan.map(function (x) { return '<tr><td>' + esc(x.name) + '</td><td>' + esc(x.regName) + '</td><td>' + esc(x.oldId) + '</td><td><b>' + esc(x.newId) + '</b></td></tr>'; }), 'No IDs need to change.') +
-        (r.notes.length ? '<div class="msg i" style="margin-top:10px">' + r.notes.map(esc).join('<br>') + '</div>' : '');
-      modal('Match LMS IDs with KE Employment', body, '<button class="btn gr" data-a="mclose">Close</button>' + (r.plan.length ? '<button class="btn" data-a="migDo">Apply changes</button>' : ''));
-    });
-  });
-};
-H.migDo = function (d, b) {
-  ask('Change these employee IDs now? This renames the ID in all their LMS records. Their open sessions end and they log in again.', 'Yes, apply', '').then(function (y) {
-    if (y) run(null, function () { return A('keMigrationApply', { confirm: true }).then(function (r) { closeModal(); toast(r.message); reload(); }); });
   });
 };
 /* ======================= EMPLOYEE DOCUMENTS (Aadhaar / PAN / Passbook) ======================= */
 var ED = null, ED_MAX = 5 * 1024 * 1024;
 function edSize(kb) { return kb >= 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB'; }
 function edDraw() {
+  avWatch();
   var h = '<div class="msg w">Private ID documents. Only Admins can open them and every view is saved in the System Log. PDF, JPG or PNG, up to 5 MB each.</div>';
   Object.keys(ED.types).forEach(function (k) {
     var items = ED.list.filter(function (x) { return x.type === k; });
@@ -5728,7 +5787,7 @@ function edDraw() {
     h += items.length ? items.map(function (x) {
       return '<div class="mw-r"><div class="mw-c col"><b>' + esc(x.name) + '</b><span class="hint">' + esc(edSize(x.kb)) + ' &middot; ' + esc(x.at) + ' &middot; ' + esc(x.by) + '</span></div>' +
         '<div class="rl-b"><button class="btn sm" data-a="docView" data-id="' + esc(x.id) + '">View</button>' +
-        (ED.owner ? '<button class="btn sm bad" data-a="docDel" data-id="' + esc(x.id) + '">Delete</button>' : '') + '</div></div>';
+        (ED.owner ? (ED.cf === x.id ? '<span class="hint" style="margin-right:6px">Delete this file?</span><button class="btn sm gr" data-a="docDelNo">No</button><button class="btn sm bad" data-a="docDelYes" data-id="' + esc(x.id) + '">Yes, delete</button>' : '<button class="btn sm bad" data-a="docDel" data-id="' + esc(x.id) + '">Delete</button>') : '') + '</div></div>';
     }).join('') : '<div class="hint">Nothing uploaded yet.</div>';
     h += '<input type="file" id="edf_' + k + '" class="pn-file" accept="' + (k === 'PHOTO' ? '.jpg,.jpeg,.png,image/jpeg,image/png' : '.pdf,.jpg,.jpeg,.png,image/jpeg,image/png,application/pdf') + '" data-ch="edPick" data-t="' + k + '">' +
       '<label class="btn sm ghost pn-lb" for="edf_' + k + '" style="margin-top:8px">+ Upload ' + esc(ED.types[k]) + '</label></div>';
@@ -5757,7 +5816,7 @@ function edPrepare(f, type) {
       var im = new Image();
       im.onerror = function () { rej(new Error('That photo could not be read.')); };
       im.onload = function () {
-        var max = type === 'PHOTO' ? 900 : 1600, q = type === 'PHOTO' ? 0.85 : 0.78;
+        var max = type === 'PHOTO' ? 400 : 1600, q = type === 'PHOTO' ? 0.8 : 0.78;
         var k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k);
         var c = document.createElement('canvas'); c.width = w; c.height = h;
         var cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(im, 0, 0, w, h);
@@ -5771,18 +5830,48 @@ function edPrepare(f, type) {
   });
 }
 function edReq() { return 'D' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+var EDP = null;
+function edProgSet(p, label) {
+  var l = document.getElementById('edpl'), n = document.getElementById('edpp'), i = document.getElementById('edpi');
+  if (label && l) l.textContent = label;
+  if (n) n.textContent = Math.round(p) + '%';
+  if (i) i.style.width = p + '%';
+}
+function edProgStart(label) {
+  edProgStop();
+  var mb = document.querySelector('#modal .mb'); if (!mb) return;
+  var d = document.createElement('div'); d.id = 'edprog'; d.className = 'edp';
+  d.innerHTML = '<div class="edp-t"><span id="edpl"></span><b id="edpp">0%</b></div><div class="edp-bar"><i id="edpi"></i></div>';
+  mb.insertBefore(d, mb.firstChild); mb.scrollTop = 0;
+  EDP = { p: 2, cap: 25, t: null };
+  edProgSet(EDP.p, label);
+  EDP.t = setInterval(function () {
+    if (!EDP) return;
+    EDP.p = Math.min(EDP.cap, EDP.p + Math.max((EDP.cap - EDP.p) * 0.08, 0.2));
+    edProgSet(EDP.p);
+  }, 300);
+}
+function edProgPhase(cap, label) { if (EDP) { EDP.cap = cap; edProgSet(EDP.p, label); } }
+function edProgStop() {
+  if (EDP && EDP.t) clearInterval(EDP.t);
+  EDP = null;
+  var d = document.getElementById('edprog'); if (d && d.parentNode) d.parentNode.removeChild(d);
+}
 CHG.edPick = function (el) {
   var f = el.files && el.files[0], type = el.getAttribute('data-t');
   if (!f || !ED || ED.busy) return;
+  ED.busy = true;
+  edProgStart('Preparing file...');
   edPrepare(f, type).then(function (file) {
     el.value = '';
-    ED.busy = true;
+    edProgPhase(90, 'Uploading to Drive...');
     return run(null, function () {
       return A('empDocUpload', { empId: ED.id, type: type, file: file, requestId: edReq() })
-        .then(function (r) { toast(r.message); return A('empDocList', { empId: ED.id }); })
-        .then(function (r) { ED.list = r.list; edDraw(); });
-    }, 'Uploading...').then(function () { if (ED) ED.busy = false; });
-  }).catch(function (e) { el.value = ''; toast(e.message, true); });
+        .then(function (r) { edProgPhase(99, 'Saving...'); edProgSet(95); toast(r.message); return A('empDocList', { empId: ED.id }); })
+        .then(function (r) { edProgSet(100, 'Done'); ED.list = r.list; edDraw(); });
+    }, 'Uploading...');
+  }).catch(function (e) { el.value = ''; toast(e.message, true); })
+    .then(function () { edProgStop(); if (ED) ED.busy = false; });
 };
 H.docView = function (d, b) {
   run(b, function () {
@@ -5797,13 +5886,18 @@ H.docView = function (d, b) {
 };
 H.docSave = function (d) { if (S.docData) saveFile(d.n, d.m, S.docData); };
 H.docBack = function () { S.docData = null; if (ED) H.docOpen({ id: ED.id }); else closeModal(); };
-H.docDel = function (d) {
-  ask('Delete this document? The file goes to the Drive trash and cannot be restored from the portal.', 'Yes, delete', 'bad').then(function (y) {
-    if (!y) { if (ED) H.docOpen({ id: ED.id }); return; }
-    run(null, function () {
-      return A('empDocDelete', { id: d.id }).then(function (r) { toast(r.message); H.docOpen({ id: ED.id }); });
-    });
-  });
+H.docDel = function (d) { if (!ED || ED.busy) return; ED.cf = d.id; edDraw(); };
+H.docDelNo = function () { if (!ED) return; ED.cf = null; edDraw(); };
+H.docDelYes = function (d) {
+  if (!ED || ED.busy) return;
+  var id = d.id;
+  ED.busy = true; ED.cf = null; edDraw();
+  edProgStart('Deleting file...'); edProgPhase(90, 'Deleting from Drive...');
+  run(null, function () {
+    return A('empDocDelete', { id: id })
+      .then(function (r) { edProgPhase(99, 'Refreshing...'); edProgSet(95); toast(r.message); return A('empDocList', { empId: ED.id }); })
+      .then(function (r) { edProgSet(100, 'Done'); ED.list = r.list; edDraw(); });
+  }).then(function () { edProgStop(); if (ED) ED.busy = false; });
 };
 function ini_(n) { return String(n || '?').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase(); }
 
@@ -5987,28 +6081,28 @@ H.unaDelDo = function (d, b) {
   });
 };
 
-/* ======================= ADMIN: Diwali bonus ======================= */
+/* ======================= ADMIN: Festival bonus ======================= */
 PG.bonus = function () {
   return A('bonusList', { year: S.byr || '' })
     .then(function (d) {
     if (d.restricted) {
-      main('<h2>Diwali Bonus</h2><div class="card" style="text-align:center;padding:40px 20px;border:1px dashed #b9c6d4"><div style="font-size:30px">&#128274;</div><h3 style="margin-top:8px">Bonus details are restricted</h3><p class="mut" style="max-width:380px;margin:6px auto 0">Employee-wise eligibility, amounts and payment status can be viewed by the Primary Admin only.</p></div>');
+      main('<h2>Festival Bonus</h2><div class="card" style="text-align:center;padding:40px 20px;border:1px dashed #b9c6d4"><div style="font-size:30px">&#128274;</div><h3 style="margin-top:8px">Bonus details are restricted</h3><p class="mut" style="max-width:380px;margin:6px auto 0">Employee-wise eligibility, amounts and payment status can be viewed by the Primary Admin only.</p></div>');
       return;
     }
     S.byr = d.year; S.bon = d;
-    main('<h2>Diwali Bonus</h2>' + ((d.warn || d.autoErr) ? '<div class="msg w">' + esc(d.warn || d.autoErr) + '</div>' : '') + '<div class="msg i">Only Casual Leave that actually lapsed on or before the cutoff date counts. Used CL and CL not yet lapsed at the cutoff are excluded. Cutoff date, payment date and formula are set in <b>Settings &gt; Diwali Bonus</b>.</div>' +
-      '<div class="card"><div class="bar"><div>' + fld('Bonus year', '<input type="number" id="by2" value="' + d.year + '">') + '</div><div>' + fld('Cutoff date', '<input type="date" id="bc" value="' + esc(d.cutoff) + '">') + '</div><div><button class="btn" data-a="bonusCalc">Calculate eligibility</button></div></div><div class="hint">Rule in use: <b>' + esc(d.rule.name) + '</b> (' + esc(d.rule.desc) + '). Change it in Settings &gt; Diwali Bonus. Processed and Paid records are never overwritten by recalculation.</div></div>' +
+    main('<h2>Festival Bonus</h2>' + ((d.warn || d.autoErr) ? '<div class="msg w">' + esc(d.warn || d.autoErr) + '</div>' : '') + '<div class="msg i">Only Casual Leave that actually lapsed on or before the cutoff date counts. Used CL and CL not yet lapsed at the cutoff are excluded. Cutoff date, payment date and formula are set in <b>Settings &gt; Festival Bonus</b>.</div>' +
+      '<div class="card"><div class="bar"><div>' + fld('Bonus year', '<input type="number" id="by2" value="' + d.year + '">') + '</div><div>' + fld('Cutoff date', '<input type="date" id="bc" value="' + esc(d.cutoff) + '">') + '</div><div><button class="btn" data-a="bonusCalc">Calculate eligibility</button></div></div><div class="hint">Rule in use: <b>' + esc(d.rule.name) + '</b> (' + esc(d.rule.desc) + '). Change it in Settings &gt; Festival Bonus. Processed and Paid records are never overwritten by recalculation.</div></div>' +
       '<h3 style="margin:4px 0 2px">Employee-wise bonus ' + d.year + '</h3><div class="hint" style="margin:0 0 10px">Cutoff: <b>' + (fd(d.cutoff) || 'not set') + '</b>. Green cards have eligible CL.</div><div class="bzw">' + bonusList(d.rows) + '</div>');
   });
 };
 H.bonusCalc = function (d, b) { S.byr = v('by2'); run(b, function () { return A('bonusCompute', { year: v('by2'), cutoff: v('bc') }).then(function (r) { if (r && r.restricted) { reload(); return; } var warn = r.warn; delete r.warn; S.byr = r.year; dropPrefix('adm|bonusList|'); RC[ckey('adm|bonusList', { year: r.year })] = { d: r, s: JSON.stringify(r), t: Date.now() }; return PG.bonus().then(function () { toast('Eligibility calculated.'); if (warn) toast(warn, true); }); }); }); };
 H.bonusEdit = function (d) {
   var r = S.bon && S.bon.rows.filter(function (x) { return x.empId === d.id; })[0]; S.bid = d.id;
-  if (!r) { toast('Open the Diwali Bonus page first.', true); return; }
+  if (!r) { toast('Open the Festival Bonus page first.', true); return; }
   modal('Bonus - ' + r.name, '<div class="kv"><b>Eligible CL</b><span>' + r.eligible + '</span></div><div class="row"><div>' + fld('Status', '<select id="bs">' + opts([['Pending', 'Pending'], ['Processed', 'Processed'], ['Paid', 'Paid']], r.status) + '</select>') + '</div><div>' + fld('Final bonus amount (Rs)', '<input type="number" id="ba" value="' + esc(r.amount) + '">') + '</div><div>' + fld('Payment date', '<input type="date" id="bp" value="' + esc(r.payDate) + '">') + '</div></div>' + fld('Processing remarks', '<input type="text" id="br" value="' + esc(r.remarks) + '">'), '<button class="btn gr" data-a="mclose">Cancel</button><button class="btn" data-a="bonusSave">Save</button>');
 };
 H.bonusSave = function (d, b) { run(b, function () { return A('bonusSave', { year: S.byr, employeeId: S.bid, status: v('bs'), amount: v('ba'), paymentDate: v('bp'), remarks: v('br') }).then(function (r) { closeModal(); toast(r.message); reload(); }); }); };
-/* ---- Diwali bonus: Done / Undo ---- */
+/* ---- Festival bonus: Done / Undo ---- */
 H.bonusDone = function (d) {
   var r = S.bon && S.bon.rows.filter(function (x) { return x.empId === d.id; })[0]; if (!r) return;
   ask('Mark the bonus of ' + r.name + ' as Done? Rs ' + r.amount + ' will be added to the payslip of the month of the payment date (' + (fd(r.payDate) || 'not set') + ').', 'Yes, done', 'ok').then(function (y) {
@@ -6063,7 +6157,7 @@ function wageCard(w) {
     (w.extra ? '<span class="pc-ch bn">Extra work <b>&#8377;' + inr(w.extra) + '</b></span>' : '') +
     (w.pending ? '<span class="pc-ch">Awaiting approval <b>' + w.pending + '</b></span>' : '') + '</div>' +
     (w.pending ? '<div class="msg w">' + w.pending + ' day(s) are waiting for Admin approval (&#8377;' + inr(w.holdAmt) + '). If not approved, your pay would be about &#8377;' + inr(w.projected) + '.</div>' : '') +
-    (w.bonus ? '<div class="msg o">Diwali bonus of &#8377;' + inr(w.bonus) + ' is included this month.</div>' : '') +
+    (w.bonus ? '<div class="msg o">Festival bonus of &#8377;' + inr(w.bonus) + ' is included this month.</div>' : '') +
     (w.extra ? '<div class="msg o">Extra work of &#8377;' + inr(w.extra) + ' (' + w.extraDays + (w.extraDays === 1 ? ' day' : ' days') + ') is included this month.</div>' : '') +
     '<div class="hint">Estimate only: it assumes you are present for the rest of the month. One day\'s pay is &#8377;' + inr(w.rate) + ' (salary / ' + w.base + '). The final payslip appears after the month ends.</div></div>';
 }
@@ -6200,7 +6294,7 @@ PG.payOld = function () {
     if (d.restricted) { main('<h2>Payslips</h2><div class="msg w">Payslips are restricted to the Owner admin. The Owner can allow other Admins in Settings &gt; Payslip.</div>'); return; }
     PSM = d.month;
     var warn = '';
-    if (d.salErr) warn += '<div class="msg w">Salary could not be read from KE Employment: ' + esc(d.salErr) + '</div>';
+    if (d.salErr) warn += '<div class="msg w">Salary could not be read: ' + esc(d.salErr) + '</div>';
     if (!d.ended) warn += '<div class="msg i">This month is not over yet. Slips are provisional and will change as attendance is recorded.</div>';
     main('<h2>Payslips</h2>' + warn + '<div class="msg i">Payslips are calculated live from Attendance. To correct one, change the day in Attendance &gt; Daily list; the payslip updates automatically.</div><div class="bar"><div><button class="btn gr" data-a="psGo" data-m="' + esc(d.prev) + '">&laquo; Prev</button> <b style="margin:0 10px">' + esc(d.label) + '</b>' + (d.next ? ' <button class="btn gr" data-a="psGo" data-m="' + esc(d.next) + '">Next &raquo;</button>' : '') + '</div></div><div class="card">' +
       tbl(['Employee', 'Dept', 'Salary', 'Loss-of-pay days', 'Deductions', 'Bonus', 'Net pay', ''], d.rows.map(function (r) {
@@ -6263,7 +6357,7 @@ var rows = S.showInact ? allRows : allRows.filter(function (r) { return !r.inact
     function cur(r) { return d.ended ? (Number(r.balance) || 0) : (Number(r.net) || 0); }
     var curLabel = d.ended ? 'This month due' : 'Earned so far';
     var note = '';
-    if (d.salErr) note += '<div class="msg w">Salary could not be read from KE Employment: ' + esc(d.salErr) + '</div>';
+    if (d.salErr) note += '<div class="msg w">Salary could not be read: ' + esc(d.salErr) + '</div>';
     if (!d.ended) note += '<div class="pc-live"><span class="pc-dot"></span>Month in progress. Slips are provisional and update live from Attendance.</div>';
     var nav = '<div class="pc-top"><div class="cal-nav">' +
       '<button class="btn sm ghost" data-a="psGo" data-m="' + esc(d.prev) + '" aria-label="Previous month">&lsaquo;</button>' + mPick('psGo', d.month) +
@@ -6417,14 +6511,26 @@ function ctl(it) {
   var id = 's_' + it.key, dis = (it.locked || it.type === 'readonly') ? ' disabled' : '', val = String(it.value), base = ' id="' + id + '" data-k="' + it.key + '" data-o="' + esc(val) + '"' + dis;
   if (it.type === 'bool') { var on = val.toUpperCase() === 'TRUE'; return '<select' + base + '><option value="TRUE"' + (on ? ' selected' : '') + '>Yes</option><option value="FALSE"' + (on ? '' : ' selected') + '>No</option></select>'; }
   if (it.type.indexOf('select:') === 0) return '<select' + base + '>' + opts(it.type.slice(7).split('|').map(function (x) { return [x, x]; }), val) + '</select>';
+  if (it.type === 'multiday') {
+    var wdn = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], wds = val.split(',').map(function (x) { return x.trim(); });
+    return '<div style="display:flex;flex-wrap:wrap;gap:6px 14px"><input type="hidden"' + base + ' value="' + esc(val) + '">' + wdn.map(function (n) {
+      return '<label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" data-ch="wdPick" data-for="' + id + '" value="' + n + '"' + (wds.indexOf(n) > -1 ? ' checked' : '') + dis + '> ' + n.slice(0, 3) + '</label>';
+    }).join('') + '</div>';
+  }
   if (it.type === 'number') return '<input type="number" step="any"' + base + ' value="' + esc(val) + '">';
   if (it.type === 'date') return '<input type="date"' + base + ' value="' + esc(val) + '">';
   if (it.type === 'time') return '<input type="time"' + base + ' value="' + esc(val) + '">';
   return '<input type="text"' + base + ' value="' + esc(val) + '">';
 }
+CHG.wdPick = function (el) {
+  var h = document.getElementById(el.getAttribute('data-for')); if (!h) return;
+  var order = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], on = {};
+  Array.prototype.forEach.call(document.querySelectorAll('input[data-for="' + h.id + '"]'), function (c) { if (c.checked) on[c.value] = 1; });
+  h.value = order.filter(function (n) { return on[n]; }).join(',');
+};
 function ruleRows(br) {
   if (!br || br.restricted) return '';
-  return '<div style="border-top:1px solid var(--line);padding:10px 0"><div class="row" style="align-items:center;margin-bottom:14px"><div style="flex:2"><b>Bonus rules</b><div class="hint">The rule marked "In use" is used when you press Calculate eligibility on the Diwali Bonus page. Press + to add your own rule.</div></div><div style="flex:1.4;text-align:right">' + (br.canEdit ? '<button class="btn sm" data-a="ruleForm">+ Add rule</button>' : '') + '</div></div><div class="rl">' +
+  return '<div style="border-top:1px solid var(--line);padding:10px 0"><div class="row" style="align-items:center;margin-bottom:14px"><div style="flex:2"><b>Bonus rules</b><div class="hint">The rule marked "In use" is used when you press Calculate eligibility on the Festival Bonus page. Press + to add your own rule.</div></div><div style="flex:1.4;text-align:right">' + (br.canEdit ? '<button class="btn sm" data-a="ruleForm">+ Add rule</button>' : '') + '</div></div><div class="rl">' +
     br.rules.map(function (r) {
       var on = r.id === br.active;
       var btns = br.canEdit ? (on ? '' : '<button class="btn sm ok" data-a="ruleUse" data-id="' + esc(r.id) + '">Use this</button>') +
@@ -6441,7 +6547,7 @@ PG.set = function () {
     d.items.forEach(function (it) { if (/PAYSLIP.*PENALTY|PENALTY.*PAYSLIP/i.test(it.key)) return; if (!by[it.group]) { by[it.group] = []; groups.push(it.group); } by[it.group].push(it); });
     main('<h2>Settings</h2>' + logoCard() + '<div class="msg i">All company rules are managed here - no code changes needed. Changes take effect immediately and are recorded in the System Log.' + (d.canEditAccess ? '' : ' <b>Admin Access settings can be changed only by the Owner admin.</b>') + '</div><p><button class="btn" data-a="setSave">Save all changes</button> <button class="btn gr" data-a="runMaint">Run daily maintenance now</button> <button class="btn gr" data-a="remNow">Send pending reminder now</button></p>' +
       groups.map(function (g) {
-        return '<div class="card"><h3>' + esc(g) + '</h3>' + by[g].map(function (it) { return '<div class="row" style="align-items:center;border-top:1px solid var(--line);padding:8px 0"><div style="flex:2"><b>' + esc(friendly(it.key)) + '</b><div class="hint">' + esc(it.desc) + '</div></div><div style="flex:1.4">' + ctl(it) + '</div></div>'; }).join('') + (g === 'Diwali Bonus' ? ruleRows(br) : '') + '</div>';
+        return '<div class="card"><h3>' + esc(g) + '</h3>' + by[g].map(function (it) { return '<div class="row" style="align-items:center;border-top:1px solid var(--line);padding:8px 0"><div style="flex:2"><b>' + esc(friendly(it.key)) + '</b><div class="hint">' + esc(it.desc) + '</div></div><div style="flex:1.4">' + ctl(it) + '</div></div>'; }).join('') + (g === 'Festival Bonus' ? ruleRows(br) : '') + '</div>';
       }).join('') + '<p><button class="btn" data-a="setSave">Save all changes</button></p>');
   });
 };
@@ -6460,8 +6566,14 @@ H.ruleDel = function (d) { ask('Delete this bonus rule?', 'Yes, delete', 'bad').
 H.setSave = function (d, b) {
   var ch = {}; $$('[data-k]').forEach(function (e) { if (!e.disabled && String(e.value) !== String(e.getAttribute('data-o'))) ch[e.getAttribute('data-k')] = e.value; });
   if (!Object.keys(ch).length) { toast('No changes to save.'); return; }
-  run(b, function () { return A('saveSettings', { changes: ch }).then(function (r) { toast(r.message); reload(); }); });
+  run(b, function () { return A('saveSettings', { changes: ch }).then(function (r) { if (ch.COMPANY_NAME) coApply(ch.COMPANY_NAME); toast(r.message); reload(); }); });
 };
+function coApply(n) {   // shows a new company name at once, without a re-login
+  n = String(n || '').trim(); if (!n) return;
+  CO = n;
+  var el = document.querySelector('.top .bnm'); if (el && el.firstChild && el.firstChild.nodeType === 3) el.firstChild.nodeValue = n;
+  try { document.title = n + ' - Employee Management'; } catch (e) { }
+}
 H.runMaint = function (d, b) { run(b, function () { return A('runMaintenance').then(function (r) { toast(r.message); }); }); };
 H.remNow = function (d, b) { run(b, function () { return A('sendReminderNow').then(function (r) { toast(r.message); }); }); };
 
@@ -6921,7 +7033,7 @@ var KT_TX = {
       manual: 'Manual Leave Entry se aap kisi employee ki leave khud daal sakte ho.', 'manual.save': 'Notice period ya balance kam ho to override tick karke reason likhiye, phir Save kijiye.',
       una: 'Unauthorized Leave me bina bataye li gayi chhutti record hoti hai. System penalty suggest karta hai, lekin salary apne aap nahi katti.', 'una.add': 'Naya case yahan se record kijiye.',
       bal: 'Balances and Ledger me har employee ka CL aur SL balance hai.', 'bal.ledger': 'Ledger me ek ek entry ki poori history milti hai.', 'bal.adj': 'Zarurat ho to yahan se balance adjust kar sakte ho. Reason likhna zaroori hai.',
-      emps: 'Employees me saare staff ki list hai.', 'emps.new': 'Naya employee yahan se add hota hai. Uski entry KE Employment sheet me bhi apne aap ban jaati hai.',
+      emps: 'Employees me saare staff ki list hai.', 'emps.new': 'Naya employee yahan se add hota hai. Uski poori detail EMPLOYEE DETAILS sheet me apne aap ban jaati hai.',
       'emps.code': 'Employee ko pehli baar login karne ke liye yahan se setup code dete hain.', 'emps.bin': 'Delete kiye gaye employees Bin me tees din tak rehte hain. Tab tak unhe restore kar sakte ho.',
       fvis: 'Field Visits me field staff ka saara kaam dikhta hai.',
       'fvis:v': 'Visits me har customer visit ki details aur photos hain.', 'fvis:t': 'Trips me har din ka odometer aur kitne kilometer chale, woh dikhta hai.',
@@ -6931,7 +7043,7 @@ var KT_TX = {
       sstmt: 'Salary statement me poore mahine ki salary ek table me milti hai.', 'sstmt.dl': 'Isse CSV ya PDF me download kar sakte ho.',
       adv: 'Advances me employee ko diya gaya advance aur uski monthly kist record hoti hai.', 'adv.new': 'Naya advance yahan se daaliye.',
       extra: 'Extra work me kisi din ke extra kaam ka amount daal sakte ho. Yeh amount payslip me jud jaata hai.', 'extra.add': 'Nayi entry yahan se daaliye.',
-      bonus: 'Diwali Bonus me cutoff date tak lapse hui CL ke hisaab se bonus banta hai.', 'bonus.calc': 'Calculate eligibility dabaane par sabka bonus nikal aata hai.',
+      bonus: 'Festival Bonus me cutoff date tak lapse hui CL ke hisaab se bonus banta hai.', 'bonus.calc': 'Calculate eligibility dabaane par sabka bonus nikal aata hai.',
       ahol: 'Public Holidays me saal ki chhuttiyan add aur edit karte hain.', 'ahol.add': 'Nayi holiday yahan se add kijiye.',
       set: 'Settings me company ke saare rules hain: leave policy, notice period, attendance radius, penalty, payslip, sab kuch. Code badalne ki zarurat nahi.',
       'set.save': 'Kuch bhi badalne ke baad Save all changes zaroor dabaiye.',
@@ -6990,7 +7102,7 @@ var KT_TX = {
       manual: 'Manual Leave Entry से आप किसी employee की leave ख़ुद डाल सकते हैं।', 'manual.save': 'Notice period या balance कम हो तो override टिक करके reason लिखिए, फिर Save कीजिए।',
       una: 'Unauthorized Leave में बिना बताए ली गई छुट्टी record होती है। सिस्टम penalty suggest करता है, लेकिन salary अपने आप नहीं कटती।', 'una.add': 'नया case यहाँ से record कीजिए।',
       bal: 'Balances and Ledger में हर employee का CL और SL balance है।', 'bal.ledger': 'Ledger में एक एक entry की पूरी history मिलती है।', 'bal.adj': 'ज़रूरत हो तो यहाँ से balance adjust कर सकते हैं। Reason लिखना ज़रूरी है।',
-      emps: 'Employees में सारे स्टाफ़ की लिस्ट है।', 'emps.new': 'नया employee यहाँ से add होता है। उसकी entry KE Employment sheet में भी अपने आप बन जाती है।',
+      emps: 'Employees में सारे स्टाफ़ की लिस्ट है।', 'emps.new': 'नया employee यहाँ से add होता है। उसकी पूरी detail EMPLOYEE DETAILS sheet में अपने आप बन जाती है।',
       'emps.code': 'Employee को पहली बार login करने के लिए यहाँ से setup code देते हैं।', 'emps.bin': 'Delete किए गए employees Bin में तीस दिन तक रहते हैं। तब तक उन्हें restore कर सकते हैं।',
       fvis: 'Field Visits में field staff का सारा काम दिखता है।',
       'fvis:v': 'Visits में हर customer visit की details और photos हैं।', 'fvis:t': 'Trips में हर दिन का odometer और कितने किलोमीटर चले, वो दिखता है।',
@@ -7000,7 +7112,7 @@ var KT_TX = {
       sstmt: 'Salary statement में पूरे महीने की salary एक table में मिलती है।', 'sstmt.dl': 'इसे CSV या PDF में डाउनलोड कर सकते हैं।',
       adv: 'Advances में employee को दिया गया advance और उसकी monthly किस्त record होती है।', 'adv.new': 'नया advance यहाँ से डालिए।',
       extra: 'Extra work में किसी दिन के extra काम का amount डाल सकते हैं। यह amount payslip में जुड़ जाता है।', 'extra.add': 'नई entry यहाँ से डालिए।',
-      bonus: 'Diwali Bonus में cutoff date तक lapse हुई CL के हिसाब से bonus बनता है।', 'bonus.calc': 'Calculate eligibility दबाने पर सबका bonus निकल आता है।',
+      bonus: 'Festival Bonus में cutoff date तक lapse हुई CL के हिसाब से bonus बनता है।', 'bonus.calc': 'Calculate eligibility दबाने पर सबका bonus निकल आता है।',
       ahol: 'Public Holidays में साल की छुट्टियाँ add और edit करते हैं।', 'ahol.add': 'नई holiday यहाँ से add कीजिए।',
       set: 'Settings में कंपनी के सारे rules हैं: leave policy, notice period, attendance radius, penalty, payslip, सब कुछ। Code बदलने की ज़रूरत नहीं।',
       'set.save': 'कुछ भी बदलने के बाद Save all changes ज़रूर दबाइए।',
@@ -7059,7 +7171,7 @@ var KT_TX = {
       manual: 'With Manual Leave Entry you can enter leave for an employee yourself.', 'manual.save': 'If the notice period or balance is short, tick override and write a reason, then Save.',
       una: 'Unauthorized Leave records leave taken without permission. The system suggests a penalty, but salary is never cut automatically.', 'una.add': 'Record a new case here.',
       bal: 'Balances and Ledger has every employee\'s CL and SL balance.', 'bal.ledger': 'The ledger shows the full history, entry by entry.', 'bal.adj': 'Adjust a balance here when needed. A reason is required.',
-      emps: 'Employees is the list of all staff.', 'emps.new': 'Add a new employee here. Their row in the KE Employment sheet is created automatically too.',
+      emps: 'Employees is the list of all staff.', 'emps.new': 'Add a new employee here. Their full details row is created automatically in the EMPLOYEE DETAILS sheet.',
       'emps.code': 'Give an employee a setup code from here for their first sign-in.', 'emps.bin': 'Deleted employees stay in the Bin for thirty days and can be restored until then.',
       fvis: 'Field Visits shows all the work done by field staff.',
       'fvis:v': 'Visits has the details and photos of every customer visit.', 'fvis:t': 'Trips shows the odometer for each day and how many kilometres were driven.',
@@ -7069,7 +7181,7 @@ var KT_TX = {
       sstmt: 'The Salary statement gives the whole month\'s salary in one table.', 'sstmt.dl': 'Download it as CSV or PDF.',
       adv: 'Advances records money given to an employee and the monthly instalment.', 'adv.new': 'Add a new advance here.',
       extra: 'In Extra work you can add an amount for extra work on a day. It is added to the payslip.', 'extra.add': 'Add a new entry here.',
-      bonus: 'The Diwali Bonus is worked out from CL that lapsed up to the cutoff date.', 'bonus.calc': 'Press Calculate eligibility to work out everyone\'s bonus.',
+      bonus: 'The Festival Bonus is worked out from CL that lapsed up to the cutoff date.', 'bonus.calc': 'Press Calculate eligibility to work out everyone\'s bonus.',
       ahol: 'Add and edit the year\'s holidays in Public Holidays.', 'ahol.add': 'Add a new holiday here.',
       set: 'Settings has all the company rules: leave policy, notice period, attendance radius, penalties, payslips and more. No code changes needed.',
       'set.save': 'After changing anything, always press Save all changes.',
@@ -8436,7 +8548,7 @@ setTimeout(function () {   // decorative font loads after the page is already vi
 (function () {
   var st = null; try { st = JSON.parse(localStorage.getItem('kl') || sessionStorage.getItem('kl') || 'null'); } catch (e) { }
   if (st && st.token && st.role) {
-    S.role = st.role; S.token = st.token; S.user = st.user; S.cfg = st.cfg || {}; pcLoad(); attRestore(); $('#boot').style.display = 'none'; shell();
+    S.role = st.role; S.token = st.token; S.user = st.user; S.cfg = st.cfg || {}; pcLoad(); attRestore(); avRestore(); $('#boot').style.display = 'none'; shell(); avLoad();
     if (S.role === 'adm') A('listEmployees').then(function (l) { S.emps = l; }).catch(function () { });
     H.go({ p: S.role === 'emp' ? 'home' : 'dash' });
 
