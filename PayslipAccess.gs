@@ -71,9 +71,9 @@ function empPayslipPdf_(ctx, p) {
   return { name: name, mime: 'application/pdf', data: Utilities.base64Encode(blob.getBytes()) };
 }
 
-/* ---------- Diwali bonus: Done / Undo ---------- */
+/* ---------- Festival bonus: Done / Undo ---------- */
 function adminBonusDone_(ctx, p) {
-  if (!bonusAllowed_(ctx)) fail_('Diwali Bonus details are restricted to the Owner admin.');
+  if (!bonusAllowed_(ctx)) fail_('Festival Bonus details are restricted to the Owner admin.');
   const y = Number(p.year), undo = !!p.undo;
   let msg = '';
   withLock_(() => {
