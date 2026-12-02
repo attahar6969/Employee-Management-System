@@ -23,12 +23,15 @@ function fldActor_(ctx, p) {
 const FLD_GOOD_M_ = 50;                 // metres: this accurate or better = "Accurate location"
 const FLD_SELFIE_MAX_B64_ = 400000;     // selfie size limit, same as attendance (Step 3 adds its own constant for card/requirement photos)
 
+/** Drive folder name, built from the company name in Settings. */
+function fldFolderName_() { return companyShort_() + ' Field Photos'; }
+
 function fldFolderId_() {
   const p = PropertiesService.getScriptProperties();
   const cur = p.getProperty('FIELD_FOLDER_ID');
   if (cur) { try { DriveApp.getFolderById(cur); return cur; } catch (e) { /* recreate */ } }
-  const it = DriveApp.getFoldersByName('Kisan Field Photos');
-  const f = it.hasNext() ? it.next() : DriveApp.createFolder('Kisan Field Photos');
+  const it = DriveApp.getFoldersByName(fldFolderName_());
+  const f = it.hasNext() ? it.next() : DriveApp.createFolder(fldFolderName_());
   p.setProperty('FIELD_FOLDER_ID', f.getId());
   return f.getId();
 }
@@ -282,8 +285,6 @@ function fldVisitSave_(ctx, p) {
     });
   } catch (e) { trash(); throw e; }
   if (dupRow) { trash(); return plain_({ duplicate: true, message: 'This visit was already saved.', visit: fldVisitOut_(dupRow) }); }
-  try { fldPushSales_(res, card ? card.url : '', req ? req.url : ''); }
-  catch (e) { log_(ctx, 'FIELD_SALES_PUSH_FAILED', 'FIELD', res['Visit ID'], '', '', String(e), 'ERROR'); }   // never blocks saving the visit
   return plain_({ duplicate: false, message: 'Visit saved' + (d.customer ? ' for ' + d.customer : '') + '.', visit: fldVisitOut_(res),
     purpose: d.purpose, nextAction: d.nextAction });
 }
@@ -373,144 +374,4 @@ function fldOdo_(ctx, p) {
   return plain_({ duplicate: false, trip: tr, message: type === 'START'
     ? 'Odometer start saved at ' + t + ' (' + km + ' km). Take the selfie when you reach the visit site.'
     : 'Odometer end saved (' + km + ' km). Trip distance: ' + tr.distance + ' km.' });
-}
-/* ================= PUSH VISITS TO SALES TRACKER ================= */
-const FLD_SALES_HEAD_ = ['Date & Time', 'Customer', 'Contact Person', 'Designation', 'Phone', 'Email', 'Address', 'Customer Type',
-  'Purpose', 'Product', 'Discussion', 'Interest', 'Timeline', 'Expected Order (Rs)', 'Next Action', 'Amount Collected (Rs)',
-  'Visited By', 'Card Photo', 'Requirement Photo', 'Visit ID'];
-
-function fldSalesSheet_() {
-  const id = String(S_('SALES_TRACKER_ID') || '').trim();
-  if (!id) return null;
-  const ss = SpreadsheetApp.openById(id);
-  let sh = ss.getSheetByName('Field Visit');
-  if (!sh) sh = ss.insertSheet('Field Visit');
-  if (!sh.getRange(1, 1).getValue()) {
-    sh.getRange(1, 1, 1, FLD_SALES_HEAD_.length).setValues([FLD_SALES_HEAD_])
-      .setBackground('#1a4e8a').setFontColor('#ffffff').setFontWeight('bold').setVerticalAlignment('middle').setWrap(true);
-    sh.setRowHeight(1, 36); sh.setFrozenRows(1);
-    sh.getRange(2, 1, 2000, 1).setNumberFormat('dd-mmm-yyyy hh:mm');
-    sh.getRange(2, 5, 2000, 1).setNumberFormat('@');
-    sh.setColumnWidths(1, FLD_SALES_HEAD_.length, 140);
-    sh.setColumnWidth(11, 320);
-  }
-  return sh;
-}
-
-/** Adds one visit as a new row at the bottom. A visit already there (same Visit ID) is skipped. */
-function fldPushSales_(r, cardUrl, reqUrl) {
-  const sh = fldSalesSheet_();
-  if (!sh) return false;
-  const vid = String(r['Visit ID']), last = sh.getLastRow();
-  if (last > 1 && sh.getRange(2, 20, last - 1, 1).getValues().some(x => String(x[0]) === vid)) return false;
-  const row = last + 1;
-  sh.getRange(row, 1, 1, 20).setValues([[
-    r['Visit At'], r['Customer'], r['Contact Person'], r['Designation'], String(r['Phone'] || ''), r['Email'], r['Address'], r['Customer Type'],
-    r['Purpose'], r['Product'], r['Discussion'], r['Interest Level'], r['Expected Timeline'], r['Expected Order Size'], r['Next Action'],
-    r['Amount Collected'], r['Employee Names'], '', '', vid]]);
-  const link = (c, u) => { if (u) sh.getRange(row, c).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('View').setLinkUrl(u).build()); };
-  link(18, cardUrl); link(19, reqUrl);
-  return true;
-}
-
-/** Owner: run ONCE from the editor to copy the visits already saved. Safe to run again (no duplicates). */
-function fldSalesBackfill() {
-  assertOwnerRun_();
-  let n = 0;
-  readAll_('FLV').sort((a, b) => a['Visit At'] - b['Visit At']).forEach(r => {
-    const url = id => { const p = id ? readWhere_('FLP', 'Photo ID', String(id))[0] : null; return p ? String(p['Photo URL'] || '') : ''; };
-    if (fldPushSales_(r, url(r['Card Photo ID']), url(r['Requirement Photo ID']))) n++;
-  });
-  Logger.log(n + ' visit(s) copied to Sales Tracker.');
-  return n;
-}
-const FLD_VISIT_TAB_ = 'FIELD VISITS';   // must match the tab name in EMS exactly
-
-/** Fires instantly when someone edits a cell. Only reacts to the FIELD VISITS tab. */
-function fldOnEditInstant_(e) {
-  try {
-    if (e && e.range && e.range.getSheet().getName() !== FLD_VISIT_TAB_) return;
-    fldSalesSyncTimer();
-  } catch (err) { Logger.log('Instant sync (edit) failed: ' + err); }
-}
-
-/** Fires instantly when a row is deleted or inserted, or when the sheet structure changes. */
-function fldOnChangeInstant_(e) {
-  try {
-    const t = e && e.changeType;
-    if (t && ['REMOVE_ROW', 'INSERT_ROW', 'EDIT', 'OTHER'].indexOf(t) < 0) return;
-    fldSalesSyncTimer();
-  } catch (err) { Logger.log('Instant sync (change) failed: ' + err); }
-}
-
-/** Owner: run ONCE from the editor. Installs the instant triggers. Safe to run again. */
-function fldSalesInstallInstant() {
-  assertOwnerRun_();
-  const mine = ['fldOnEditInstant_', 'fldOnChangeInstant_'];
-  ScriptApp.getProjectTriggers()
-    .filter(t => mine.indexOf(t.getHandlerFunction()) >= 0)
-    .forEach(t => ScriptApp.deleteTrigger(t));
-  const ss = ss_();
-  ScriptApp.newTrigger('fldOnEditInstant_').forSpreadsheet(ss).onEdit().create();
-  ScriptApp.newTrigger('fldOnChangeInstant_').forSpreadsheet(ss).onChange().create();
-  fldSalesSyncTimer();
-  return 'Instant sync installed.';
-}
-/** Rewrites the Sales Tracker "Field Visit" sheet to match EMS FIELD VISITS exactly (add, edit, delete). */
-function fldSalesRebuild_() {
-  const sh = fldSalesSheet_();
-  if (!sh) return 0;
-
-  const photoUrl = {};
-  readAll_('FLP').forEach(p => { photoUrl[String(p['Photo ID'])] = String(p['Photo URL'] || ''); });
-
-  const visits = readAll_('FLV')
-    .filter(r => r['Visit At'] instanceof Date)
-    .sort((a, b) => a['Visit At'] - b['Visit At']);
-
-  const cols = FLD_SALES_HEAD_.length;
-  const last = sh.getLastRow();
-  if (last > 1) sh.getRange(2, 1, last - 1, cols).clearContent();
-  if (!visits.length) return 0;
-
-  const n = visits.length;
-  sh.getRange(2, 1, n, 1).setNumberFormat('dd-mmm-yyyy hh:mm');
-  sh.getRange(2, 5, n, 1).setNumberFormat('@');
-
-  const vals = visits.map(r => [
-    r['Visit At'], r['Customer'], r['Contact Person'], r['Designation'], String(r['Phone'] || ''), r['Email'], r['Address'],
-    r['Customer Type'], r['Purpose'], r['Product'], r['Discussion'], r['Interest Level'], r['Expected Timeline'],
-    r['Expected Order Size'], r['Next Action'], r['Amount Collected'], r['Employee Names'], '', '', String(r['Visit ID'])
-  ]);
-  sh.getRange(2, 1, n, cols).setValues(vals);
-
-  const linkCell = u => u
-    ? SpreadsheetApp.newRichTextValue().setText('View').setLinkUrl(u).build()
-    : SpreadsheetApp.newRichTextValue().setText('').build();
-  sh.getRange(2, 18, n, 1).setRichTextValues(visits.map(r => [linkCell(photoUrl[String(r['Card Photo ID'])])]));
-  sh.getRange(2, 19, n, 1).setRichTextValues(visits.map(r => [linkCell(photoUrl[String(r['Requirement Photo ID'])])]));
-  return n;
-}
-
-/** Runs automatically (trigger). Safe if two runs overlap. */
-function fldSalesSyncTimer() {
-  const lock = LockService.getScriptLock();
-  if (!lock.tryLock(30000)) return;
-  try {
-    const n = fldSalesRebuild_();
-    Logger.log('Sales Tracker synced: ' + n + ' visit(s).');
-  } finally {
-    lock.releaseLock();
-  }
-}
-
-/** Owner: run ONCE from the editor. Creates the 5-minute safety-net trigger. Safe to run again. */
-function fldSalesInstallTrigger() {
-  assertOwnerRun_();
-  ScriptApp.getProjectTriggers()
-    .filter(t => t.getHandlerFunction() === 'fldSalesSyncTimer')
-    .forEach(t => ScriptApp.deleteTrigger(t));
-  ScriptApp.newTrigger('fldSalesSyncTimer').timeBased().everyMinutes(5).create();
-  fldSalesSyncTimer();
-  return 'Automatic sync installed (every 5 minutes).';
 }
