@@ -31,7 +31,7 @@ function attRegisterData_(y, m, opt) {
   const firstIso = iso_(new Date(y, m - 1, 1)), lastIso = iso_(new Date(y, m, 0));
   const hol = {}, rowsBy = {}, leaveBy = {};
   readAll_('HOL').forEach(h => { if (h['Status'] === 'Active' && h['Holiday Date'] instanceof Date) hol[iso_(h['Holiday Date'])] = String(h['Holiday Name']); });
-  const wo = DOW_.indexOf(S_('WEEKLY_OFF') || 'Sunday'), woi = wo < 0 ? 0 : wo;
+  const woi = weeklyOffDays_();
   readAttMonth_(y, m).forEach(r => {
     if (!(r['Date'] instanceof Date)) return;
     const k = iso_(r['Date']);
