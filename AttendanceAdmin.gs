@@ -15,10 +15,10 @@ function attBulkContext_(ymd) {
     if (leaveDays_(a['From Date'], a['To Date']).some(d => iso_(d) === ymd)) leave[String(a['Employee ID'])] = a['Leave Type'];
   });
   readAttDay_(ymd).forEach(r => { rows[String(r['Employee ID'])] = r; });
-  const wo = DOW_.indexOf(S_('WEEKLY_OFF') || 'Sunday');
+  const wo = weeklyOffDays_();
   const una = {}, um = unaDateMap_();
   Object.keys(um).forEach(k => { const q = k.split('|'); if (q[1] === ymd) una[q[0]] = um[k]; });
-  return { hol: hol, leave: leave, rows: rows, una: una, wo: wo < 0 ? 0 : wo };
+  return { hol: hol, leave: leave, rows: rows, una: una, wo: wo };
 }
 
 /** [group, label] for the screen. */
