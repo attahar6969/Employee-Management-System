@@ -6,8 +6,9 @@
 function attFolderId_() {
   const cur = S_('ATTENDANCE_PHOTO_FOLDER_ID').trim();
   if (cur) { try { DriveApp.getFolderById(cur); return cur; } catch (e) { /* recreate */ } }
-  const it = DriveApp.getFoldersByName('Kisan Attendance Photos');
-  const f = it.hasNext() ? it.next() : DriveApp.createFolder('Kisan Attendance Photos');
+  const nm = companyShort_() + ' Attendance Photos';
+  const it = DriveApp.getFoldersByName(nm);
+  const f = it.hasNext() ? it.next() : DriveApp.createFolder(nm);
   withLock_(() => setSettingRaw_({ email: 'SETUP', role: 'OWNER' }, 'ATTENDANCE_PHOTO_FOLDER_ID', f.getId()));
   return f.getId();
 }
@@ -27,6 +28,15 @@ function attSetup() {
 }
 
 /* ================= STAGE 3: EMPLOYEE ATTENDANCE ================= */
+/** Weekly off days as day numbers (0 = Sunday ... 6 = Saturday). The setting holds one name ("Sunday") or several ("Saturday,Sunday"). */
+function weeklyOffDays_() {
+  const out = [];
+  String(S_('WEEKLY_OFF') || 'Sunday').split(',').forEach(x => {
+    const i = DOW_.indexOf(String(x).trim());
+    if (i > -1 && out.indexOf(i) < 0) out.push(i);
+  });
+  return out.length ? out : [0];
+}
 const ATT_STATUSES_ = ['Present', 'Pending approval', 'Absent', 'Half day', 'CL', 'SL', 'Other leave', 'Paid holiday', 'Weekly off'];
 const DOW_ = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS_LONG_ = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -96,9 +106,9 @@ function attContext_(emp, y, m) {
   });
   const hol = {};
   readAll_('HOL').forEach(h => { if (h['Status'] === 'Active' && h['Holiday Date'] instanceof Date) hol[iso_(h['Holiday Date'])] = String(h['Holiday Name']); });
-  const wo = DOW_.indexOf(S_('WEEKLY_OFF') || 'Sunday');
+  const wo = weeklyOffDays_();
   const una = {}; const unaAll = unaDateMap_(empId); Object.keys(unaAll).forEach(k => { una[k.split('|')[1]] = unaAll[k]; });
-  return { rows: rows, leave: leave, hol: hol, una: una, wo: wo < 0 ? 0 : wo, joining: emp['Joining Date'] instanceof Date ? iso_(emp['Joining Date']) : '' };
+  return { rows: rows, leave: leave, hol: hol, una: una, wo: wo, joining: emp['Joining Date'] instanceof Date ? iso_(emp['Joining Date']) : '' };
 }
 /** Order: attendance row, approved leave, public holiday, weekly off, then Absent for past days. */
 function attStatusOf_(c, d, ymd, todayIso) {
@@ -108,7 +118,7 @@ function attStatusOf_(c, d, ymd, todayIso) {
   if (c.joining && ymd < c.joining) return '';
   if (c.leave[ymd]) return c.leave[ymd] === 'CL' ? 'CL' : c.leave[ymd] === 'SL' ? 'SL' : 'Other leave';
   if (c.hol[ymd]) return 'Paid holiday';
-  if (d.getDay() === c.wo) return 'Weekly off';
+  if (c.wo.indexOf(d.getDay()) > -1) return 'Weekly off';
   return ymd < todayIso ? 'Absent' : '';
 }
 function attMonthData_(emp, y, m) {
