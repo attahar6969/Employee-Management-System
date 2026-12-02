@@ -1,7 +1,7 @@
 /**
- * KISAN ENTERPRISES - LEAVE MANAGEMENT WEB APP  (v1.0)
- * 
- * FILE 1 of 5: Code.gs
+ * EMS - EMPLOYEE MANAGEMENT SYSTEM  (Google Apps Script web app, v1.1)
+ *
+ * Code.gs
  * Entry points, constants, settings, sheet helpers, logging, API gateway, setup, triggers.
  *
  * SECURITY MODEL (important)
@@ -17,7 +17,7 @@ const SH = {
   EMP: 'EMPLOYEE MASTER',
   APP: 'LEAVE APPLICATIONS',
   LED: 'LEAVE LEDGER',
-  BON: 'DIWALI BONUS',
+  BON: 'FESTIVAL BONUS',
   UNA: 'UNAUTHORIZED LEAVE',
   HOL: 'PUBLIC HOLIDAYS',
   ADM: 'ADMINS',
@@ -32,14 +32,15 @@ const SH = {
   FVS: 'FIELD VISIT STAFF',
   LTR: 'LATE REQUESTS',
   EXW: 'EXTRA WORK',
-  EDC: 'EMPLOYEE DOCUMENTS'
+  EDC: 'EMPLOYEE DOCUMENTS',
+  EMD: 'EMPLOYEE DETAILS'
 };
-const SHEET_ORDER = ['EMP', 'APP', 'LED', 'BON', 'UNA', 'HOL', 'ADM', 'SET', 'LOG', 'ATT', 'PSL', 'PAY', 'ADV', 'FLP', 'FLV', 'FVS', 'LTR', 'EXW', 'EDC'];
+const SHEET_ORDER = ['EMP', 'EMD', 'APP', 'LED', 'BON', 'UNA', 'HOL', 'ADM', 'SET', 'LOG', 'ATT', 'PSL', 'PAY', 'ADV', 'FLP', 'FLV', 'FVS', 'LTR', 'EXW', 'EDC'];
 
 const COLS = {
   EMP: ['Employee ID', 'Employee Name', 'Email', 'Phone', 'Department', 'Designation', 'Joining Date', 'Status',
     'CL Balance', 'SL Balance', 'Created At', 'Updated At', 'Allowed Leaves',
-    'Deleted At', 'Deleted By', 'Prev Status', 'Source Sync', 'Punch In Only', 'Inactive From', 'Active From', 'Field Staff'],
+    'Deleted At', 'Deleted By', 'Prev Status', 'Punch In Only', 'Inactive From', 'Active From', 'Field Staff'],
   ADM: ['Admin ID', 'Admin Name', 'Email', 'Phone', 'Role', 'Status', 'Created At', 'Updated At'],
   APP: ['Application ID', 'Submission Timestamp', 'Employee ID', 'Employee Name', 'Employee Email', 'Leave Type',
     'Duration Type', 'From Date', 'To Date', 'Duration', 'Reason', 'Medical Document ID', 'Medical Document URL',
@@ -78,7 +79,13 @@ const COLS = {
   FVS: ['Visit ID', 'Employee ID', 'Employee Name', 'Visit At', 'Created At'],
   LTR: ['Request ID', 'Employee ID', 'Employee Name', 'Date', 'Reason', 'Status', 'Requested At', 'Decided By', 'Decided At', 'Admin Remarks'],
   EXW: ['Extra ID', 'Date', 'Employee ID', 'Employee Name', 'Amount', 'Note', 'Recorded By', 'Created At', 'Voided', 'Voided By', 'Void Reason', 'Voided At'],
-  EDC: ['Doc ID', 'Employee ID', 'Employee Name', 'Doc Type', 'File Name', 'File ID', 'File URL', 'Mime', 'Size KB', 'Uploaded By', 'Uploaded At', 'Request Key']
+  EDC: ['Doc ID', 'Employee ID', 'Employee Name', 'Doc Type', 'File Name', 'File ID', 'File URL', 'Mime', 'Size KB', 'Uploaded By', 'Uploaded At', 'Request Key'],
+  // Full employee file (personal, bank, job, pay). One row per employee, matched by Employee ID. Read by header name (EmployeeDetails.gs).
+  EMD: ['Employee ID', 'Agreement ID', 'Full Name', 'Father/Spouse', 'DOB', 'Gender', 'Mobile', 'Email', 'Address', 'Aadhaar', 'PAN',
+    'EC Name', 'EC Phone', 'Bank Name', 'Account No', 'IFSC', 'Branch', 'Designation', 'Department', 'Manager', 'Joining Date',
+    'Emp Type', 'Probation', 'Contract End Date', 'Place of Work', 'Work Hours', 'Weekly Off', 'Notice Period',
+    'Gross Salary', 'Pay Date', 'Pay Mode', 'Bonus', 'Assets Issued', 'Agreement Date', 'Signatory', 'Review Date',
+    'Status', 'Doc Link', 'Updated']
 };
 
 const DATE_COLS = {
@@ -91,9 +98,10 @@ const DATETIME_COLS = {
   BON: ['Updated At'], UNA: ['Created At', 'Updated At'], LOG: ['Timestamp'],
   ATT: ['Punch In Time', 'Punch Out Time', 'Created At', 'Updated At', 'Reviewed At', 'Marked At', 'Approved At'],
   PSL: ['Generated At', 'Updated At'],
-  PAY: ['Created At', 'Voided At'], ADV: ['Created At', 'Updated At'], FLP: ['Taken At', 'Created At'], FLV: ['Visit At', 'Created At'], FVS: ['Visit At', 'Created At'], LTR: ['Requested At', 'Decided At'], EXW: ['Created At', 'Voided At'], EDC: ['Uploaded At']
+  PAY: ['Created At', 'Voided At'], ADV: ['Created At', 'Updated At'], FLP: ['Taken At', 'Created At'], FLV: ['Visit At', 'Created At'], FVS: ['Visit At', 'Created At'], LTR: ['Requested At', 'Decided At'], EXW: ['Created At', 'Voided At'], EDC: ['Uploaded At'], EMD: ['Updated']
 };
-const TEXT_COLS = { EMP: ['Phone'], ADM: ['Phone'], SET: ['Value'], PSL: ['Ledger ID', 'Month', 'Paid On'], PAY: ['Payment ID', 'For Month', 'Request Key'], ADV: ['Advance ID', 'Start Month'], FLP: ['Photo ID', 'Request Key'], FLV: ['Visit ID', 'Phone', 'Request Key'], FVS: ['Visit ID'], LTR: ['Request ID'], EXW: ['Extra ID'], EDC: ['Doc ID', 'Request Key'] };
+const TEXT_COLS = { EMP: ['Phone'], ADM: ['Phone'], SET: ['Value'], PSL: ['Ledger ID', 'Month', 'Paid On'], PAY: ['Payment ID', 'For Month', 'Request Key'], ADV: ['Advance ID', 'Start Month'], FLP: ['Photo ID', 'Request Key'], FLV: ['Visit ID', 'Phone', 'Request Key'], FVS: ['Visit ID'], LTR: ['Request ID'], EXW: ['Extra ID'], EDC: ['Doc ID', 'Request Key'],
+  EMD: ['Employee ID', 'Agreement ID', 'Mobile', 'EC Phone', 'Aadhaar', 'Account No'] };
 
 /* ------------------------------------------------------------------ */
 /*  ERRORS / GLOBAL CACHES                                             */
@@ -113,9 +121,9 @@ let _SETTINGS = null;
 function defaultSettings_() {
   const yr = String(new Date().getFullYear());
   return [
-    ['General', 'COMPANY_NAME', 'Kisan Enterprises', 'text', 'Company name shown on the login page, the top bar, the browser tab and in emails.'],
+    ['General', 'COMPANY_NAME', 'My Company', 'text', 'Company name shown on the login page, the top bar, the browser tab, emails, payslips and Drive folder names. Folders already created keep their old name.'],
     ['General', 'SYSTEM_ACTIVE', 'TRUE', 'bool', 'No = the Employee Portal is closed for everyone (Admin still works). Use only for maintenance.'],
-    ['General', 'TIMEZONE', 'Asia/Kolkata', 'readonly', 'Fixed. Also set the Apps Script project time zone to Asia/Kolkata.'],
+    ['General', 'TIMEZONE', 'Asia/Kolkata', 'text', 'Company time zone (IANA name, for example Asia/Kolkata, Asia/Dubai, Europe/London). Owner only. Set the SAME time zone in the Apps Script project settings. Change it only before real data is entered.'],
     ['General', 'DATE_FORMAT', 'DD/MM/YYYY', 'readonly', 'Fixed display format.'],
     ['General', 'LEAVE_YEAR', 'Calendar Year (January to December)', 'readonly', 'Fixed leave year.'],
     ['General', 'WEB_APP_URL', '', 'text', 'Web app link used inside emails. Leave blank to auto-detect.'],
@@ -138,7 +146,7 @@ function defaultSettings_() {
     ['Leave Policy', 'SL_MONTHLY_CREDIT', '1', 'number', 'Sick Leave (SL) credited to each employee every month.'],
     ['Leave Policy', 'CL_ANNUAL_MAX', '12', 'number', 'Maximum CL credited in one calendar year.'],
     ['Leave Policy', 'SL_ANNUAL_MAX', '12', 'number', 'Maximum SL credited in one calendar year.'],
-    ['Leave Policy', 'CL_CARRY_FORWARD', 'FALSE', 'bool', 'No = unused CL lapses at the end of each month (current policy; the lapsed CL decides the Diwali bonus). Yes = unused CL carries forward within the year.'],
+    ['Leave Policy', 'CL_CARRY_FORWARD', 'FALSE', 'bool', 'No = unused CL lapses at the end of each month (the lapsed CL can decide the festival bonus). Yes = unused CL carries forward within the year.'],
     ['Leave Policy', 'SL_CARRY_FORWARD', 'TRUE', 'bool', 'Yes = unused SL carries forward month to month and expires on 31 December (current policy). No = unused SL lapses at month end.'],
     ['Leave Policy', 'MEDICAL_PROOF_THRESHOLD_DAYS', '2', 'number', 'Sick Leave longer than this many days needs a medical certificate (PDF, JPG or PNG) with the application.'],
     ['Leave Policy', 'MAX_UPLOAD_MB', '10', 'number', 'Maximum size (MB) of a medical certificate upload.'],
@@ -163,31 +171,35 @@ function defaultSettings_() {
     ['Notice Rules', 'LONG_LEAVE_NOTICE_DAYS', '7', 'number', 'Additional rule: notice days for longer leave.'],
     ['Notice Rules', 'LONG_LEAVE_MIN_DAYS', '3', 'number', 'Additional rule: leave of this many days or more counts as longer leave.'],
  
-    ['Diwali Bonus', 'BONUS_YEAR', yr, 'number', 'Year whose bonus is being processed. The Diwali Bonus page can also change it.'],
-    ['Diwali Bonus', 'BONUS_CUTOFF_DATE', '', 'date', 'Only CL that actually lapsed on or before this date counts towards the bonus. Set it once the Diwali date is known.'],
-    ['Diwali Bonus', 'BONUS_PAYMENT_DATE', '', 'date', 'Expected payment date. Done bonuses appear on the payslip of the month this date falls in.'],
-    ['Diwali Bonus', 'BONUS_ACTIVE_RULE', 'R-MANUAL', 'hidden', 'Rule in use (managed from the Bonus rules list).'],
-    ['Diwali Bonus', 'BONUS_RULES', '[{"id":"R-MANUAL","name":"Manual","type":"MANUAL","value":0},{"id":"R-PCT","name":"Percent of salary","type":"PCT_SALARY","value":0},{"id":"R-DAYS","name":"Salary days per CL","type":"SALARY_DAYS_PER_CL","value":0}]', 'hidden', 'Bonus rules (managed from the Bonus rules list).'],
+    ['Festival Bonus', 'BONUS_YEAR', yr, 'number', 'Year whose bonus is being processed. The Festival Bonus page can also change it.'],
+    ['Festival Bonus', 'BONUS_CUTOFF_DATE', '', 'date', 'Only CL that actually lapsed on or before this date counts towards the bonus. Set it once the festival date is known.'],
+    ['Festival Bonus', 'BONUS_PAYMENT_DATE', '', 'date', 'Expected payment date. Done bonuses appear on the payslip of the month this date falls in.'],
+    ['Festival Bonus', 'BONUS_ACTIVE_RULE', 'R-MANUAL', 'hidden', 'Rule in use (managed from the Bonus rules list).'],
+    ['Festival Bonus', 'BONUS_RULES', '[{"id":"R-MANUAL","name":"Manual","type":"MANUAL","value":0},{"id":"R-PCT","name":"Percent of salary","type":"PCT_SALARY","value":0},{"id":"R-DAYS","name":"Salary days per CL","type":"SALARY_DAYS_PER_CL","value":0}]', 'hidden', 'Bonus rules (managed from the Bonus rules list).'],
  
     ['Payslip', 'PAYSLIP_ADMIN_VIEW', 'FALSE', 'bool', 'Yes = normal Admins can see Payslips. No = only the Owner can. Only the Owner can change this.'],
     ['Payslip', 'PAYSLIP_EMP_ACCESS', '', 'hidden', 'Employees who may see their own payslip (managed from Payslips > Employee payslip access).'],
     ['Payslip', 'PAYSLIP_ACCOUNTANT', '', 'hidden', 'Employee who marks salaries as paid (managed from Payslips > Accountant).'],
     ['Payslip', 'PAYSLIP_DUE_FROM', '', 'text', 'Unpaid salary is carried forward only from this month (YYYY-MM, for example 2026-09). Blank = last 6 months.'],
     ['Payslip', 'PAYSLIP_DAY_BASIS', '30', 'select:30|MONTH_DAYS', 'Payslips are calculated live from Attendance. 30 = one day of pay is salary / 30 every month. MONTH_DAYS = salary / actual days in that month.'],
-    ['Payslip', 'PAYSLIP_INCLUDE_BONUS', 'TRUE', 'bool', 'Yes = a Diwali bonus marked Done (or Paid) is added to the payslip of the month of its Payment Date, only for employees with eligible CL.'],
+    ['Payslip', 'PAYSLIP_INCLUDE_BONUS', 'TRUE', 'bool', 'Yes = a festival bonus marked Done (or Paid) is added to the payslip of the month of its Payment Date, only for employees with eligible CL.'],
     ['Payslip', 'PAYSLIP_INCLUDE_PENALTY', 'TRUE', 'bool', 'Yes = unauthorized leave penalties recorded in that month are deducted on the payslip.'],
-    ['Diwali Bonus', 'BONUS_ADMIN_VIEW', 'FALSE', 'bool', 'Yes = normal Admins can see Diwali Bonus details. No = only the Owner can. Only the Owner can change this.'],
-    ['KE Employment', 'KE_SHEET_ID', '', 'text', 'File ID of the KE Employment sheet (the text between /d/ and /edit in its link). Owner only.'],
-    ['KE Employment', 'KE_SHEET_TAB', 'Employee Register', 'text', 'Tab name in the KE Employment sheet.'],
-    ['KE Employment', 'KE_EXCEPTION_IDS', 'EMP-003', 'text', 'Employee IDs that are never synced, migrated or written to KE Employment. Comma separated.'],
-    ['KE Employment', 'KE_BIN_DAYS', '30', 'number', 'Days a deleted employee stays in the Bin (restorable). After this, their LMS records are permanently removed. The KE Employment sheet is never deleted from.'],
+    ['Festival Bonus', 'BONUS_ADMIN_VIEW', 'FALSE', 'bool', 'Yes = normal Admins can see Festival Bonus details. No = only the Owner can. Only the Owner can change this.'],
+    ['Employees', 'EMP_ID_PREFIX', 'EMP', 'text', 'Prefix of new Employee IDs. New IDs look like PREFIX-YEAR-001. Letters and numbers only.'],
+    ['Employees', 'DESIGNATION_LIST', 'Manager,Executive,Supervisor,Accountant,Sales Executive,Driver,Helper', 'text', 'Designations offered in the employee form. Separate with commas. Staff can also type another designation.'],
+    ['Employees', 'DEFAULT_MANAGER', '', 'text', 'Reporting manager pre-filled in the new employee form (optional).'],
+    ['Employees', 'DEFAULT_PLACE_OF_WORK', '', 'text', 'Place of work pre-filled in the new employee form (optional).'],
+    ['Employees', 'DEFAULT_WORK_HOURS', '09:00 - 18:00', 'text', 'Working hours pre-filled in the new employee form.'],
+    ['Employees', 'DEFAULT_SIGNATORY', '', 'text', 'Authorized signatory pre-filled in the new employee form (optional).'],
+    ['Employees', 'AADHAAR_REQUIRED', 'FALSE', 'bool', 'Yes = the Aadhaar number is compulsory for a new employee. No = it is optional (but if typed it must be 12 digits).'],
+    ['Employees', 'BIN_DAYS', '30', 'number', 'Days a deleted employee stays in the Bin (restorable). After this, their records are permanently removed.'],
     ['Field Staff', 'FIELD_REQUIRED', '', 'hidden', 'Required fields of the Field visit form (JSON). Managed from the Admin Field Visits page.'],
-    ['Field Staff', 'SALES_TRACKER_ID', '', 'text', 'File ID of the Sales Tracker spreadsheet (the text between /d/ and /edit in its link). Every saved Field visit form is added instantly to its "Field Visit" sheet.'],
+    ['Field Staff', 'FIELD_GOOD_ACCURACY_M', '50', 'number', 'A location reading this accurate (in metres) or better is shown as "Accurate location".'],
     ['Field Staff', 'FIELD_HISTORY_DAYS', '14', 'number', 'How many days of past visits an employee sees under "My visits".'],
     ['Photo Cleanup', 'PHOTO_CLEANUP_ENABLED', 'TRUE', 'bool', 'Automatically move old photos and medical certificates to the Drive trash every night.'],
     ['Photo Cleanup', 'PHOTO_KEEP_MONTHS', '3', 'number', 'Photos and medical certificates older than this many months are moved to the Drive trash.'],
     ['Extra Work', 'EXTRA_WORK_ENABLED', 'FALSE', 'bool', 'Yes = Admin can record extra work per day (amount set by Admin) under Payments > Extra work, and the amounts are added to the payslip. No = feature is off and nothing is added to payslips.'],
-    ['Notifications', 'ADMIN_NOTIFICATION_EMAIL', 'mis@kisanenterprises.in', 'emails', 'Admin email(s) for alerts. Separate several with commas.'],
+    ['Notifications', 'ADMIN_NOTIFICATION_EMAIL', '', 'emails', 'Admin email(s) for alerts. Separate several with commas. Setup fills this with the Owner email; if left blank, alerts go to the Owner admin(s).'],
     ['Notifications', 'NOTIFY_ADMIN_INSTANT', 'TRUE', 'bool', 'Yes = email Admin immediately for each new leave application.'],
     ['Notifications', 'DAILY_REMINDER_ENABLED', 'TRUE', 'bool', 'Yes = email Admin a daily list of pending leave applications.'],
     ['Notifications', 'DAILY_REMINDER_HOUR', '9', 'number', 'Hour of the daily reminder (0-23, India time).'],
@@ -196,7 +208,7 @@ function defaultSettings_() {
     ['Attendance', 'OFFICE_LAT', '', 'text', 'Office latitude, for example 21.2514. In Google Maps, press and hold on the office and copy the first number.'],
     ['Attendance', 'OFFICE_LNG', '', 'text', 'Office longitude, for example 81.6296 (the second number).'],
     ['Attendance', 'OFFICE_RADIUS_M', '100', 'number', 'A punch within this many metres of the office is "Inside premises". A punch outside is still saved but flagged "Outside premises" for Admin review.'],
-    ['Attendance', 'WEEKLY_OFF', 'Sunday', 'select:Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday', 'Weekly off day for attendance, the calendar, the monthly register and payslips.'],
+    ['Attendance', 'WEEKLY_OFF', 'Sunday', 'multiday', 'Weekly off days for attendance, the calendar, the monthly register and payslips. Tick one or more days.'],
     ['Attendance', 'ATTENDANCE_APPROVAL', 'ALL', 'select:ALL|FLAGGED_ONLY|AUTO_HOURS', 'ALL = Admin approves every day under Attendance > Pending approval. FLAGGED_ONLY = a clean punch inside the office is approved automatically. AUTO_HOURS = approved automatically only if the punches are clean AND the hours worked reach the minimum below; otherwise it waits for Admin. Days waiting for approval are not counted as Present.'],
     ['Attendance', 'ATTENDANCE_MIN_HOURS', '9', 'number', 'Only for AUTO_HOURS. Minimum hours between punch in and punch out for automatic approval (9 = 9 hours; 9.5 = 9 h 30 m).'],
     ['Attendance', 'ATTENDANCE_PHOTO_FOLDER_ID', '', 'readonly', 'Google Drive folder that stores punch selfies. Created automatically by setup. Do not change.'],
@@ -453,6 +465,13 @@ function updateMany_(key, list) {
 }
 
 function tz_() { return S_('TIMEZONE') || 'Asia/Kolkata'; }
+/** Company name made safe for use inside Drive folder names. */
+function companyShort_() {
+  let n = '';
+  try { n = S_('COMPANY_NAME'); } catch (e) { n = ''; }
+  n = String(n || '').replace(/[\/\\'"]/g, '').trim().slice(0, 60);
+  return n || 'EMS';
+}
 let _FASTTZ = null;
 function fastTz_() {
   if (_FASTTZ === null) { try { _FASTTZ = Session.getScriptTimeZone() === tz_(); } catch (e) { _FASTTZ = false; } }
@@ -547,12 +566,13 @@ function log_(ctx, action, module, recordId, oldV, newV, remarks, result) {
 /*  WEB APP ENTRY                                                      */
 /* ------------------------------------------------------------------ */
 function doGet(e) {
-  let company = 'Kisan Enterprises';
-  try { company = S_('COMPANY_NAME') || company; } catch (x) { /* not set up yet */ }
+  let company = '', tz = 'Asia/Kolkata';
+  try { company = S_('COMPANY_NAME'); tz = tz_(); } catch (x) { /* not set up yet */ }
   const t = HtmlService.createTemplateFromFile('Index');
-  t.company = company;
-    return t.evaluate()
-    .setTitle(company + ' - Leave Management')
+  t.company = company || 'Employee Management';
+  t.tz = tz;
+  return t.evaluate()
+    .setTitle((company ? company + ' - ' : '') + 'Employee Management')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
 }
@@ -632,7 +652,7 @@ function adminLogoRemove2_(ctx, p) {
 
 function publicApi_() {
   return {
-    getPublicInfo: () => ({ company: S_('COMPANY_NAME'), empMode: 'PASSWORD', active: SB_('SYSTEM_ACTIVE'), logoVer: logoVer_() }),
+    getPublicInfo: () => ({ company: S_('COMPANY_NAME'), tz: tz_(), empMode: 'PASSWORD', active: SB_('SYSTEM_ACTIVE'), logoVer: logoVer_() }),
     getLogo: () => logoGet_(),
     employeeLogin: employeeLogin_,
     adminLogin: adminLogin_,
@@ -645,7 +665,7 @@ function employeeApi_() {
   return {
     home: empHome_, applications: empApplications_, holidays: empHolidays_, preview: empPreview_,
     submit: empSubmit_, cancel: empCancel_, logout: sessionLogout_, ackPolicy: empAckPolicy_, myLeaves: empMyLeaves_,
-    attToday: attToday_, attPunch: attPunch_, attMonth: attMonth_, attPhoto: attPhoto_, attCheck: attCheck_, payslip: empPayslip_, payslipPdf: empPayslipPdf_, wageTracker: empWageTracker_, payAccList: empPayAccList_, payAccMark: empPayAccMark_, payAccPay: empPayAccPay_, payAccVoid: empPayAccVoid_, payAccAdvance: empPayAccAdvance_, payAccAdvList: empPayAccAdvList_, fldToday: fldToday_, fldSelfie: fldSelfie_, fldPhoto: fldPhoto_, fldFormInfo: fldFormInfo_, fldVisitSave: fldVisitSave_, fldOdo: fldOdo_, lateAsk: empLateAsk_
+    attToday: attToday_, attPunch: attPunch_, attMonth: attMonth_, attPhoto: attPhoto_, attCheck: attCheck_, payslip: empPayslip_, payslipPdf: empPayslipPdf_, wageTracker: empWageTracker_, payAccList: empPayAccList_, payAccMark: empPayAccMark_, payAccPay: empPayAccPay_, payAccVoid: empPayAccVoid_, payAccAdvance: empPayAccAdvance_, payAccAdvList: empPayAccAdvList_, fldToday: fldToday_, fldSelfie: fldSelfie_, fldPhoto: fldPhoto_, fldFormInfo: fldFormInfo_, fldVisitSave: fldVisitSave_, fldOdo: fldOdo_, lateAsk: empLateAsk_, myAvatar: empMyAvatar_
   };
 }
 
@@ -656,10 +676,8 @@ function adminApi_() {
     getDocument: adminGetDocument_, approve: adminApprove_, reject: adminReject_, cancelApproved: adminCancelApproved_,
     manualLeave: adminManualLeave_, updateLeave: adminUpdateLeave_,
     listEmployees: adminListEmployees_, saveEmployee: adminSaveEmployee_, deleteEmployee: adminDeleteEmployee_,
-    keList: adminKeList_, keImport: adminKeImport_, keSync: adminKeSync_,
     keProfile: adminKeProfile_, keSaveProfile: adminKeSaveProfile_,
     binList: adminBinList_, binRestore: adminBinRestore_, binPurgeNow: adminBinPurgeNow_, binDelete: adminBinDelete_,
-    keMigrationPreview: adminKeMigrationPreview_, keMigrationApply: adminKeMigrationApply_,
     balanceSummary: adminBalanceSummary_, ledger: adminLedger_, adjustBalance: adminAdjustBalance_,
     listUnauthorized: adminListUnauthorized_, suggestPenalty: adminSuggestPenalty_, saveUnauthorized: adminSaveUnauthorized_, deleteUnauthorized: adminDeleteUnauthorized_,
     bonusList: adminBonusList_, bonusCompute: adminBonusCompute_, bonusSave: adminBonusSave_,
@@ -681,13 +699,13 @@ function adminApi_() {
     fldReqGet: adminFldReqGet_, fldReqSave: adminFldReqSave_,
     lateList: adminLateList_, lateDecide: adminLateDecide_,
     extraList: adminExtraList_, extraSave: adminExtraSave_, extraVoid: adminExtraVoid_, extraRate: adminExtraRate_,
-    empDocList: adminEmpDocList_, empDocUpload: adminEmpDocUpload_, empDocGet: adminEmpDocGet_, empDocDelete: adminEmpDocDelete_
+    empDocList: adminEmpDocList_, empDocUpload: adminEmpDocUpload_, empDocGet: adminEmpDocGet_, empDocDelete: adminEmpDocDelete_, avatars: adminAvatars_
   };
 }
 
 function clientConfig_() {
   return {
-    company: S_('COMPANY_NAME'),
+    company: S_('COMPANY_NAME'), tz: tz_(),
     clNotice: SN_('CL_NOTICE_HOURS'), otherNotice: SN_('OTHER_NOTICE_HOURS'), slNotice: SN_('SL_NOTICE_HOURS'),
     medThreshold: SN_('MEDICAL_PROOF_THRESHOLD_DAYS'), maxUploadMb: SN_('MAX_UPLOAD_MB'),
     durationMode: S_('DURATION_MODE'), otherTreatment: S_('OTHER_LEAVE_TREATMENT'),
@@ -711,23 +729,24 @@ function setupSystem() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   PropertiesService.getScriptProperties().setProperty('SS_ID', ss.getId());
   _SS = ss;
-  ss.setSpreadsheetTimeZone('Asia/Kolkata');
   initializeSheets_(ss);
   seedSettings_();
-  seedPrimaryAdmin_();
+  try { ss.setSpreadsheetTimeZone(tz_()); } catch (e) { /* invalid time zone name: fix it in Settings */ }
+  const owner = seedPrimaryAdmin_();
+  seedNotificationEmail_(owner);
   docFolderId_();
   pepper_();
   createTriggers_();
   protectSheets_();
   log_({ email: Session.getEffectiveUser().getEmail(), role: 'OWNER' }, 'SETUP_COMPLETED', 'SYSTEM', '', '', APP_VERSION_, 'Setup run');
-  let msg = 'Setup complete. Next: deploy as a Web App, then in the sheet menu use "Owner: generate login code for an Admin" to get the first code for the primary Admin.';
-  if (Session.getScriptTimeZone() !== 'Asia/Kolkata') {
-    msg += '\n\nWARNING: Project time zone is "' + Session.getScriptTimeZone() + '". Set it to Asia/Kolkata (Project Settings) so dates are exact.';
+  let msg = 'Setup complete. You (' + owner + ') are the first Owner admin.\n\nNext: deploy as a Web App (Execute as: Me, Who has access: Anyone), then use the menu EMS > Owner recovery to get your first login code.';
+  if (Session.getScriptTimeZone() !== tz_()) {
+    msg += '\n\nWARNING: The Apps Script project time zone is "' + Session.getScriptTimeZone() + '" but the company time zone (Settings) is "' + tz_() + '". Set the project time zone to ' + tz_() + ' (Project Settings) so dates are exact.';
   }
   try { SpreadsheetApp.getUi().alert(msg); } catch (e) { console.log(msg); }
   return msg;
 }
-const APP_VERSION_ = 'Leave Management v1.0';
+const APP_VERSION_ = 'EMS v1.1';
 
 function initializeSheets_(ss) {
   SHEET_ORDER.forEach((k, i) => {
@@ -776,23 +795,35 @@ function seedSettings_() {
   resetSettingsCache_();
 }
 
+/** The first Owner admin is whoever runs setup (the spreadsheet owner). Returns that email. */
 function seedPrimaryAdmin_() {
-  const email = 'mis@kisanenterprises.in';
+  let email = '';
+  try { email = normEmail_(Session.getEffectiveUser().getEmail()); } catch (e) { /* ignore */ }
+  if (!isEmail_(email)) throw new Error('Your Google account email could not be read, so the first Owner cannot be created.');
   const admins = readAll_('ADM');
-  if (admins.some(a => normEmail_(a['Email']) === email)) return;
+  if (admins.some(a => normEmail_(a['Email']) === email)) return email;
   const now = new Date();
   appendObj_('ADM', {
-    'Admin ID': 'ADM-' + pad_(nextSeq_('ADM'), 3), 'Admin Name': 'Primary Admin', 'Email': email, 'Phone': '',
+    'Admin ID': 'ADM-' + pad_(nextSeq_('ADM'), 3), 'Admin Name': 'Owner', 'Email': email, 'Phone': '',
     'Role': 'OWNER', 'Status': 'Active', 'Created At': now, 'Updated At': now
   });
+  return email;
+}
+/** Setup only: if no alert email is set yet, use the Owner email. */
+function seedNotificationEmail_(email) {
+  if (S_('ADMIN_NOTIFICATION_EMAIL').trim()) return;
+  const sh = sh_('SET'), rows = readAll_('SET'), row = rows.filter(r => r['Key'] === 'ADMIN_NOTIFICATION_EMAIL')[0];
+  if (row) sh.getRange(row._row, 3).setValue(email);
+  resetSettingsCache_();
 }
 
 function docFolderId_() {
   const p = PropertiesService.getScriptProperties();
   let id = p.getProperty('DOC_FOLDER_ID');
   if (id) { try { DriveApp.getFolderById(id); return id; } catch (e) { /* recreate */ } }
-  const it = DriveApp.getFoldersByName('Kisan Leave Documents');
-  const f = it.hasNext() ? it.next() : DriveApp.createFolder('Kisan Leave Documents');
+  const nm = companyShort_() + ' Leave Documents';
+  const it = DriveApp.getFoldersByName(nm);
+  const f = it.hasNext() ? it.next() : DriveApp.createFolder(nm);
   id = f.getId();
   p.setProperty('DOC_FOLDER_ID', id);
   return id;
@@ -823,8 +854,8 @@ function createTriggers_() {
 function triggerDailyMaintenance() {
   try { runMaintenance_('SYSTEM'); }
   catch (e) { log_({ role: 'SYSTEM' }, 'MAINTENANCE_FAILED', 'SYSTEM', '', '', '', String(e), 'ERROR'); }
-  try { keDailyJobs_(); }
-  catch (e) { log_({ role: 'SYSTEM' }, 'KE_DAILY_FAILED', 'SYSTEM', '', '', '', String(e), 'ERROR'); }
+  try { binDailyJobs_(); }
+  catch (e) { log_({ role: 'SYSTEM' }, 'BIN_DAILY_FAILED', 'SYSTEM', '', '', '', String(e), 'ERROR'); }
   try { const l = empSlipLast_(); withLock_(() => plsSyncMonth_(l.y + '-' + pad_(l.m, 2), 'SYSTEM')); }
   catch (e) { log_({ role: 'SYSTEM' }, 'PAYSLIP_LEDGER_FAILED', 'PAYSLIP', '', '', '', String(e), 'ERROR'); }
   try { withLock_(() => ledgerRebuildAll_('SYSTEM')); }
@@ -843,7 +874,7 @@ function triggerDailyReminder() {
 /* ------------------------------------------------------------------ */
 function onOpen() {
   try {
-    SpreadsheetApp.getUi().createMenu('Leave Management')
+    SpreadsheetApp.getUi().createMenu('EMS')
       .addItem('1. Initial setup (run once)', 'setupSystem')
       .addItem('Show web app link', 'menuShowUrl')
       .addSeparator()
@@ -852,7 +883,7 @@ function onOpen() {
       .addItem('Update settings descriptions', 'menuSyncSettingDescriptions_')
       .addItem('Clear speed cache', 'menuClearSpeedCache')
       .addSeparator()
-      .addItem('Owner recovery: reset an Admin password', 'menuOwnerReset')
+      .addItem('Owner recovery (get a login code)', 'menuOwnerReset')
       .addToUi();
   } catch (e) { /* ignore */ }
 }
@@ -864,7 +895,7 @@ function menuShowUrl() {
     '<div style="font-family:Arial;padding:8px"><p>Open the web app, sign in as Admin, then use <b>Settings</b> in the left menu to change all settings.</p>' +
     (url ? '<p><a href="' + esc_(url) + '" target="_blank">' + esc_(url) + '</a></p>' : '<p>Deploy the web app first (Deploy > New deployment > Web app).</p>') + '</div>')
     .setWidth(520).setHeight(180);
-  SpreadsheetApp.getUi().showModalDialog(html, 'Leave Management web app');
+  SpreadsheetApp.getUi().showModalDialog(html, 'EMS web app');
 }
 function menuRunMaintenance() { assertOwnerRun_(); runMaintenance_('OWNER'); SpreadsheetApp.getUi().alert('Maintenance completed.'); }
 function menuCreateTriggers() { assertOwnerRun_(); createTriggers_(); SpreadsheetApp.getUi().alert('Triggers re-created.'); }
@@ -872,9 +903,10 @@ function menuProtect() { assertOwnerRun_(); protectSheets_(); SpreadsheetApp.get
 function menuOwnerReset() {
   assertOwnerRun_();
   const ui = SpreadsheetApp.getUi();
-  const r = ui.prompt('Generate login code', 'Enter the Admin email or mobile number.', ui.ButtonSet.OK_CANCEL);
+  const me = normEmail_(Session.getEffectiveUser().getEmail());
+  const r = ui.prompt('Generate login code', 'Enter the Admin email or mobile number.\nLeave blank to get a code for yourself (' + me + ').', ui.ButtonSet.OK_CANCEL);
   if (r.getSelectedButton() !== ui.Button.OK) return;
-  const admin = findAdminByIdent_(r.getResponseText());
+  const admin = findAdminByIdent_(String(r.getResponseText() || '').trim() || me);
   if (!admin) { ui.alert('No Admin found for that email/mobile.'); return; }
   if (String(admin['Status']) !== 'Active') { ui.alert('This Admin is not Active.'); return; }
   const code = issueSetupCode_(admin['Admin ID']);
@@ -882,10 +914,10 @@ function menuOwnerReset() {
   ui.alert('Login code for ' + admin['Admin Name'] + ':\n\n' + code + '\n\nValid for ' + SETUP_HOURS + ' hours, works once.\nOn the login page: Admin tab > "Forgot password? / First-time sign in".');
 }
 
-/** FASTEST WAY IN RIGHT NOW: change the email below, select this function in the editor, press Run, open the Execution log. */
+/** Editor shortcut: select this function, press Run, open the Execution log. Gives a login code for the Owner running it. */
 function quickAdminCode() {
   assertOwnerRun_();
-  const ident = 'valobvb30@gmail.com';
+  const ident = normEmail_(Session.getEffectiveUser().getEmail());
   const admin = findAdminByIdent_(ident);
   if (!admin) { Logger.log('NO ADMIN FOUND for ' + ident + '. Check the ADMINS sheet.'); return; }
   if (String(admin['Status']) !== 'Active') { Logger.log('Admin found but Status is "' + admin['Status'] + '". It must be exactly Active.'); return; }
@@ -894,7 +926,8 @@ function quickAdminCode() {
 }
 function testMail() {
   Logger.log('Quota left: ' + MailApp.getRemainingDailyQuota());
-  MailApp.sendEmail('attaharfaizan@gmail.com', 'Test', 'Test mail from LMS');
+  const to = Session.getEffectiveUser().getEmail();
+  MailApp.sendEmail(to, 'Test', 'Test mail from EMS');
   Logger.log('Sent');
 }
 function diagEmployeeMail() {
@@ -919,7 +952,7 @@ function diagEmployeeMail() {
 
 function diagOtpMail() {
   assertOwnerRun_();
-  const r = sendSecMail_('attaharfaizan@gmail.com', 'Test', 'Mail test', ['This is a test mail from the portal.']);
+  const r = sendSecMail_(Session.getEffectiveUser().getEmail(), 'Test', 'Mail test', ['This is a test mail from the portal.']);
   Logger.log('Mail sent: ' + r);
 }
 
