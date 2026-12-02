@@ -4,7 +4,7 @@
  * Allowed: PDF, JPG, PNG, up to 5 MB. Owner AND Admin can upload and view. Only the Owner can delete.
  * Every upload / view / delete is written to the System Log.
  */
-const EDOC_TYPES_ = { AADHAAR: 'Aadhaar card', PAN: 'PAN card', PASSBOOK: 'Bank passbook' };
+const EDOC_TYPES_ = { PHOTO: 'Passport size photo', AADHAAR: 'Aadhaar card', PAN: 'PAN card', PASSBOOK: 'Bank passbook' };
 const EDOC_MAX_B64_ = 7000000;   // about 5 MB of file
 
 /** Owner runs ONCE from the editor, after adding the small changes to Code.gs. */
@@ -33,7 +33,7 @@ function adminEmpDocUpload_(ctx, p) {
   const emp = getEmpById_(p.empId);
   if (!emp) fail_('Employee not found.');
   const type = String(p.type || '').toUpperCase();
-  if (!EDOC_TYPES_[type]) fail_('Please choose Aadhaar, PAN or Bank passbook.');
+  if (!EDOC_TYPES_[type]) fail_('Please choose a valid document type.');
   if (!throttle_('EDOC_' + ctx.id, 20, 600)) fail_('Too many uploads. Please wait a few minutes.', 'LOCK');
   const reqKey = String(p.requestId || '').slice(0, 60);
   if (reqKey.length < 8) fail_('Invalid request. Please try again.');
@@ -52,6 +52,7 @@ function adminEmpDocUpload_(ctx, p) {
   if (!(isPdf || isPng || isJpg)) fail_('Only PDF, JPG or PNG files are allowed.');
   const mime = isPdf ? 'application/pdf' : isPng ? 'image/png' : 'image/jpeg';
   const ext = isPdf ? 'pdf' : isPng ? 'png' : 'jpg';
+  if (type === 'PHOTO' && isPdf) fail_('Passport photo must be a JPG or PNG image.');
 
   const stamp = Utilities.formatDate(new Date(), tz_(), 'yyyyMMdd-HHmmss');
   const name = emp['Employee ID'] + '_' + type + '_' + stamp + '.' + ext;
@@ -109,3 +110,44 @@ function purgeEmpDocs_(empId) {
     return n;
   } catch (e) { return 0; }
 }
+/* ===== AVATARS: passport photo thumbnails for the whole app ===== */
+function avatarFetch_(fileId, c) {
+  let blob = null;
+  try {
+    const f = DriveApp.getFileById(fileId);
+    try { blob = f.getThumbnail(); } catch (e) { blob = null; }
+    if (!blob) blob = f.getBlob();
+  } catch (e) { return ''; }
+  const uri = 'data:' + blob.getContentType() + ';base64,' + Utilities.base64Encode(blob.getBytes());
+  if (uri.length > 200000) return '';
+  if (uri.length < 95000) { try { c.put('AVT_' + fileId, uri, 21600); } catch (e) { /* ignore */ } }
+  return uri;
+}
+
+/** Latest PHOTO of each employee (or of one employee) as { list: [{ id, name, uri }] }. */
+function avatarBuild_(onlyId) {
+  const t0 = Date.now(), latest = {};
+  readAll_('EDC').forEach(r => {
+    if (String(r['Doc Type']) !== 'PHOTO') return;
+    const id = String(r['Employee ID']);
+    if (onlyId && id !== onlyId) return;
+    const t = r['Uploaded At'] instanceof Date ? r['Uploaded At'].getTime() : 0;
+    if (!latest[id] || t >= latest[id].t) latest[id] = { t: t, r: r };
+  });
+  const emps = {};
+  readAll_('EMP').forEach(e => { emps[String(e['Employee ID'])] = e; });
+  const ids = Object.keys(latest).filter(id => emps[id] && String(emps[id]['Status']) !== 'Deleted');
+  const c = CacheService.getScriptCache();
+  const keys = ids.map(id => 'AVT_' + String(latest[id].r['File ID']));
+  let got = {};
+  try { got = c.getAll(keys); } catch (e) { got = {}; }
+  const list = [];
+  ids.forEach((id, i) => {
+    let uri = got[keys[i]] || '';
+    if (!uri && Date.now() - t0 < 25000) uri = avatarFetch_(String(latest[id].r['File ID']), c);
+    if (uri) list.push({ id: id, name: String(emps[id]['Employee Name']), uri: uri });
+  });
+  return { list: list };
+}
+function adminAvatars_(ctx, p) { return avatarBuild_(''); }
+function empMyAvatar_(ctx, p) { return avatarBuild_(String(ctx.emp['Employee ID'])); }
