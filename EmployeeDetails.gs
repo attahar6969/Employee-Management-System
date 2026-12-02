@@ -1,5 +1,7 @@
 /**
-* EmployeeDetails.gs  
+* EmployeeDetails.gs  -  full employee file (personal, bank, job, pay) kept in the EMPLOYEE DETAILS sheet of this spreadsheet,
+* plus the basic Edit employee save. EMPLOYEE MASTER holds what the leave / attendance / payslip engines use;
+* EMPLOYEE DETAILS holds the rest. Both are matched by Employee ID.
 */
 
 
@@ -41,7 +43,9 @@ const KE_FIXED_ = {
 };
 /** Free-text fields that also have a list (an "Other" choice is offered). */
 const KE_FREE_LIST_ = ['Designation'];
-const KE_REQUIRED_NEW_ = ['Full Name', 'Mobile', 'Aadhaar', 'Address', 'EC Name', 'EC Phone', 'Designation', 'Joining Date', 'Gross Salary', 'Agreement Date'];
+const KE_REQUIRED_BASE_ = ['Full Name', 'Mobile', 'Address', 'EC Name', 'EC Phone', 'Designation', 'Joining Date', 'Gross Salary', 'Agreement Date'];
+/** Fields compulsory for a new employee. Aadhaar only when Settings > Employees > AADHAAR_REQUIRED is Yes. */
+function keRequiredNew_() { return SB_('AADHAAR_REQUIRED') ? KE_REQUIRED_BASE_.concat(['Aadhaar']) : KE_REQUIRED_BASE_.slice(); }
 /** Typing rules in the form: digits only (with max length) or upper case. */
 const KE_INPUT_ = { 'Mobile': { digits: 10 }, 'EC Phone': { digits: 10 }, 'Aadhaar': { digits: 12 }, 'PAN': { upper: true }, 'IFSC': { upper: true } };
 
@@ -66,7 +70,7 @@ function keDefaults_() {
 /* ---------------- sheet access (local sheet, no external file) ---------------- */
 function keSheet_() {
  const s = ss_().getSheetByName(SH.EMD);
- if (!s) fail_('The EMPLOYEE DETAILS sheet is missing. The Owner must run upgradeToStandalone() (existing system) or setupSystem() (new system) from the script editor.');
+ if (!s) fail_('The EMPLOYEE DETAILS sheet is missing. The Owner must run EMS > 1. Initial setup from the spreadsheet menu.');
  return s;
 }
 function keDate_(v) {
@@ -221,7 +225,7 @@ function adminKeProfile_(ctx, p) {
    row = hits[0];
    log_(ctx, 'EMPLOYEE_PROFILE_VIEWED', 'EMPLOYEE', id, '', '', owner ? 'Owner view' : 'Admin view', 'SUCCESS');
  }
- const def = row ? null : keDefaults_(), used = {};
+ const def = row ? null : keDefaults_(), used = {}, reqNew = keRequiredNew_();
  const mk = h => {
    used[h] = 1;
    const c = k.col[h], restricted = KE_SENSITIVE_.indexOf(h) > -1 && !owner;
@@ -231,7 +235,7 @@ function adminKeProfile_(ctx, p) {
    return { h: h, label: KE_LABELS_[h] || h, v: val, restricted: restricted,
      ro: KE_READONLY_.indexOf(h) > -1 || (!row && h === 'Review Date'),
      date: KE_DATES_.indexOf(h) > -1, long: KE_LONG_.indexOf(h) > -1, num: h === 'Gross Salary',
-     req: !row && KE_REQUIRED_NEW_.indexOf(h) > -1, digits: inp.digits || 0, upper: !!inp.upper,
+     req: !row && reqNew.indexOf(h) > -1, digits: inp.digits || 0, upper: !!inp.upper,
      freeList: KE_FREE_LIST_.indexOf(h) > -1, end: h === 'Contract End Date', join: h === 'Joining Date',
      opts: restricted ? [] : keOptions_(k.sh, c, h) };
  };
@@ -284,7 +288,7 @@ function adminKeSaveProfile_(ctx, p) {
    if (name.length < 2) fail_('Full name is required.');
    if (!id) {
      if (mob.length !== 10) fail_('Mobile number must be exactly 10 digits.');
-     if (!/^\d{12}$/.test(cur('Aadhaar'))) fail_('Aadhaar number must be exactly 12 digits.');
+     if (cur('Aadhaar') ? !/^\d{12}$/.test(cur('Aadhaar')) : SB_('AADHAAR_REQUIRED')) fail_('Aadhaar number must be exactly 12 digits.');
      if (!cur('Address')) fail_('Please enter the Present Address.');
      if (!cur('EC Name')) fail_('Emergency Contact Name is required.');
      if (cur('EC Phone').length !== 10) fail_('Emergency Mobile must be exactly 10 digits.');
@@ -350,6 +354,9 @@ function adminKeSaveProfile_(ctx, p) {
    }
 
 
+   try { cache_().remove('KE_SALARY_MAP'); } catch (e) { /* ignore */ }     // salary may have changed
+
+
    // 4. write to EMPLOYEE DETAILS
    const now = new Date();
    Object.keys(wv).forEach(h => keWriteCell_(k, rowNo, h, wv[h]));
@@ -401,6 +408,8 @@ function adminSaveEmployee_(ctx, p) {
    });
    const jd = String(p.joiningDate || '').trim() ? parseYmd_(p.joiningDate) : '';
    if (jd === null) fail_('Joining date is not valid.');
+   const optDate = (v, label) => { const s = String(v || '').trim(); if (!s) return ''; const d = parseYmd_(s); if (!d) fail_(label + ' is not a valid date.'); return d; };
+   const inDate = optDate(p.inactiveFrom, '"Inactive from" date'), actDate = optDate(p.activeFrom, '"Active from" date');
    const now = new Date();
    let allowedStr = null;
    if (p.allowed !== undefined) {
@@ -412,6 +421,17 @@ function adminSaveEmployee_(ctx, p) {
      'Designation': String(p.designation || '').trim(), 'Joining Date': jd, 'Status': status, 'Updated At': now };
    if (allowedStr !== null) data['Allowed Leaves'] = allowedStr;
    if (p.punchInOnly !== undefined) data['Punch In Only'] = p.punchInOnly ? 'YES' : '';
+   if (p.fieldStaff !== undefined) data['Field Staff'] = p.fieldStaff ? 'YES' : '';
+   // Inactive from / Active from: these drive payslips and the attendance register
+   if (status === 'Inactive') {
+     if (inDate) data['Inactive From'] = inDate;
+     else if (!(cur['Status'] === 'Inactive' && cur['Inactive From'] instanceof Date)) data['Inactive From'] = today_();   // blank = today
+     data['Active From'] = '';
+   } else if (cur['Status'] === 'Inactive') {
+     data['Active From'] = actDate || today_();                      // coming back: the gap between the two dates is not paid
+   } else if (actDate) {
+     data['Active From'] = actDate;
+   }
    const oldV = empOut_(cur);
    updateObj_('EMP', cur._row, data);
    // keep the EMPLOYEE DETAILS row in step (never fails the save)
@@ -430,38 +450,3 @@ function adminSaveEmployee_(ctx, p) {
  catch (e) { log_(ctx, 'POST_SAVE_MAINTENANCE_FAILED', 'EMPLOYEE', result.id, '', '', String(e && e.message ? e.message : e), 'ERROR'); }
  return result;
 }
-
-
-/* ================= ONE-TIME UPGRADE / CLEANUP (Owner runs from the script editor) ================= */
-/** Removes the two triggers that watched the KE Employment sheet and the LMS sheet for deleted rows. */
-function removeKeTriggers() {
- let n = 0;
- ScriptApp.getProjectTriggers().forEach(t => {
-   const f = t.getHandlerFunction();
-   if (f === 'keOnKeChange' || f === 'keOnLmsChange') { ScriptApp.deleteTrigger(t); n++; }
- });
- return n;
-}
-/** Existing system: creates the EMPLOYEE DETAILS sheet, the new settings, a details row for every current employee,
-*  and removes the old KE triggers. No data is copied from the KE Employment sheet. Safe to run again. */
-function upgradeToStandalone() {
- assertOwnerRun_();
- initializeSheets_(ss_());
- seedSettings_();
- const triggers = removeKeTriggers();
- let made = 0;
- withLock_(() => {
-   readAll_('EMP').filter(e => e['Status'] !== 'Deleted').forEach(e => { if (detEnsure_(String(e['Employee ID']))) made++; });
- });
- protectSheets_();
- const props = PropertiesService.getScriptProperties();
- Object.keys(props.getProperties()).forEach(key => {
-   if (key.indexOf('TOMB_') === 0 || key === 'KE_ID_SNAP' || key === 'LMS_ID_SNAP') props.deleteProperty(key);
- });
- log_({ email: Session.getEffectiveUser().getEmail(), role: 'OWNER' }, 'UPGRADED_TO_STANDALONE', 'SYSTEM', '', '', { detailsRows: made, triggersRemoved: triggers }, 'KE Employment link removed', 'SUCCESS');
- const msg = 'Upgrade done. EMPLOYEE DETAILS rows created: ' + made + '. KE triggers removed: ' + triggers + '.';
- Logger.log(msg);
- try { SpreadsheetApp.getUi().alert(msg); } catch (e) { /* editor */ }
- return msg;
-}
-
