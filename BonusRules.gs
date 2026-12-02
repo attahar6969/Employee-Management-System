@@ -1,14 +1,14 @@
 /**
  * BonusRules.gs  (NEW FILE)
- * Diwali Bonus rules. Replaces the old "Bonus Formula Mode" and "Bonus Amount Per CL" settings.
+ * Festival Bonus rules. Replaces the old "Bonus Formula Mode" and "Bonus Amount Per CL" settings.
  *
  * !! In Admin.gs DELETE the two old functions  adminBonusList_  and  adminBonusCompute_
  *    (they are replaced below). Leave every other bonus function as it is.
  *
  * HOW IT WORKS
- *  - The Owner keeps a list of rules (Settings > Diwali Bonus > Bonus rules, press "+ Add rule").
- *  - One rule is "In use". "Calculate eligibility" on the Diwali Bonus page uses that rule.
- *  - Salary rules read "Gross Salary" (monthly) from the KE Employment sheet. Salary is never copied into the LMS.
+ *  - The Owner keeps a list of rules (Settings > Festival Bonus > Bonus rules, press "+ Add rule").
+ *  - One rule is "In use". "Calculate eligibility" on the Festival Bonus page uses that rule.
+ *  - Salary rules read "Gross Salary" (monthly) from the EMPLOYEE DETAILS sheet. Salary is never copied into the leave records.
  *  - Processed / Paid bonus records are never overwritten.
  */
 
@@ -104,7 +104,7 @@ function adminBonusRuleUse_(ctx, p) {
     name = r.name;
     setSettingRaw_(ctx, 'BONUS_ACTIVE_RULE', r.id);
   });
-  return { message: '"' + name + '" is now the rule in use. Press "Calculate eligibility" on the Diwali Bonus page to apply it.' };
+  return { message: '"' + name + '" is now the rule in use. Press "Calculate eligibility" on the Festival Bonus page to apply it.' };
 }
 function adminBonusRuleDelete_(ctx, p) {
   needOwner_(ctx);
@@ -121,11 +121,11 @@ function adminBonusRuleDelete_(ctx, p) {
 /* ---------------- amount calculation ---------------- */
 function ruleNeedsSalary_(type) { return /^PCT|^SALARY/.test(type); }
 
-/** Monthly Gross Salary per Employee ID, read live from KE Employment. */
+/** Monthly Gross Salary per Employee ID, read from the EMPLOYEE DETAILS sheet. */
 function bonusSalaryMap_(fresh) {
   if (!fresh) { try { const hit = cache_().get('KE_SALARY_MAP'); if (hit) return JSON.parse(hit); } catch (e) { /* read the sheet */ } }
   const k = keAll_();
-  if (!k.col['Gross Salary']) fail_('Column "Gross Salary" was not found in the KE Employment sheet.');
+  if (!k.col['Gross Salary']) fail_('Column "Gross Salary" was not found in the EMPLOYEE DETAILS sheet.');
   const iId = k.col['Employee ID'] - 1, iS = k.col['Gross Salary'] - 1, m = {};
   k.vals.forEach(r => {
     const id = String(r[iId]).trim();
@@ -168,10 +168,10 @@ function adminBonusList_(ctx, p) {
 }
 
 function adminBonusCompute_(ctx, p) {
-  if (!bonusAllowed_(ctx)) fail_('Diwali Bonus details are restricted to the Owner admin.');
+  if (!bonusAllowed_(ctx)) fail_('Festival Bonus details are restricted to the Owner admin.');
   const y = Number(p.year) || SN_('BONUS_YEAR');
   const cutoff = parseYmd_(p.cutoff || S_('BONUS_CUTOFF_DATE'));
-  if (!cutoff) fail_('Set the Diwali Bonus Cutoff Date first (Settings > Diwali Bonus, or enter it here).');
+  if (!cutoff) fail_('Set the Festival Bonus Cutoff Date first (Settings > Festival Bonus, or enter it here).');
   let noSalary = 0;
   withLock_(() => {
     ledgerMaintenance_(ctx.email);
@@ -199,7 +199,7 @@ function adminBonusCompute_(ctx, p) {
       } else {
         newRows.push({ 'Bonus Year': y, 'Employee ID': id, 'Employee Name': e['Employee Name'], 'CL Lapsed Before Cutoff': n, 'Eligible CL Count': n,
           'Cutoff Date': cutoff, 'Payment Date': pay, 'Bonus Amount': amt, 'Status': 'Pending',
-          'Remarks': missing ? 'Salary not found in KE Employment' : '', 'Updated By': ctx.email, 'Updated At': now });
+          'Remarks': missing ? 'Salary not found in EMPLOYEE DETAILS' : '', 'Updated By': ctx.email, 'Updated At': now });
         if (missing) noSalary++;
       }
     });
@@ -207,6 +207,6 @@ function adminBonusCompute_(ctx, p) {
     log_(ctx, 'BONUS_ELIGIBILITY_COMPUTED', 'BONUS', String(y), '', { cutoff: iso_(cutoff), rule: rule.name, new: newRows.length, updated: touched }, '', 'SUCCESS');
   });
   const out = adminBonusList_(ctx, { year: y });
-  out.warn = noSalary ? noSalary + ' employee(s) have no Gross Salary in KE Employment, so their amount is blank. Enter it manually or fix the salary and calculate again.' : '';
+  out.warn = noSalary ? noSalary + ' employee(s) have no Gross Salary in EMPLOYEE DETAILS, so their amount is blank. Enter it manually or fix the salary and calculate again.' : '';
   return out;
 }
