@@ -34,8 +34,9 @@ function webAppUrl_() {
   return u;
 }
 function adminEmails_() {
-  const l = S_('ADMIN_NOTIFICATION_EMAIL').split(/[,;]/).map(trim_).filter(isEmail_);
-  return (l.length ? l : ['mis@kisanenterprises.in']).join(',');
+  let l = S_('ADMIN_NOTIFICATION_EMAIL').split(/[,;]/).map(trim_).filter(isEmail_);
+  if (!l.length) l = readAll_('ADM').filter(a => a['Role'] === 'OWNER' && a['Status'] === 'Active').map(a => normEmail_(a['Email'])).filter(isEmail_);
+  return l.join(',');          // blank = no recipient; sendMail_ then logs "No recipient" instead of failing
 }
 
 function allowedLeaves_(emp) {
@@ -52,6 +53,7 @@ function empOut_(e) {
     cl: e['CL Balance'], sl: e['SL Balance'], allowed: allowedLeaves_(e),
 punchInOnly: String(e['Punch In Only'] || '').toUpperCase() === 'YES',
 inactiveFrom: iso_(e['Inactive From']),
+activeFrom: iso_(e['Active From']),
 fieldStaff: String(e['Field Staff'] || '').toUpperCase() === 'YES'
   };
 }
@@ -324,7 +326,7 @@ function saveMedical_(f, emp, appId) {
 function sendMail_(to, subject, html, plain) {
   try {
     if (!to) return { ok: false, error: 'No recipient' };
-    MailApp.sendEmail({ to: to, subject: subject, htmlBody: html, body: plain || subject, name: S_('COMPANY_NAME') + ' Leave Management' });
+    MailApp.sendEmail({ to: to, subject: subject, htmlBody: html, body: plain || subject, name: (S_('COMPANY_NAME') || 'EMS') + ' - Employee Management' });
     return { ok: true };
   } catch (e) {
     log_({ role: 'SYSTEM' }, 'EMAIL_FAILED', 'NOTIFICATION', '', '', '', subject + ' -> ' + to + ' : ' + e, 'FAILURE');
