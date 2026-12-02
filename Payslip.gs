@@ -2,7 +2,7 @@
  * Payslip.gs  (NEW FILE)  -  Admin payslips built live from the attendance register.
  *
  * HOW THE PAY IS WORKED OUT (fixed monthly salary, "loss of pay" method)
- *  - Gross salary = "Gross Salary" in KE Employment (monthly, read live, never copied into the LMS).
+ *  - Gross salary = "Gross Salary" in the EMPLOYEE DETAILS sheet (monthly, read live).
  *  - Day rate     = salary / 30   (setting PAYSLIP_DAY_BASIS: 30, or MONTH_DAYS = actual days in the month).
  *  - Loss-of-pay days = Absent + half-day absent halves + Pending-approval days + days before joining
  *                       + Other Leave (only when OTHER_LEAVE_TREATMENT = Unpaid).
@@ -94,7 +94,7 @@ function payslipCompute_(o) {
   const accrual = (!o.ended || o.cut) && o.paidDays != null;
   const earned = hasSal ? (accrual ? Math.min(salary, r2_(o.paidDays * rate)) : r2_(salary - lopAmt)) : 0;
   const net = hasSal ? Math.max(0, Math.round(earned - penTotal)) : null;
-  if (!hasSal) warnings.push('Gross Salary not found in KE Employment');
+  if (!hasSal) warnings.push('Gross Salary not found in EMPLOYEE DETAILS');
   if (t.pending > 0) warnings.push(t.pending + ' day(s) waiting for approval are not paid yet');
   if (!o.ended) warnings.push('Month not finished, provisional');
   return {
@@ -150,7 +150,7 @@ function payslipBaseRaw_(pm, ctx, forEmployee, opt) {
   const cutoffIso = reg.ended ? lastIso : (todayIso0 < lastIso ? todayIso0 : lastIso);
   let pen = {};
   if (penOn) pen = (attFinal_(pm.ym) && penSnapLoad_(pm.ym)) || payslipPenaltyCalc_(firstIso, lastIso, cutoffIso);
-  // Diwali Bonus: added in the month of its Payment Date, only when Processed/Paid, with an amount, and the admin may see bonus details.
+  // Festival Bonus: added in the month of its Payment Date, only when Processed/Paid, with an amount, and the admin may see bonus details.
   const bon = {};
   if (SB_('PAYSLIP_INCLUDE_BONUS') && (forEmployee || (ctx && bonusAllowed_(ctx)))) {
     readAll_('BON').forEach(b => {
@@ -159,7 +159,7 @@ function payslipBaseRaw_(pm, ctx, forEmployee, opt) {
       if (b['Status'] !== 'Processed' && b['Status'] !== 'Paid') return;
       const k = iso_(d);
       if (k < firstIso || k > lastIso) return;
-      bon[String(b['Employee ID'])] = { amount: amt, label: 'Diwali Bonus ' + b['Bonus Year'] + ' (' + b['Eligible CL Count'] + ' eligible CL)' };
+      bon[String(b['Employee ID'])] = { amount: amt, label: 'Festival Bonus ' + b['Bonus Year'] + ' (' + b['Eligible CL Count'] + ' eligible CL)' };
     });
   }
   // Extra work: per-day amounts set by Admin, counted only while EXTRA_WORK_ENABLED = Yes
@@ -340,7 +340,7 @@ function payslipHtml_(s, forPdf) {
   }
   h += title('Earnings and deductions');
   if (!hasSal) {
-    h += '<table width="100%" cellpadding="0" cellspacing="0"><tr><td style="' + tdS + '">Gross salary not available. Please check the KE Employment sheet.</td></tr></table>';
+    h += '<table width="100%" cellpadding="0" cellspacing="0"><tr><td style="' + tdS + '">Gross salary not available. Please check the Gross Salary in the employee details.</td></tr></table>';
   } else {
     const hd = t => '<td class="ps-th" bgcolor="' + NAVY + '" style="' + tdS + 'background-color:' + NAVY + ';color:#ffffff;font-weight:bold">' + t + '</td>';
     const hdr = t => '<td class="ps-th" bgcolor="' + NAVY + '" align="right" style="' + tdS + 'background-color:' + NAVY + ';color:#ffffff;font-weight:bold">' + t + '</td>';
@@ -388,7 +388,7 @@ function payslipDiagnose() {
     catch (e) { out.push('FAIL ' + n + ': ' + (e && e.message ? e.message : e) + '\n' + (e && e.stack ? e.stack : '')); }
   };
   step('Attendance register', () => attRegisterData_(pm.y, pm.m).rows.length + ' rows');
-  step('Salary from KE sheet', () => Object.keys(bonusSalaryMap_()).length + ' salaries');
+  step('Salary from EMPLOYEE DETAILS', () => Object.keys(bonusSalaryMap_()).length + ' salaries');
   step('Payslip build', () => payslipAll_(pm, { adminRole: 'OWNER' }, false).slips.length + ' slips');
   step('PDF conversion', () => HtmlService.createHtmlOutput('<p>test</p>').getBlob().getAs('application/pdf').getBytes().length + ' bytes');
   Logger.log(out.join('\n'));
@@ -413,9 +413,6 @@ function inrWords_(n) {
   return parts.join(' ');
 }
 /* ================= PREVIOUS DUE + PAYSLIP LEDGER ================= */
-
-
-
 
 function upgradePayslipLedger() {
   assertOwnerRun_();
