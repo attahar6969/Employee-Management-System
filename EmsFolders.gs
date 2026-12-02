@@ -1,12 +1,13 @@
 /** EmsFolders.gs (NEW FILE) - one root folder, sub-folders by type / month / employee. */
-const EMS_ROOT_NAME_ = 'Kisan EMS Files';
+/** Root folder name comes from the company name in Settings (only used the first time the folder is created). */
+function emsRootName_() { return companyShort_() + ' EMS Files'; }
 
 function emsRootId_() {
   const p = PropertiesService.getScriptProperties();
   const cur = p.getProperty('EMS_ROOT_FOLDER_ID');
   if (cur) { try { DriveApp.getFolderById(cur); return cur; } catch (e) { /* recreate */ } }
-  const it = DriveApp.getFoldersByName(EMS_ROOT_NAME_);
-  const f = it.hasNext() ? it.next() : DriveApp.createFolder(EMS_ROOT_NAME_);
+  const it = DriveApp.getFoldersByName(emsRootName_());
+  const f = it.hasNext() ? it.next() : DriveApp.createFolder(emsRootName_());
   p.setProperty('EMS_ROOT_FOLDER_ID', f.getId());
   return f.getId();
 }
